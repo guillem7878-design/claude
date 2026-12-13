@@ -151,6 +151,17 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .anim.med img,.anim.med video{display:block;width:100%;height:260px;object-fit:contain;border-radius:14px}
 .anim.med.sm img,.anim.med.sm video{height:100%;min-height:70px}
 .upl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.upl label,.upl button{flex:1;text-align:center;padding:11px;border-radius:14px;background:var(--fill);color:var(--blue);font-weight:600;cursor:pointer}
+.ring.sm2{width:min(210px,56vw);margin:4px auto 6px}.ring .c .sub{display:block}
+.lhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.lhead .th{width:86px;height:86px;flex:none;padding:0;border-radius:18px;overflow:hidden;background:none}.lhead .th .anim{height:100%;padding:2px;border-radius:18px}.lhead .lname{font-size:22px;margin:2px 0 6px}
+.lset{padding-top:12px}.sets{display:flex;gap:6px;margin-bottom:12px}.sets button{flex:1;min-width:0;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:15px;min-height:48px}
+.sets button small{font-size:11px;font-weight:500;opacity:.7}.sets button.ok{background:color-mix(in srgb,var(--ex) 22%,transparent);color:var(--ink)}.sets button.cur{outline:2.5px solid var(--blue);outline-offset:-2.5px}
+.tgt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.tgt b{font-size:18px}.tgt span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .stl{margin-top:4px}
+.today{padding:4px 8px}.today button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:none;border-radius:12px;padding:9px 6px;min-height:52px;font-weight:400}
+.today button+button{border-top:.5px solid var(--sep,rgba(128,128,128,.25));border-radius:0}.today .st{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--fill);color:var(--ex)}
+.today .fin .st{background:var(--ex);color:#fff}.today .cur .st{background:var(--blue);color:#fff}.today .cur b{color:var(--blue)}.today .fin b{opacity:.55}
+.today b{display:block;font-size:15px;font-weight:600}.today small{color:var(--mute);font-size:12.5px}.today .grow{flex:1;min-width:0}.today i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}.today .ss{box-shadow:inset 3px 0 0 var(--orange)}
+.nextc{display:flex;gap:12px;align-items:center}.nextc .th{width:84px;height:84px;flex:none}.nextc .th .anim{height:100%;padding:2px}.nextc h3{margin:2px 0}.big2{font-size:22px;font-weight:800;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -840,27 +851,31 @@ function renderLive(){
  const kg=r.kg!==''?r.kg:(prevOk?prevOk.kg:df.kg),reps=r.reps!==''?r.reps:df.reps;
  const top=`<div class="ltop"><button id="l-min" aria-label="Minimizar">⌄</button><div class="mid">${LBL[draft.day]}<b id="l-el">${elapsed()}</b></div><button id="l-end" class="${all?'pri':''}">Terminar</button></div><div class="prog"><i style="width:${doneN/seq.length*100}%"></i></div>`;
  const strip=`<div class="strip" id="l-strip">${exs.map(x=>{const a=draft.sets[x.id],d=a.filter(z=>z.ok).length;return`<button data-jump="${x.id}" class="${x.id===id&&!all?'cur':''}">${esc(x.n.split(' ').slice(0,2).join(' '))} <i>${d}/${a.length}</i></button>`}).join('')}</div>`;
+ const today=`<div class="stl" style="margin-top:18px">Entreno de hoy</div><div class="glass card today">${exs.map(x=>{const a=draft.sets[x.id],d=a.filter(z=>z.ok).length,cur=x.id===id&&!all,fin=d===a.length,ss=exs.find(y=>y.ss===x.id)||(x.ss&&exs.find(y=>y.id===x.ss));
+  return`<button data-jump="${x.id}" class="${cur?'cur':''}${fin?' fin':''}${ss?' ss':''}"><span class="st">${fin?'✓':cur?'●':d?'◐':''}</span><span class="grow"><b>${esc(x.n)}</b><small>${x.s} × ${x.r[0]}-${x.r[1]} · ${suggest(x).kg>0?fmt(suggest(x).kg)+' kg':'peso libre'}${ss?' · superserie':''}</small></span><i>${d}/${a.length}</i></button>`}).join('')}</div>`;
+ const tgt=(xe,k)=>{const dd=defaults(xe,k),p=draft.sets[xe.id].slice(0,k).filter(z=>z.ok).pop();const w=p?+p.kg:+dd.kg;return`${w>0?fmt(w)+' kg':'Tu peso'} × ${dd.reps}`};
  if(draft.rest&&draft.rest.end>Date.now()){
-  const nid=draft.rest.next?PL(draft.rest.next[0]):null;
-  L.innerHTML=top+`<p class="sub" style="text-align:center;margin:6px 0 0">Descanso</p><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--fill)" stroke-width="12"/><circle id="r-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--ex)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553 553"/></svg><div class="c"><div><b id="r-left">0:00</b><span class="sub">de ${restTxt(draft.rest.total)}</span></div></div></div>
-  <div style="display:flex;gap:10px;margin:8px 0 16px"><button style="flex:1" id="r-m">−15 s</button><button style="flex:1" id="r-p">+15 s</button><button class="blue" style="flex:1" id="r-skip">Saltar</button></div>
-  ${nid?`<div class="glass card" style="display:flex;gap:12px;align-items:center"><div style="width:80px;height:80px;flex:none">${mediaHTML(nid.id,1)}</div><div><span class="small">Siguiente</span><h3>${esc(nid.n)}</h3><span class="sub">Serie ${draft.rest.next[1]+1} de ${nid.s}</span></div></div>`:''}`+strip;
+  const nid=draft.rest.next?PL(draft.rest.next[0]):null,nk=draft.rest.next?draft.rest.next[1]:0,lastDone=draft.lastDone;
+  L.innerHTML=top+`<div class="ring sm2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--fill)" stroke-width="12"/><circle id="r-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--ex)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553 553"/></svg><div class="c"><div><span class="sub">Descanso</span><b id="r-left">0:00</b><span class="sub">de ${restTxt(draft.rest.total)}</span></div></div></div>
+  ${lastDone?`<p class="sub" style="text-align:center;margin:0 0 8px">Hecho: ${esc(lastDone)}</p>`:''}
+  <div style="display:flex;gap:10px;margin:0 0 14px"><button style="flex:1" id="r-m">−15 s</button><button style="flex:1" id="r-p">+15 s</button><button class="blue" style="flex:1" id="r-skip">Ya estoy</button></div>
+  ${nid?`<div class="glass card nextc"><div class="th">${mediaHTML(nid.id,1)}</div><div class="grow"><span class="small">Prepara · serie ${nk+1} de ${nid.s}</span><h3>${esc(nid.n)}</h3><div class="big2">${tgt(nid,nk)}</div></div></div>`:''}`+today;
   tickRest();return;
  }
- if(all){L.innerHTML=top+`<div class="glass card" style="text-align:center;padding:28px 16px"><div style="width:120px;margin:0 auto">${ringsSVG([{t:'Hecho',c:'var(--ex)',p:1}])}</div><h2 style="margin-top:12px">¡Todo hecho!</h2><p class="sub">Has completado las ${seq.length} series en ${elapsed()}.</p><button class="pri big" id="l-save">Guardar entreno</button></div>`+strip;return}
+ if(all){L.innerHTML=top+`<div class="glass card" style="text-align:center;padding:28px 16px"><div style="width:120px;margin:0 auto">${ringsSVG([{t:'Hecho',c:'var(--ex)',p:1}])}</div><h2 style="margin-top:12px">¡Todo hecho!</h2><p class="sub">Has completado las ${seq.length} series en ${elapsed()}.</p><button class="pri big" id="l-save">Guardar entreno</button></div>`+today;return}
+ const pair=e.ss?PL(e.ss):(exs.find(y=>y.ss===id)||null);
  L.innerHTML=top+`
- <div class="glass card">${mediaHTML(id)}<span class="small" style="display:block;margin-top:10px">Ejercicio ${ei+1} de ${exs.length}</span><div class="lname">${esc(e.n)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>
- <p class="small" style="margin:10px 0 0">${esc(tipTxt(id))}</p></div>
- <div class="glass card">
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Serie ${i+1} <span class="sub">de ${e.s}</span></h2><span class="small">${e.r[0]}-${e.r[1]} reps · RIR ${e.rir}</span></div>
-  ${last?`<p class="small" style="margin:6px 0 0">Última vez (${dm(last.date)}): ${last.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(' · ')}</p>`:''}
-  ${r.ok?'<p class="small" style="color:var(--ex);font-weight:600;margin:6px 0 0">Serie ya hecha: puedes corregirla</p>':''}
-  ${stepper('l-kg',kg,'Kilos')}${stepper('l-reps',reps,'Repeticiones')}
+ <div class="lhead"><button class="th" id="l-tech" aria-label="Ver técnica">${mediaHTML(id,1)}</button><div class="grow"><span class="small">Ejercicio ${ei+1} de ${exs.length}${pair?' · superserie con '+esc(pair.n.toLowerCase()):''}</span><div class="lname">${esc(e.n)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span></div></div>
+ <div class="glass card lset">
+  <div class="sets">${draft.sets[id].map((z,k)=>`<button data-set="${k}" class="${k===i?'cur':''}${z.ok?' ok':''}"><small>Serie ${k+1}</small><b>${z.ok?fmt(z.kg)+'×'+z.reps:k===i?'Ahora':'—'}</b></button>`).join('')}</div>
+  <div class="tgt"><b>Serie ${i+1} de ${e.s}</b><span>${e.r[0]}-${e.r[1]} reps · RIR ${e.rir}</span></div>
+  ${r.ok?'<p class="small" style="color:var(--ex);font-weight:600;margin:0 0 6px">Ya hecha: corrige y vuelve a guardar</p>':''}
+  <div class="two"><div class="sm">${stepper('l-kg',kg,'Kilos')}</div><div class="sm">${stepper('l-reps',reps,'Reps')}</div></div>
+  ${last?`<p class="small" style="margin:8px 0 0">Última vez (${dm(last.date)}): ${last.sets.map(z=>fmt(z.kg)+'×'+z.reps).join(' · ')}</p>`:''}
   <p class="err" id="l-err"></p>
   <button class="pri big" id="l-done">Serie hecha ✓</button>
-  <div style="display:flex;gap:10px;margin-top:10px"><button style="flex:1" id="l-prev">‹ Anterior</button><button style="flex:1" id="l-skip">Saltar ›</button></div>
-  <p class="small" style="margin:10px 0 0">Descanso tras esta serie: ${restTxt(e.rest)}.${nx?(e.ss===nx.id?' Superserie: pasa directo a '+esc(nx.n.toLowerCase())+'.':' Después: '+esc(nx.n)+'.'):''}</p>
- </div>`+strip;
+  <div style="display:flex;gap:10px;margin-top:10px;align-items:center"><button style="flex:1" id="l-prev">‹ Atrás</button><span class="small" style="flex:1.3;text-align:center">${nx&&e.ss===nx.id?'Luego: '+esc(nx.n.split(' ').slice(0,2).join(' '))+' sin descanso':'Luego '+restTxt(e.rest)+' de descanso'}</span><button style="flex:1" id="l-skip">Saltar ›</button></div>
+ </div>`+today;
  bindSteppers(L,{'l-kg':e.inc,'l-reps':1});
 }
 function tickRest(){
@@ -874,12 +889,14 @@ $('#lw').addEventListener('click',ev=>{
  if(!draft||!draft.start)return;const t=ev.target.closest('button');if(!t)return;
  const seq=buildSeq(draft.day),pos=Math.max(0,Math.min(draft.pos||0,seq.length-1)),[id,i]=seq[pos],e=PL(id),r=draft.sets[id][i];
  if(t.id==='l-min'){closeLive();return}
+ if(t.id==='l-tech'){openSheet(shead(esc(e.n))+mediaHTML(id)+`<p class="sub" style="margin:10px 0 0">${esc(tipTxt(id))}</p><button class="blue big" data-close style="margin-top:12px">Volver</button>`);return}
+ if(t.dataset.set!=null){const k=seq.findIndex(([x,j])=>x===id&&j===+t.dataset.set);if(k>=0){draft.rest=null;draft.pos=k;saveDraft();renderLive()}return}
  if(t.dataset.jump){draft.rest=null;const k=seq.findIndex(([x,j])=>x===t.dataset.jump&&!draft.sets[x][j].ok);draft.pos=k>=0?k:seq.findIndex(([x])=>x===t.dataset.jump);saveDraft();renderLive();return}
  if(t.id==='r-m'){draft.rest.end-=15000;draft.rest.total=Math.max(15,draft.rest.total-15);saveDraft();tickRest();return}
  if(t.id==='r-p'){draft.rest.end+=15000;draft.rest.total+=15;saveDraft();tickRest();return}
  if(t.id==='r-skip'){draft.rest=null;saveDraft();renderLive();return}
  if(t.id==='l-done'){const kg=$('#l-kg').value,reps=$('#l-reps').value;if(kg===''||+kg<0){$('#l-err').textContent='Pon los kilos (0 si es con tu peso corporal).';$('#l-kg').focus();return}if(!(+reps>0)){$('#l-err').textContent='Pon las repeticiones que has hecho.';$('#l-reps').focus();return}
-  r.kg=kg;r.reps=reps;const was=r.ok;r.ok=true;const np=pending(seq,pos);if(np>=0)draft.pos=np;
+  r.kg=kg;r.reps=reps;const was=r.ok;r.ok=true;draft.lastDone=e.n+' · serie '+(i+1)+': '+fmt(kg)+' kg × '+reps;const np=pending(seq,pos);if(np>=0)draft.pos=np;
   if(!was&&np>=0)draft.rest={end:Date.now()+e.rest*1000,total:e.rest,next:seq[np]};saveDraft();renderLive();$('#live').scrollTo({top:0});return}
  if(t.id==='l-skip'){draft.pos=(pos+1)%seq.length;saveDraft();renderLive();return}
  if(t.id==='l-prev'){draft.pos=(pos-1+seq.length)%seq.length;saveDraft();renderLive();return}
