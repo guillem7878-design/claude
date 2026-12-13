@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi plan de gimnasio</title>
-<meta name="claude:search" content="Registro de entrenamientos de gimnasio full body de tres días por semana. Muestra qué rutina toca hoy, permite anotar peso y repeticiones de cada serie con temporizador de descanso, y sugiere cuándo subir peso. Incluye gráficas de peso corporal, fuerza estimada por ejercicio y constancia semanal, como un cuaderno de entreno o una app de seguimiento de fitness.">
+<meta name="claude:search" content="Registro de entrenamientos de gimnasio con rutina push pull legs de tres días por semana, con superseries. Muestra qué rutina toca hoy, permite anotar peso y repeticiones de cada serie con temporizador de descanso, y sugiere cuándo subir peso. Incluye gráficas de peso corporal, fuerza estimada por ejercicio y constancia semanal, como un cuaderno de entreno o una app de seguimiento de fitness.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;b
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Full body · 3 días</h1><p id="sub">Perder grasa, mantener la fuerza, ganar músculo.</p></div></header>
+<header><div class="wrap"><h1>Push · Pull · Legs</h1><p id="sub">Perder grasa, mantener la fuerza, ganar músculo.</p></div></header>
 <nav><div class="wrap"><a href="#entreno" data-v="entreno">Entreno</a><a href="#progreso" data-v="progreso">Progreso</a><a href="#registro" data-v="registro">Registro</a></div></nav>
 
 <main class="wrap">
@@ -173,32 +173,33 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;b
 <script>
 {
 const EX={
- A:[
-  {id:'squat',n:'Sentadilla con barra',s:3,r:[6,8],rir:'2',rest:180,inc:2.5,main:1},
-  {id:'bench',n:'Press banca',s:3,r:[6,8],rir:'1-2',rest:180,inc:2.5,main:1},
-  {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:120,inc:2.5},
-  {id:'legcurl',n:'Curl femoral sentado',s:3,r:[10,12],rir:'0-1',rest:90,inc:2.5},
-  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:3,r:[12,20],rir:'0-1',rest:90,inc:1},
-  {id:'ezcurl',n:'Curl de bíceps con barra Z',s:2,r:[10,15],rir:'0-1',rest:90,inc:1},
-  {id:'ohext',n:'Extensión de tríceps sobre la cabeza',s:2,r:[10,15],rir:'0-1',rest:90,inc:1}],
- B:[
-  {id:'rdl',n:'Peso muerto rumano',s:3,r:[8,10],rir:'2',rest:180,inc:2.5,main:1},
-  {id:'pulldown',n:'Jalón al pecho o dominadas',s:3,r:[8,10],rir:'1',rest:120,inc:2.5,main:1},
-  {id:'ohp',n:'Press militar con mancuernas',s:3,r:[8,10],rir:'1-2',rest:150,inc:2,main:1},
-  {id:'legpress',n:'Prensa de piernas',s:3,r:[10,12],rir:'1',rest:150,inc:5},
-  {id:'fly',n:'Aperturas en contractora o polea',s:2,r:[12,15],rir:'0-1',rest:90,inc:2.5},
-  {id:'calf',n:'Elevación de gemelos',s:3,r:[10,15],rir:'0-1',rest:90,inc:5},
-  {id:'crunch',n:'Crunch en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5}],
- C:[
-  {id:'hack',n:'Sentadilla hack o búlgara',s:3,r:[8,12],rir:'1-2',rest:180,inc:2.5,main:1},
+ push:[
+  {id:'bench',n:'Press banca',s:4,r:[6,8],rir:'1-2',rest:180,inc:2.5,main:1},
   {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:2,main:1},
-  {id:'cablerow',n:'Remo en polea baja',s:3,r:[8,12],rir:'1',rest:120,inc:2.5},
-  {id:'hipthrust',n:'Hip thrust o curl femoral tumbado',s:2,r:[10,12],rir:'1',rest:120,inc:5},
-  {id:'cablelat',n:'Elevaciones laterales en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:1},
-  {id:'rearfly',n:'Pájaros en máquina o face pull',s:2,r:[12,20],rir:'0-1',rest:90,inc:2.5},
-  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:2,r:[10,15],rir:'0-1',rest:90,inc:1},
-  {id:'skull',n:'Press francés',s:2,r:[10,15],rir:'0-1',rest:90,inc:1}]
+  {id:'ohp',n:'Press militar con mancuernas',s:3,r:[8,10],rir:'1-2',rest:150,inc:2,main:1},
+  {id:'fly',n:'Aperturas en polea o contractora',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5},
+  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:1},
+  {id:'ohext',n:'Extensión de tríceps sobre la cabeza',s:3,r:[10,15],rir:'0-1',rest:45,inc:2.5,ss:'pushdown'},
+  {id:'pushdown',n:'Jalón de tríceps en polea',s:2,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'ohext'}],
+ pull:[
+  {id:'pulldown',n:'Jalón al pecho o dominadas',s:4,r:[6,10],rir:'1',rest:150,inc:2.5,main:1},
+  {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1},
+  {id:'cablerow',n:'Remo en polea baja',s:3,r:[10,12],rir:'1',rest:120,inc:2.5},
+  {id:'rearfly',n:'Pájaros en máquina o face pull',s:3,r:[12,20],rir:'0-1',rest:45,inc:2.5,ss:'cablelat'},
+  {id:'cablelat',n:'Elevaciones laterales en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:1,ss:'rearfly'},
+  {id:'ezcurl',n:'Curl de bíceps con barra Z',s:3,r:[8,12],rir:'0-1',rest:45,inc:2.5,ss:'hammer'},
+  {id:'hammer',n:'Curl martillo',s:2,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ezcurl'}],
+ legs:[
+  {id:'squat',n:'Sentadilla con barra',s:4,r:[6,8],rir:'2',rest:180,inc:2.5,main:1},
+  {id:'rdl',n:'Peso muerto rumano',s:3,r:[8,10],rir:'2',rest:180,inc:2.5,main:1},
+  {id:'legpress',n:'Prensa de piernas',s:3,r:[10,12],rir:'1',rest:150,inc:5},
+  {id:'legext',n:'Extensión de cuádriceps',s:2,r:[12,15],rir:'0-1',rest:45,inc:2.5,ss:'legcurl'},
+  {id:'legcurl',n:'Curl femoral sentado',s:3,r:[10,12],rir:'0-1',rest:90,inc:2.5,ss:'legext'},
+  {id:'calf',n:'Elevación de gemelos',s:4,r:[10,15],rir:'0-1',rest:45,inc:5,ss:'crunch'},
+  {id:'crunch',n:'Crunch en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'calf'}]
 };
+const LBL={push:'Push',pull:'Pull',legs:'Legs',A:'Día A',B:'Día B',C:'Día C'};
+const ORDER=['push','pull','legs'];
 const ALL={};for(const d in EX)for(const e of EX[d])ALL[e.id]=e;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -223,7 +224,7 @@ const saveDraft=()=>{try{localStorage.setItem('gym.draft',JSON.stringify(draft))
 try{draft=JSON.parse(localStorage.getItem('gym.draft')||'null')}catch(e){}
 
 const sessList=()=>Object.entries(S.sessions).map(([id,v])=>({id,...v})).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
-function nextDay(){const l=sessList();if(!l.length)return'A';return{A:'B',B:'C',C:'A'}[l[l.length-1].day]||'A'}
+function nextDay(){const l=sessList();if(!l.length)return'push';return{push:'pull',pull:'legs',legs:'push'}[l[l.length-1].day]||'push'}
 function lastFor(exId){const l=sessList();for(let i=l.length-1;i>=0;i--){const s=l[i].sets&&l[i].sets[exId];if(s&&s.length)return{date:l[i].date,sets:s}}return null}
 function suggest(e){
  const L=lastFor(e.id);if(!L)return{txt:'Primera vez: busca un peso que te deje en RIR '+e.rir,kg:''};
@@ -242,16 +243,16 @@ function renderEntreno(){
  const mon=monday(new Date()),wk=weekCount(mon),done=Math.min(wk.length,3);
  $('#k-week').textContent=wk.length+'/3';$('#k-streak').textContent=streak();
  const names=['L','M','X','J','V','S','D'],today=key(new Date());
- $('#days').innerHTML=names.map((n,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);const k=key(d);const s=wk.find(x=>x.date===k);return`<span class="${s?'done':''} ${k===today?'today':''}">${n}${s?' '+esc(s.day):''}</span>`}).join('');
+ $('#days').innerHTML=names.map((n,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);const k=key(d);const s=wk.find(x=>x.date===k);return`<span class="${s?'done':''} ${k===today?'today':''}">${s?esc(LBL[s.day]&&s.day.length>1?LBL[s.day]:s.day):n}</span>`}).join('');
  const plate=(x,i)=>{const f=i<done;return`<g><rect x="${x}" y="${i%2?22:14}" width="26" height="${i%2?76:92}" rx="5" fill="${f?'var(--red)':'none'}" stroke="${f?'var(--red)':'var(--line)'}" stroke-width="3"/></g>`};
  $('#barbell').innerHTML=`<svg viewBox="0 0 320 140" role="img"><title>${done} de 3 discos cargados</title><rect x="4" y="54" width="312" height="12" rx="6" fill="var(--mute)"/><rect x="58" y="46" width="10" height="28" rx="2" fill="var(--ink)"/><rect x="252" y="46" width="10" height="28" rx="2" fill="var(--ink)"/>${[0,1,2].map(i=>plate(74+i*30,i)).join('')}${[0,1,2].map(i=>plate(220-i*30,i)).join('')}<text x="160" y="134" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="var(--ink)">${done===3?'Semana cumplida':'Carga '+(3-done)+' disco'+(3-done>1?'s':'')+' más'}</text></svg>`;
  const nd=nextDay();
- if(!draft)newDraft(nd);
- $('#nextline').textContent=draft.day===nd?'Hoy toca el día '+nd+'. Elige otro si hace falta.':'Toca el día '+nd+', pero estás haciendo el '+draft.day+'.';
- $('#seg').innerHTML=['A','B','C'].map(d=>`<button data-day="${d}" class="${draft.day===d?'on':''}">Día ${d}</button>`).join('');
+ if(!draft||!EX[draft.day])newDraft(nd);
+ $('#nextline').textContent=draft.day===nd?'Hoy toca '+LBL[nd]+'. Elige otro si hace falta.':'Tocaba '+LBL[nd]+', pero estás haciendo '+LBL[draft.day]+'.';
+ $('#seg').innerHTML=ORDER.map(d=>`<button data-day="${d}" class="${draft.day===d?'on':''}">${LBL[d]}</button>`).join('');
  $('#exlist').innerHTML=EX[draft.day].map(e=>{
   const sg=suggest(e),L=lastFor(e.id),rows=draft.sets[e.id]||[];
-  return`<div class="ex"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} · RIR ${e.rir} · descanso ${e.rest>=120?(e.rest/60)+' min':e.rest+' s'}${L?' · última ('+dm(L.date)+'): '+L.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(', '):''}</div><span class="hint ${sg.up?'up':''}">${esc(sg.txt)}</span>
+  return`<div class="ex"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} · RIR ${e.rir} · descanso ${e.rest>=120?fmt(e.rest/60)+' min':e.rest+' s'}${e.ss?' · <b>superserie con '+esc(ALL[e.ss].n.toLowerCase())+'</b>':''}${L?' · última ('+dm(L.date)+'): '+L.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(', '):''}</div><span class="hint ${sg.up?'up':''}">${esc(sg.txt)}</span>
   ${rows.map((r,i)=>`<div class="set ${r.ok?'ok':''}"><label>Serie ${i+1}</label><input id="kg-${e.id}-${i}" type="number" step="0.5" inputmode="decimal" placeholder="${sg.kg!==''?fmt(sg.kg)+' kg':'kg'}" value="${esc(r.kg)}" data-e="${e.id}" data-i="${i}" data-f="kg" aria-label="Kilos serie ${i+1}"><input id="rp-${e.id}-${i}" type="number" inputmode="numeric" placeholder="reps" value="${esc(r.reps)}" data-e="${e.id}" data-i="${i}" data-f="reps" aria-label="Repeticiones serie ${i+1}"><button class="ck" data-ck="${e.id}" data-i="${i}" aria-label="Serie hecha">✓</button></div>`).join('')}</div>`}).join('');
  $('#exlist').dataset.sug=JSON.stringify(Object.fromEntries(EX[draft.day].map(e=>[e.id,suggest(e).kg])));
 }
@@ -277,7 +278,7 @@ function renderProgreso(){
  const m=monday(new Date());let rows=[];
  for(let i=0;i<8;i++){const w=new Date(m);w.setDate(w.getDate()-7*i);const c=weekCount(w).length;rows.push(`<div class="wk"><span>${w.getDate()}/${w.getMonth()+1}</span><span class="t"><i style="width:${Math.min(c,3)/3*100}%"></i></span><b>${c}/3</b></div>`)}
  $('#weeks').innerHTML=rows.join('');
- $('#hist').innerHTML=l.length?l.slice().reverse().slice(0,30).map(s=>{const n=Object.values(s.sets||{}).reduce((t,a)=>t+a.length,0);return`<div class="hist"><div><b>Día ${esc(s.day)}</b> · ${dm(s.date)}<br><small>${n} series</small></div><button data-del="${esc(s.id)}">Borrar</button></div>`}).join(''):'<p class="mute">Aún no hay entrenos. El primero cuenta el doble.</p>';
+ $('#hist').innerHTML=l.length?l.slice().reverse().slice(0,30).map(s=>{const n=Object.values(s.sets||{}).reduce((t,a)=>t+a.length,0);return`<div class="hist"><div><b>${esc(LBL[s.day]||s.day)}</b> · ${dm(s.date)}<br><small>${n} series</small></div><button data-del="${esc(s.id)}">Borrar</button></div>`}).join(''):'<p class="mute">Aún no hay entrenos. El primero cuenta el doble.</p>';
 }
 function drawW(){
  const box=$('#wchart'),ws=wSeries().slice(-70);
