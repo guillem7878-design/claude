@@ -486,7 +486,7 @@ function tips(){
  const pp=tot(TODAY()).p;
  T.push([pp>=en.prot*0.9?'var(--ex)':'var(--yellow)','Proteína hoy: '+r0(pp)+' de '+r0(en.prot)+' g','Repártela en 3-5 tomas de unos '+r0(0.4*en.w)+' g (Schoenfeld y Aragon 2018).']);
  if(W.sleep!=null&&W.sleep<7)T.push(['var(--red)','Duermes '+fmt(W.sleep)+' h de media','En déficit, dormir poco reduce la pérdida de grasa y aumenta la de músculo (Nedeltcheva 2010).']);
- if(cardioWeek()<CARDIO_GOAL&&(new Date().getDay()+6)%7>=4)T.push(['var(--move)','Cardio: '+cardioWeek()+' de '+CARDIO_GOAL+' min','Haz una sesión de 30-40 min en bici o cinta inclinada, separada de la pierna o después de torso.']);
+ if(cardioWeek()<CARDIO_GOAL&&(new Date().getDay()+6)%7>=4)T.push(['var(--move)','Cardio: '+cardioWeek()+' de '+CARDIO_GOAL+' min','Haz una sesión de 30-40 min en bici o cinta inclinada, a ser posible no justo antes de un día de pierna.']);
  if(W.steps!=null&&W.steps<8000)T.push(['var(--yellow)','Pasos: '+nf(W.steps)+' de media','Objetivo 10.000 al día: es el gasto extra que menos interfiere con la recuperación y el más fácil de mantener.']);
  if(W.logged<W.n)T.push(['var(--yellow)','Apunta todas las comidas','Llevas '+W.logged+' de '+W.n+' días registrados esta semana.']);
  const st=Object.values(BASE).filter(e=>e.main&&stall(e.id));
