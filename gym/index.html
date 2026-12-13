@@ -217,40 +217,48 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 {
 /* ======================= PROGRAMA ======================= */
 const EX={
- push:[
+ ua:[
   {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
-  {id:'chestpress',n:'Press de pecho en máquina',s:3,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{chest:1,tri:.5,front:.5}},
-  {id:'fly',n:'Aperturas en polea o contractora',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{chest:1}},
-  {id:'mpress',n:'Press militar en máquina',s:3,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{front:1,side:.5,tri:.5}},
-  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
-  {id:'ohext',n:'Extensión de tríceps sobre la cabeza en polea',s:4,r:[10,15],rir:'0-1',rest:45,inc:2.5,ss:'inclcurl',main:1,m:{tri:1}},
-  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ohext',m:{bi:1}}],
- pull:[
   {id:'pulldown',n:'Jalón al pecho o dominadas',s:3,r:[6,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,bi:.5}},
+  {id:'mpress',n:'Press militar en máquina',s:2,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{front:1,side:.5,tri:.5}},
   {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
-  {id:'cablerow',n:'Remo en polea baja',s:3,r:[10,12],rir:'1',rest:120,inc:2.5,m:{back:1,rear:.5,bi:.5}},
-  {id:'rearfly',n:'Pájaros en máquina o face pull',s:4,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{rear:1}},
-  {id:'cablelat',n:'Elevaciones laterales en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
-  {id:'preacher',n:'Curl predicador (máquina o barra Z)',s:4,r:[8,12],rir:'0-1',rest:45,inc:2.5,ss:'pushdown',main:1,m:{bi:1}},
-  {id:'pushdown',n:'Jalón de tríceps en polea',s:4,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'preacher',m:{tri:1}},
-  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,m:{bi:1,fore:.5}}],
- legs:[
+  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
+  {id:'facepull',n:'Face pull en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{rear:1}},
+  {id:'ohext',n:'Extensión de tríceps sobre la cabeza en polea',s:3,r:[10,15],rir:'0-1',rest:45,inc:2.5,main:1,ss:'inclcurl',m:{tri:1}},
+  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ohext',m:{bi:1}}],
+ la:[
   {id:'squat',n:'Sentadilla con barra',s:3,r:[6,8],rir:'2',rest:180,inc:2.5,main:1,m:{quads:1,glutes:.5}},
-  {id:'rdl',n:'Peso muerto rumano',s:4,r:[8,10],rir:'2',rest:180,inc:2.5,main:1,m:{hams:1,glutes:1}},
-  {id:'legpress',n:'Prensa de piernas',s:3,r:[10,12],rir:'1',rest:150,inc:5,m:{quads:1,glutes:.5}},
-  {id:'legext',n:'Extensión de cuádriceps',s:2,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{quads:1}},
   {id:'legcurl',n:'Curl femoral sentado',s:4,r:[10,12],rir:'0-1',rest:90,inc:2.5,m:{hams:1}},
+  {id:'legpress',n:'Prensa de piernas',s:3,r:[10,12],rir:'1',rest:150,inc:5,m:{quads:1,glutes:.5}},
+  {id:'calf',n:'Elevación de gemelos',s:4,r:[10,15],rir:'0-1',rest:60,inc:5,m:{calves:1}},
   {id:'ezcurl',n:'Curl de bíceps con barra Z',s:3,r:[8,12],rir:'0-1',rest:45,inc:2.5,ss:'skull',m:{bi:1}},
-  {id:'skull',n:'Press francés con barra Z',s:3,r:[8,12],rir:'0-1',rest:90,inc:2.5,ss:'ezcurl',m:{tri:1}},
-  {id:'calf',n:'Elevación de gemelos',s:4,r:[10,15],rir:'0-1',rest:45,inc:5,ss:'crunch',m:{calves:1}},
-  {id:'crunch',n:'Crunch en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'calf',m:{abs:1}}]
+  {id:'skull',n:'Press francés con barra Z',s:3,r:[8,12],rir:'0-1',rest:90,inc:2.5,ss:'ezcurl',m:{tri:1}}],
+ ub:[
+  {id:'chestpress',n:'Press de pecho en máquina',s:3,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'cablerow',n:'Remo en polea baja',s:3,r:[10,12],rir:'1',rest:120,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
+  {id:'fly',n:'Aperturas en polea o contractora',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{chest:1}},
+  {id:'uplat',n:'Jalón unilateral en polea',s:2,r:[10,15],rir:'0-1',rest:90,inc:2.5,m:{back:1,bi:.5}},
+  {id:'rearfly',n:'Pájaros en máquina',s:4,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{rear:1}},
+  {id:'cablelat',n:'Elevaciones laterales en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
+  {id:'preacher',n:'Curl predicador (máquina o barra Z)',s:3,r:[8,12],rir:'0-1',rest:45,inc:2.5,main:1,ss:'pushdown',m:{bi:1}},
+  {id:'pushdown',n:'Jalón de tríceps en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'preacher',m:{tri:1}}],
+ lb:[
+  {id:'rdl',n:'Peso muerto rumano',s:4,r:[8,10],rir:'2',rest:180,inc:2.5,main:1,m:{hams:1,glutes:1}},
+  {id:'legext',n:'Extensión de cuádriceps',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{quads:1}},
+  {id:'hipthrust',n:'Hip thrust',s:3,r:[8,12],rir:'1',rest:120,inc:5,main:1,m:{glutes:1}},
+  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:1,ss:'tri1arm',m:{bi:1,fore:.5}},
+  {id:'tri1arm',n:'Extensión de tríceps a una mano en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'hammer',m:{tri:1}},
+  {id:'calfseat',n:'Gemelos sentado',s:4,r:[12,20],rir:'0-1',rest:45,inc:5,ss:'crunch',m:{calves:1}},
+  {id:'crunch',n:'Crunch en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'calfseat',m:{abs:1}}]
 };
 const RETIRED=[
   {id:'bench',n:'Press banca',s:3,r:[6,8],rir:'1-2',rest:180,inc:2.5,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'ohp',n:'Press militar con mancuernas',s:2,r:[8,10],rir:'1-2',rest:150,inc:2,main:1,m:{front:1,side:.5,tri:.5}}];
-const TIPS_EX={bench:'Escápulas juntas, pies firmes, baja la barra a la parte baja del pecho.',incdb:'Banco a 30-45°. Baja controlado hasta notar estiramiento en el pecho.',ohp:'Codos un poco por delante del cuerpo y baja hasta la barbilla.',mpress:'Ajusta el asiento para que las asas queden a la altura de la barbilla; baja controlando, sin rebotar.',chestpress:'Asiento con las asas a la altura del pecho medio; escápulas atrás y estira bien el pecho abajo.',fly:'Codos ligeramente flexionados; busca el estiramiento abajo.',latraise:'Sube hasta la altura del hombro, guiando con los codos.',ohext:'De espaldas a la polea, codos arriba y baja hasta estirar del todo el tríceps: crece bastante más que con el brazo pegado al cuerpo (Maeo 2023).',inclcurl:'Banco a 45-60°, brazos colgando por detrás del cuerpo: estira la cabeza larga del bíceps.',preacher:'Baja hasta casi estirar el codo y sube sin balanceo: la parte estirada del recorrido es la que más hace crecer (Pedrosa 2023).',skull:'Lleva la barra por detrás de la cabeza, no a la frente, para estirar más el tríceps.',pushdown:'Codos pegados al cuerpo, extiende del todo.',pulldown:'Lleva la barra al pecho tirando con los codos hacia abajo.',csrow:'Pecho apoyado: tira con los codos y aprieta la espalda.',cablerow:'Espalda neutra, lleva el agarre al abdomen.',rearfly:'Brazos casi rectos, abre hacia atrás sin subir los hombros.',cablelat:'Polea baja por delante del cuerpo, sube lateral.',ezcurl:'Codos quietos, baja del todo.',hammer:'Agarre neutro, sin balanceo.',squat:'Rodillas en la línea de los pies, baja al menos hasta paralelo.',rdl:'Cadera atrás con la espalda neutra hasta notar los isquios.',legpress:'Baja hasta donde la zona lumbar no se despegue.',legext:'Pausa de un segundo arriba.',legcurl:'Sentado estira más el isquio que tumbado: más crecimiento (Maeo 2021).',calf:'Pausa abajo en estiramiento, sube del todo.',crunch:'Redondea la columna, no tires con los brazos.'};
+const TIPS_EX={bench:'Escápulas juntas, pies firmes, baja la barra a la parte baja del pecho.',facepull:'Cuerda a la altura de la cara, tira separando las manos y gira los hombros hacia fuera.',calfseat:'Pausa 1-2 s abajo con el gemelo estirado: es donde más crece (Kassiano 2023).',uplat:'Tira con el codo hacia la cadera y deja que la escápula suba arriba para estirar el dorsal.',hipthrust:'Barbilla al pecho, empuja con los talones y aprieta el glúteo arriba 1 s.',tri1arm:'De lado a la polea, codo fijo; estira del todo el tríceps arriba y bloquea abajo.',incdb:'Banco a 30-45°. Baja controlado hasta notar estiramiento en el pecho.',ohp:'Codos un poco por delante del cuerpo y baja hasta la barbilla.',mpress:'Ajusta el asiento para que las asas queden a la altura de la barbilla; baja controlando, sin rebotar.',chestpress:'Asiento con las asas a la altura del pecho medio; escápulas atrás y estira bien el pecho abajo.',fly:'Codos ligeramente flexionados; busca el estiramiento abajo.',latraise:'Sube hasta la altura del hombro, guiando con los codos.',ohext:'De espaldas a la polea, codos arriba y baja hasta estirar del todo el tríceps: crece bastante más que con el brazo pegado al cuerpo (Maeo 2023).',inclcurl:'Banco a 45-60°, brazos colgando por detrás del cuerpo: estira la cabeza larga del bíceps.',preacher:'Baja hasta casi estirar el codo y sube sin balanceo: la parte estirada del recorrido es la que más hace crecer (Pedrosa 2023).',skull:'Lleva la barra por detrás de la cabeza, no a la frente, para estirar más el tríceps.',pushdown:'Codos pegados al cuerpo, extiende del todo.',pulldown:'Lleva la barra al pecho tirando con los codos hacia abajo.',csrow:'Pecho apoyado: tira con los codos y aprieta la espalda.',cablerow:'Espalda neutra, lleva el agarre al abdomen.',rearfly:'Brazos casi rectos, abre hacia atrás sin subir los hombros.',cablelat:'Polea baja por delante del cuerpo, sube lateral.',ezcurl:'Codos quietos, baja del todo.',hammer:'Agarre neutro, sin balanceo.',squat:'Rodillas en la línea de los pies, baja al menos hasta paralelo.',rdl:'Cadera atrás con la espalda neutra hasta notar los isquios.',legpress:'Baja hasta donde la zona lumbar no se despegue.',legext:'Pausa de un segundo arriba.',legcurl:'Sentado estira más el isquio que tumbado: más crecimiento (Maeo 2021).',calf:'Pausa abajo en estiramiento, sube del todo.',crunch:'Redondea la columna, no tires con los brazos.'};
 const SCI=[
- ['Fase actual: brazos','Bíceps y tríceps a 14-18 series semanales (contando las indirectas como media), repartidas en los 3 días. El resto de grupos a 8-12 series, la zona donde está la mayor parte de la ganancia por serie (Pelland 2025). Dentro de 8-12 semanas cambiaremos la prioridad.'],
+ ['Fase actual: brazos','Bíceps y tríceps a 16-18 series semanales repartidas en los 4 días; el resto de grupos a 8-12, la zona con más ganancia por serie (Pelland 2025). Dentro de 8-12 semanas cambiamos la prioridad.'],
+ ['Torso/pierna 4 días','Cada músculo se entrena 2 veces por semana (brazos 4). A igual volumen la frecuencia importa poco, pero repartir las series en más días deja cada sesión con menos series por músculo, donde rinden más (Schoenfeld 2016; Pelland 2025; Remmert 2025).'],
+ ['Cardio y pasos','10.000 pasos al día y unos 120 min de cardio moderado a la semana. El cardio frena poco la hipertrofia si es moderado, en bici o cinta inclinada, y separado de la pierna o después de pesas (Wilson 2012; Schumann 2022). Los pasos son el gasto que más se puede subir sin afectar a la recuperación.'],
  ['Volumen','10-20 series por músculo a la semana, contando las indirectas como media. Más series dan más músculo, pero cada serie extra aporta menos (Pelland et al., 2025, 67 estudios).'],
  ['Series por sesión','Hasta unas 11 series de un músculo en la misma sesión siguen sumando; a partir de ahí el beneficio extra es incierto (Remmert et al., 2025, preprint). Por eso el plan no pasa de ~11-12 por músculo y día.'],
  ['Cerca del fallo','El músculo crece más cuanto más cerca del fallo acabas la serie (Robinson et al., 2024), pero quedarse a 1-2 repeticiones da resultados parecidos al fallo total (Refalo et al., 2024). Básicos a RIR 1-2; aislamiento a RIR 0-1.'],
@@ -261,8 +269,8 @@ const SCI=[
  ['Proteína','Unos 1,6 g/kg al día maximizan la ganancia de músculo; en déficit conviene ir más alto, a ~2 g/kg (Morton et al., 2018).'],
  ['Progresión','Doble progresión: cuando completas todas las series en el máximo de repeticiones, sube el peso. Si te estancas 3 sesiones, baja un 10 % y reconstruye.']
 ];
-const LBL={push:'Push',pull:'Pull',legs:'Legs',A:'Día A',B:'Día B',C:'Día C'};
-const ORDER=['push','pull','legs'];
+const LBL={ua:'Torso A',la:'Pierna A',ub:'Torso B',lb:'Pierna B',push:'Push',pull:'Pull',legs:'Legs',A:'Día A',B:'Día B',C:'Día C'};
+const ORDER=['ua','la','ub','lb'];const PERWEEK=4;
 const MUS=[['bi','Bíceps (prioridad)',14,20],['tri','Tríceps (prioridad)',14,20],['chest','Pecho',8,12],['back','Espalda',8,12],['quads','Cuádriceps',8,12],['hams','Isquios',8,12],['glutes','Glúteo',6,12],['side','Deltoide lateral',8,12],['rear','Deltoide posterior',6,12],['front','Deltoide frontal',0,8],['calves','Gemelos',4,12],['abs','Abdomen',3,10]];
 const BASE={};for(const e of RETIRED)BASE[e.id]=e;for(const d in EX)for(const e of EX[d])BASE[e.id]=e;
 const FOODS=[
@@ -337,7 +345,7 @@ function rate(){const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)];if(a==nul
 
 /* ======================= MOTOR: ENTRENO ======================= */
 const sessList=()=>Object.entries(S.sessions).map(([id,v])=>({id,...v})).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
-function nextDay(){const l=sessList();if(!l.length)return'push';return{push:'pull',pull:'legs',legs:'push'}[l[l.length-1].day]||'push'}
+function nextDay(){const l=sessList();if(!l.length)return ORDER[0];const i=ORDER.indexOf(l[l.length-1].day);return i<0?ORDER[0]:ORDER[(i+1)%ORDER.length]}
 const e1=s=>s.kg*(1+s.reps/30);
 function histFor(id){return sessList().filter(s=>s.sets&&s.sets[id]&&s.sets[id].length).map(s=>({date:s.date,sets:s.sets[id],best:Math.max(...s.sets[id].map(e1))}))}
 function stall(id){const h=histFor(id);if(h.length<4)return 0;const prev=Math.max(...h.slice(0,-3).map(x=>x.best));return h.slice(-3).every(x=>x.best<=prev*1.005)?1:0}
@@ -381,15 +389,15 @@ function weekStats(){
  const protOk=past.filter(k=>tot(k).p>=en.prot*0.9).length;
  const logged=past.filter(k=>tot(k).kcal>0).length;
  const st=days.map(k=>+dayDoc(k).steps||0).filter(x=>x>0),sl=days.map(k=>+dayDoc(k).sleep||0).filter(x=>x>0);
- const ses=weekSess(monday(new Date())).length,dow=(new Date().getDay()+6)%7+1,expected=Math.min(3,Math.floor(dow/7*3+0.5));
- const parts=[['Entrenos',Math.min(1,ses/3),30],['Calorías',kcalOk/n,25],['Proteína',protOk/n,20],['Pasos',st.filter(x=>x>=8000).length/days.length,15],['Sueño',sl.filter(x=>x>=7).length/days.length,10]];
+ const ses=weekSess(monday(new Date())).length,dow=(new Date().getDay()+6)%7+1,expected=Math.min(PERWEEK,Math.floor(dow/7*PERWEEK+0.5));
+ const parts=[['Entrenos',Math.min(1,ses/PERWEEK),30],['Calorías',kcalOk/n,25],['Proteína',protOk/n,20],['Pasos',st.filter(x=>x>=8000).length/days.length,15],['Sueño',sl.filter(x=>x>=7).length/days.length,10]];
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
  return{en,parts,score:r0(parts.reduce((t,p)=>t+p[1]*p[2],0)),ses,expected,logged,n,steps:avg(st),sleep:avg(sl)};
 }
 function tips(){
  const W=weekStats(),en=W.en,T=[],rt=rate();
  if(W.ses<W.expected)T.push(['var(--red)','Vas '+(W.expected-W.ses)+' entreno'+(W.expected-W.ses>1?'s':'')+' por detrás','Hoy toca '+LBL[nextDay()]+'. La constancia pesa más que cualquier detalle del programa.']);
- else T.push(['var(--ex)','Entrenos al día ('+W.ses+'/3)','El próximo es '+LBL[nextDay()]+'.']);
+ else T.push(['var(--ex)','Entrenos al día ('+W.ses+'/'+PERWEEK+')','El próximo es '+LBL[nextDay()]+'.']);
  if(rt==null)T.push(['var(--yellow)','Pésate cada mañana','Con 2 semanas de pesajes y comidas, la app calcula tu gasto real y ajusta las calorías sola.']);
  else if(rt<0.3)T.push(['var(--red)','Pierdes peso lento ('+fmt(rt)+' %/sem)','Revisa que apuntas todo (aceite, bebidas, picoteo). El objetivo ya se ajusta a tu gasto real.']);
  else if(rt>1.1)T.push(['var(--red)','Pierdes peso muy rápido ('+fmt(rt)+' %/sem)','Por encima del 1 % semanal aumenta la pérdida de músculo (Helms 2014; Garthe 2011). Come algo más.']);
@@ -397,7 +405,8 @@ function tips(){
  const pp=tot(TODAY()).p;
  T.push([pp>=en.prot*0.9?'var(--ex)':'var(--yellow)','Proteína hoy: '+r0(pp)+' de '+r0(en.prot)+' g','Repártela en 3-5 tomas de unos '+r0(0.4*en.w)+' g (Schoenfeld y Aragon 2018).']);
  if(W.sleep!=null&&W.sleep<7)T.push(['var(--red)','Duermes '+fmt(W.sleep)+' h de media','En déficit, dormir poco reduce la pérdida de grasa y aumenta la de músculo (Nedeltcheva 2010).']);
- if(W.steps!=null&&W.steps<8000)T.push(['var(--yellow)','Pasos: '+nf(W.steps)+' de media','Sube a 8.000-10.000 al día: gasto extra que apenas interfiere con la recuperación.']);
+ if(cardioWeek()<CARDIO_GOAL&&(new Date().getDay()+6)%7>=4)T.push(['var(--move)','Cardio: '+cardioWeek()+' de '+CARDIO_GOAL+' min','Haz una sesión de 30-40 min en bici o cinta inclinada, separada de la pierna o después de torso.']);
+ if(W.steps!=null&&W.steps<8000)T.push(['var(--yellow)','Pasos: '+nf(W.steps)+' de media','Objetivo 10.000 al día: es el gasto extra que menos interfiere con la recuperación y el más fácil de mantener.']);
  if(W.logged<W.n)T.push(['var(--yellow)','Apunta todas las comidas','Llevas '+W.logged+' de '+W.n+' días registrados esta semana.']);
  const st=Object.values(BASE).filter(e=>e.main&&stall(e.id));
  if(st.length>=3)T.push(['var(--red)','Varios ejercicios estancados','Haz una semana de descarga con la mitad de series (Bell 2023) y revisa sueño y déficit.']);
@@ -426,13 +435,14 @@ function renderHome(){
  const mon=monday(new Date()),wk=weekSess(mon),names=['L','M','X','J','V','S','D'];
  const steps=+dd.steps||0,sleep=+dd.sleep||0;
  $('#cc').innerHTML=`
- <button class="tile glass w2 h2" data-go="comida"><span class="lab">Actividad de hoy</span><div class="rings">${ringsSVG([{t:'Calorías',c:'var(--move)',p:t.kcal/en.kcal},{t:'Proteína',c:'var(--ex)',p:t.p/en.prot},{t:'Pasos',c:'var(--stand)',p:steps/9000}])}<div class="rl"><span><span class="small">Calorías</span><b style="color:var(--move)">${nf(t.kcal)}<small class="small">/${nf(en.kcal)}</small></b></span><span><span class="small">Proteína</span><b style="color:var(--ex)">${r0(t.p)}<small class="small">/${r0(en.prot)} g</small></b></span><span><span class="small">Pasos</span><b style="color:var(--stand)">${steps?nf(steps):'—'}<small class="small">/9.000</small></b></span></div></div></button>
+ <button class="tile glass w2 h2" data-go="comida"><span class="lab">Actividad de hoy</span><div class="rings">${ringsSVG([{t:'Calorías',c:'var(--move)',p:t.kcal/en.kcal},{t:'Proteína',c:'var(--ex)',p:t.p/en.prot},{t:'Pasos',c:'var(--stand)',p:steps/10000}])}<div class="rl"><span><span class="small">Calorías</span><b style="color:var(--move)">${nf(t.kcal)}<small class="small">/${nf(en.kcal)}</small></b></span><span><span class="small">Proteína</span><b style="color:var(--ex)">${r0(t.p)}<small class="small">/${r0(en.prot)} g</small></b></span><span><span class="small">Pasos</span><b style="color:var(--stand)">${steps?nf(steps):'—'}<small class="small">/10.000</small></b></span></div></div></button>
  <button class="tile start w2" id="t-start"><span class="lab">${live?'Entreno en curso':'Iniciar entrenamiento'}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="val">${LBL[live?draft.day:nd]}<br><small>${EX[live?draft.day:nd].length} ejercicios · ~${estMin(live?draft.day:nd)} min</small></span><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></span></button>
  <button class="tile glass" data-sheet="weight"><span class="lab"><span class="dot" style="background:var(--blue)"></span>Peso</span><span class="val">${w?fmt(w.kg):tr!=null?fmt(tr):'—'}<small> kg</small></span><span class="small">${rt!=null?(rt>=0?'↓ ':'↑ ')+fmt(Math.abs(rt))+' %/sem':w?'Hoy':'Toca para apuntar'}</span></button>
  <button class="tile glass" data-sheet="sleep"><span class="lab"><span class="dot" style="background:var(--stand)"></span>Sueño</span><span class="val">${sleep?fmt(sleep):'—'}<small> h</small></span><span class="small">${sleep?(sleep>=7?'Bien':'Menos de 7 h'):'Anoche'}</span></button>
  <button class="tile glass" data-sheet="steps"><span class="lab"><span class="dot" style="background:var(--ex)"></span>Pasos</span><span class="val">${steps?nf(steps):'—'}</span><span class="small">de la Fitbit</span></button>
  <button class="tile glass" data-go="progreso"><span class="lab"><span class="dot" style="background:var(--orange)"></span>Nota semanal</span><span class="val">${W.score}<small>/100</small></span><span class="small">Racha: ${streak()} sem.</span></button>
- <div class="tile glass w4" style="cursor:default"><span class="lab">Semana de entreno · ${wk.length}/3</span><div class="week">${names.map((n,i)=>{const k=addD(key(mon),i),s=wk.find(x=>x.date===k);return`<span class="${k===TODAY()?'t':''}"><i class="${s?'d':''}">${s?esc((LBL[s.day]||s.day).slice(0,2)):''}</i>${n}</span>`}).join('')}</div></div>
+ <div class="tile glass w4" style="cursor:default"><span class="lab">Semana de entreno · ${wk.length}/${PERWEEK}</span><div class="week">${names.map((n,i)=>{const k=addD(key(mon),i),s=wk.find(x=>x.date===k);return`<span class="${k===TODAY()?'t':''}"><i class="${s?'d':''}">${s?esc((LBL[s.day]||s.day).slice(0,2)):''}</i>${n}</span>`}).join('')}</div></div>
+ <button class="tile glass w4" data-sheet="cardio"><span class="lab"><span class="dot" style="background:var(--move)"></span>Cardio esta semana</span><span class="val" style="font-size:20px">${cardioWeek()} <small>/ ${CARDIO_GOAL} min · zona 2</small></span><span class="small">${+dd.cardio?'Hoy: '+dd.cardio+' min':'Toca para apuntar el de hoy'}</span></button>
  <button class="tile glass w2" id="t-food"><span class="lab"><span class="dot" style="background:var(--move)"></span>Añadir comida</span><span class="val" style="font-size:20px">${nf(Math.max(0,en.kcal-t.kcal))} <small>kcal restantes</small></span></button>
  <button class="tile glass w2" data-sheet="waist"><span class="lab"><span class="dot" style="background:var(--yellow)"></span>Cintura</span><span class="val" style="font-size:20px">${(()=>{const c=Object.entries(S.checkins).filter(([,v])=>v.waist).sort((a,b)=>b[0].localeCompare(a[0]))[0];return c?fmt(c[1].waist)+' <small>cm</small>':'— <small>los domingos</small>'})()}</span></button>`;
  $('#tips').innerHTML=tips().slice(0,5).map(([c,t,s,a])=>`<div class="tip"><span class="dot" style="background:${c}"></span><div><b>${esc(t)}</b><small>${esc(s)}</small>${a==='deload'?'<div><button class="ghost" id="dl-done" style="padding:0">He hecho la descarga</button></div>':''}</div></div>`).join('');
@@ -445,10 +455,12 @@ $('#cc').addEventListener('click',e=>{
  const sh=e.target.closest('[data-sheet]');if(sh)metricSheet(sh.dataset.sheet,TODAY());
 });
 $('#h-prev').onclick=()=>{metricSheet('day',addD(TODAY(),-1))};
+const CARDIO_GOAL=120;
+function cardioWeek(){const m=key(monday(new Date()));let t=0;for(let i=0;i<7;i++)t+=+dayDoc(addD(m,i)).cardio||0;return t}
 function metricSheet(kind,k){
  if(kind==='waist'){const id=key(monday(parse(k)));openSheet(shead('Cintura')+`<p class="sub">Mídela los domingos a la altura del ombligo, relajado. Es el mejor indicador de pérdida de grasa junto al peso.</p>`+stepper('m-v',(S.checkins[id]||{}).waist||'',`Semana del ${dm(id)} (cm)`)+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{bindSteppers(r,{'m-v':0.5});r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;if(!(v>40&&v<200)){r.querySelector('#m-err').textContent='Pon una medida entre 40 y 200 cm';return}put('checkins',id,{...(S.checkins[id]||{}),waist:v});closeSheet();toast('Cintura guardada')}});return}
- if(kind==='day'){openSheet(shead('Otro día')+`<label class="f">Fecha<input type="date" id="m-d" value="${addD(TODAY(),-1)}" max="${TODAY()}"></label><div style="display:grid;gap:8px;margin-top:12px"><button data-k="weight">Peso de ese día</button><button data-k="sleep">Sueño de ese día</button><button data-k="steps">Pasos de ese día</button><button data-k="food">Comidas de ese día</button></div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=r.querySelector('#m-d').value||TODAY();if(b.dataset.k==='food'){cur=d;closeSheet();location.hash='comida';renderFood();return}metricSheet(b.dataset.k,d)})});return}
- const cfg={weight:['Peso','kg',0.1,S.weights[k]?S.weights[k].kg:(wSeries().slice(-1)[0]||{}).kg||P().w0,'Pésate por la mañana, en ayunas y después de ir al baño. La app usa la media, así que el peso de un día no importa.'],sleep:['Sueño','horas',0.25,dayDoc(k).sleep||7.5,'Copia las horas de sueño de la Fitbit. Objetivo: 7-9 h; en déficit, dormir poco hace perder más músculo (Nedeltcheva 2010).'],steps:['Pasos','pasos',500,dayDoc(k).steps||8000,'Copia los pasos de la Fitbit. Objetivo: 8.000-10.000 al día.']}[kind];
+ if(kind==='day'){openSheet(shead('Otro día')+`<label class="f">Fecha<input type="date" id="m-d" value="${addD(TODAY(),-1)}" max="${TODAY()}"></label><div style="display:grid;gap:8px;margin-top:12px"><button data-k="weight">Peso de ese día</button><button data-k="sleep">Sueño de ese día</button><button data-k="steps">Pasos de ese día</button><button data-k="cardio">Cardio de ese día</button><button data-k="food">Comidas de ese día</button></div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=r.querySelector('#m-d').value||TODAY();if(b.dataset.k==='food'){cur=d;closeSheet();location.hash='comida';renderFood();return}metricSheet(b.dataset.k,d)})});return}
+ const cfg={weight:['Peso','kg',0.1,S.weights[k]?S.weights[k].kg:(wSeries().slice(-1)[0]||{}).kg||P().w0,'Pésate por la mañana, en ayunas y después de ir al baño. La app usa la media, así que el peso de un día no importa.'],sleep:['Sueño','horas',0.25,dayDoc(k).sleep||7.5,'Copia las horas de sueño de la Fitbit. Objetivo: 7-9 h; en déficit, dormir poco hace perder más músculo (Nedeltcheva 2010).'],steps:['Pasos','pasos',500,dayDoc(k).steps||8000,'Copia los pasos de la Fitbit. Objetivo: 10.000 al día.'],cardio:['Cardio','minutos',5,dayDoc(k).cardio||30,'Minutos de cardio a ritmo de zona 2 (puedes hablar). Bici o cinta inclinada interfieren menos con la pierna que correr (Wilson 2012). Objetivo: 120 min a la semana.']}[kind];
  openSheet(shead(cfg[0]+(k===TODAY()?' de hoy':' · '+dm(k)))+`<p class="sub">${cfg[4]}</p>`+stepper('m-v',cfg[3],cfg[1])+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>${(kind==='weight'?S.weights[k]:dayDoc(k)[kind])?'<button class="ghost" id="m-del" style="width:100%;margin-top:6px;color:var(--red)">Borrar dato</button>':''}`,r=>{
   bindSteppers(r,{'m-v':cfg[2]});
   r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;const ok=kind==='weight'?v>30&&v<300:kind==='sleep'?v>0&&v<=16:v>0&&v<100000;if(!ok){r.querySelector('#m-err').textContent='Revisa el valor';return}if(kind==='weight')put('weights',k,{kg:v});else updDay(k,d=>{d[kind]=v});closeSheet();toast('Guardado')};
@@ -468,7 +480,7 @@ function renderPlan(){
  $('#e-seg').innerHTML=ORDER.map(d=>`<button role="tab" aria-selected="${eDay===d}" class="${eDay===d?'on':''}" data-d="${d}">${LBL[d]}</button>`).join('');
  const ex=dayEx(eDay),sets=ex.reduce((t,e)=>t+e.s,0);
  const mus={};for(const e of ex)for(const k in e.m)mus[k]=Math.max(mus[k]||0,e.m[k]);
- $('#e-sum').innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;flex:none">${bodySVG(mus)}</div><div><h2 style="margin:0">${LBL[eDay]}</h2><p class="sub" style="margin:4px 0 0">${ex.length} ejercicios · ${sets} series · ~${estMin(eDay)} min</p><p class="small" style="margin:6px 0 0">${eDay==='push'?'Pecho, hombro, tríceps y bíceps':eDay==='pull'?'Espalda, bíceps y tríceps':'Piernas, bíceps y tríceps'}</p></div></div>`;
+ $('#e-sum').innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;flex:none">${bodySVG(mus)}</div><div><h2 style="margin:0">${LBL[eDay]}</h2><p class="sub" style="margin:4px 0 0">${ex.length} ejercicios · ${sets} series · ~${estMin(eDay)} min</p><p class="small" style="margin:6px 0 0">${({ua:'Pecho, espalda, hombro y brazos',la:'Cuádriceps, isquios, gemelos y brazos',ub:'Pecho, espalda, hombro y brazos',lb:'Isquios, glúteo, cuádriceps, abdomen y brazos'}[eDay]||'')}</p></div></div>`;
  $('#e-list').innerHTML=ex.map(e=>{const sg=suggest(e);return`<button class="exc glass" data-ex="${e.id}"><div class="map">${bodySVG(e.m)}</div><div class="grow" style="flex:1"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} reps · descanso ${restTxt(e.rest)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>${e.ss?`<div class="ssbadge" style="margin-top:6px">Superserie con ${esc(BASE[e.ss].n.toLowerCase())}</div>`:''}</div></button>`}).join('');
  const live=draft&&draft.start;
  $('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):'Iniciar '+LBL[eDay];
