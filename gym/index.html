@@ -148,6 +148,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .anim.sm{padding:3px;border-radius:14px;height:100%}.anim.sm canvas{height:100%;min-height:70px}
 .anim .cue{text-align:center;font-weight:700;font-size:15px;min-height:22px;margin-top:2px}
 .anim .cue[data-ph="2"]{color:var(--blue)}
+.anim.med img,.anim.med video{display:block;width:100%;height:260px;object-fit:contain;border-radius:14px}
+.anim.med.sm img,.anim.med.sm video{height:100%;min-height:70px}
+.upl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.upl label,.upl button{flex:1;text-align:center;padding:11px;border-radius:14px;background:var(--fill);color:var(--blue);font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -650,6 +653,10 @@ function animHTML(id,small){const P=PAT[EXPAT[id]];if(!P)return'';return`<div cl
  requestAnimationFrame(loop);
 })();
 
+let ASSETS=null;
+const mediaOf=id=>(ME().media||{})[id];
+function mediaHTML(id,small){const m=mediaOf(id);if(!m||!/^[\w-]+$/.test(m.id))return animHTML(id,small);const u='/_blob/'+m.id;
+ return`<div class="anim med${small?' sm':''}">${/^video\//.test(m.t||'')?`<video src="${u}" autoplay loop muted playsinline></video>`:`<img src="${u}" alt="Técnica">`}</div>`}
 const tipTxt=id=>(TIPS_EX[id]||'').replace(/\s*Zona:[^.]*\.\s*/g,' ').trim();
 /* ======================= MAPA MUSCULAR (ilustración) ======================= */
 function bodySVG(m){
@@ -771,7 +778,7 @@ function renderPlan(){
  const ex=dayEx(eDay),sets=ex.reduce((t,e)=>t+e.s,0);
  const mus={};for(const e of ex)for(const k in e.m)mus[k]=Math.max(mus[k]||0,e.m[k]);
  $('#e-sum').innerHTML=`<div><div><h2 style="margin:0">${LBL[eDay]}</h2><p class="sub" style="margin:4px 0 0">${ex.length} ejercicios · ${sets} series · ~${estMin(eDay)} min</p><p class="small" style="margin:6px 0 0">${({fa:'Cuerpo completo',fb:'Cuerpo completo',f1:'Cuerpo completo',f2:'Cuerpo completo',f3:'Cuerpo completo',ar:'Bíceps, tríceps y deltoide lateral',la5:'Cuádriceps, isquios y gemelos',lb5:'Isquios, glúteo, cuádriceps y abdomen',ua:'Pecho, espalda, hombro y brazos',la:'Cuádriceps, isquios, gemelos y brazos',ub:'Pecho, espalda, hombro y brazos',lb:'Isquios, glúteo, cuádriceps, abdomen y brazos'}[eDay]||'')}</p></div></div>`;
- $('#e-list').innerHTML=ex.map(e=>{const sg=suggest(e);return`<button class="exc glass" data-ex="${e.id}"><div class="map">${animHTML(e.id,1)}</div><div class="grow" style="flex:1"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} reps · descanso ${restTxt(e.rest)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>${e.ss?`<div class="ssbadge" style="margin-top:6px">Superserie con ${esc(BASE[e.ss].n.toLowerCase())}</div>`:''}</div></button>`}).join('');
+ $('#e-list').innerHTML=ex.map(e=>{const sg=suggest(e);return`<button class="exc glass" data-ex="${e.id}"><div class="map">${mediaHTML(e.id,1)}</div><div class="grow" style="flex:1"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} reps · descanso ${restTxt(e.rest)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>${e.ss?`<div class="ssbadge" style="margin-top:6px">Superserie con ${esc(BASE[e.ss].n.toLowerCase())}</div>`:''}</div></button>`}).join('');
  const live=draft&&draft.start;
  $('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):'Iniciar '+LBL[eDay];
  const vol=volume(weekSess(monday(new Date()))),sc=22;
@@ -790,7 +797,7 @@ $('#e-start').onclick=()=>{
 };
 function exSheet(id){
  const e=PL(id),h=histFor(id).slice(-4).reverse();
- openSheet(shead(esc(e.n))+`${animHTML(id)}<p class="sub" style="margin:10px 0 0">${esc(tipTxt(id))}</p>
+ openSheet(shead(esc(e.n))+`${mediaHTML(id)}${ASSETS?`<div class="upl"><label class="ghost">${mediaOf(id)?'Cambiar mi GIF o vídeo':'Poner mi GIF o vídeo'}<input type="file" id="x-up" accept="image/gif,image/webp,image/png,image/jpeg,video/mp4,video/webm,video/quicktime" hidden></label>${mediaOf(id)?'<button class="ghost" id="x-unmed">Volver a la animación</button>':''}</div><p class="err" id="x-uperr"></p>`:''}<p class="sub" style="margin:10px 0 0">${esc(tipTxt(id))}</p>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px"><div class="sm">${stepper('x-s',e.s,'Series')}</div><div class="sm">${stepper('x-rest',e.rest,'Descanso (s)')}</div><div class="sm">${stepper('x-r0',e.r[0],'Reps mínimas')}</div><div class="sm">${stepper('x-r1',e.r[1],'Reps máximas')}</div></div>
  ${stepper('x-kg',e.kg0,'Peso inicial (kg), solo si no hay historial')}
  <p class="err" id="x-err"></p>
@@ -798,6 +805,9 @@ function exSheet(id){
  <p class="small">Evidencia: cualquier rango entre 5 y 30 repeticiones hace crecer si llegas cerca del fallo (Schoenfeld 2017). En los ejercicios básicos, descansar 2-3 min rinde más que 1 min (Schoenfeld 2016); en aislamiento, 1-2 min basta. Recomendado aquí: ${BASE[id].s} × ${BASE[id].r[0]}-${BASE[id].r[1]}, ${restTxt(BASE[id].rest)}, RIR ${e.rir}.</p>
  ${h.length?'<div class="stl">Últimas sesiones</div>'+h.map(x=>`<div class="row"><small style="width:3.5em">${dm(x.date)}</small><span class="grow">${x.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(' · ')}</span></div>`).join(''):''}`,r=>{
   bindSteppers(r,{'x-s':1,'x-rest':15,'x-r0':1,'x-r1':1,'x-kg':e.inc});
+  const up=r.querySelector('#x-up');if(up)up.onchange=async()=>{const f=up.files[0];if(!f)return;const er=r.querySelector('#x-uperr');if(f.size>32*1024*1024){er.textContent='Máximo 32 MB. Recorta el vídeo o usa un GIF.';return}
+   er.textContent='';toast('Subiendo…');try{const a=await ASSETS.upload(f);setMe({media:{...(ME().media||{}),[id]:{id:a.id,t:a.contentType||f.type}}});closeSheet();toast('Guardado: se verá en este ejercicio')}catch(x){er.textContent=(x&&x.message)||'No se pudo subir'}};
+  const um=r.querySelector('#x-unmed');if(um)um.onclick=()=>{const m={...(ME().media||{})};delete m[id];setMe({media:m});closeSheet();toast('Vuelve la animación')};
   r.querySelector('#x-save').onclick=()=>{const s=+r.querySelector('#x-s').value,rest=+r.querySelector('#x-rest').value,r0v=+r.querySelector('#x-r0').value,r1v=+r.querySelector('#x-r1').value,kgv=r.querySelector('#x-kg').value;
    if(!(s>=1&&s<=8)||!(rest>=15&&rest<=600)||!(r0v>=1&&r1v>=r0v&&r1v<=50)){r.querySelector('#x-err').textContent='Revisa: 1-8 series, descanso 15-600 s y reps mínimas ≤ máximas.';return}
    const plan={...(ME().plan||{})};plan[id]={s,rest,r0:r0v,r1:r1v,...(kgv!==''?{kg:+kgv}:{})};
@@ -834,12 +844,12 @@ function renderLive(){
   const nid=draft.rest.next?PL(draft.rest.next[0]):null;
   L.innerHTML=top+`<p class="sub" style="text-align:center;margin:6px 0 0">Descanso</p><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--fill)" stroke-width="12"/><circle id="r-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--ex)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553 553"/></svg><div class="c"><div><b id="r-left">0:00</b><span class="sub">de ${restTxt(draft.rest.total)}</span></div></div></div>
   <div style="display:flex;gap:10px;margin:8px 0 16px"><button style="flex:1" id="r-m">−15 s</button><button style="flex:1" id="r-p">+15 s</button><button class="blue" style="flex:1" id="r-skip">Saltar</button></div>
-  ${nid?`<div class="glass card" style="display:flex;gap:12px;align-items:center"><div style="width:80px;height:80px;flex:none">${animHTML(nid.id,1)}</div><div><span class="small">Siguiente</span><h3>${esc(nid.n)}</h3><span class="sub">Serie ${draft.rest.next[1]+1} de ${nid.s}</span></div></div>`:''}`+strip;
+  ${nid?`<div class="glass card" style="display:flex;gap:12px;align-items:center"><div style="width:80px;height:80px;flex:none">${mediaHTML(nid.id,1)}</div><div><span class="small">Siguiente</span><h3>${esc(nid.n)}</h3><span class="sub">Serie ${draft.rest.next[1]+1} de ${nid.s}</span></div></div>`:''}`+strip;
   tickRest();return;
  }
  if(all){L.innerHTML=top+`<div class="glass card" style="text-align:center;padding:28px 16px"><div style="width:120px;margin:0 auto">${ringsSVG([{t:'Hecho',c:'var(--ex)',p:1}])}</div><h2 style="margin-top:12px">¡Todo hecho!</h2><p class="sub">Has completado las ${seq.length} series en ${elapsed()}.</p><button class="pri big" id="l-save">Guardar entreno</button></div>`+strip;return}
  L.innerHTML=top+`
- <div class="glass card">${animHTML(id)}<span class="small" style="display:block;margin-top:10px">Ejercicio ${ei+1} de ${exs.length}</span><div class="lname">${esc(e.n)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>
+ <div class="glass card">${mediaHTML(id)}<span class="small" style="display:block;margin-top:10px">Ejercicio ${ei+1} de ${exs.length}</span><div class="lname">${esc(e.n)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>
  <p class="small" style="margin:10px 0 0">${esc(tipTxt(id))}</p></div>
  <div class="glass card">
   <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Serie ${i+1} <span class="sub">de ${e.s}</span></h2><span class="small">${e.r[0]}-${e.r[1]} reps · RIR ${e.rir}</span></div>
@@ -1017,6 +1027,7 @@ route();render();
 if(draft&&draft.start)renderMini();
 (async()=>{
  const cl=window.claude;if(!cl||!cl.use)return;
+ cl.use('assets').then(a=>{if(a){ASSETS=a}}).catch(()=>{});
  cl.use('sample').then(async s=>{if(!s)return;sample=s;document.querySelectorAll('.ai').forEach(e=>e.classList.add('on'));try{const lim=s.limits?await s.limits():null;photoOK=!!(lim&&lim.images)}catch(e){}}).catch(()=>{});
  try{
   const d=await cl.use('db');if(!d)return;
