@@ -335,14 +335,17 @@ const EX={
   {id:'backext',n:'Hiperextensiones a 45° (cadera)',s:4,r:[10,15],rir:'1',rest:120,inc:2.5,main:1,m:{hams:1,glutes:1}},
   {id:'legext',n:'Extensión de cuádriceps',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{quads:1}},
   {id:'hack',n:'Sentadilla hack o péndulo',s:3,r:[8,12],rir:'1',rest:150,inc:5,main:1,m:{quads:1,glutes:.5}},
+  {id:'legcurl',n:'Curl femoral sentado',s:4,r:[10,12],rir:'0-1',rest:90,inc:2.5,m:{hams:1}},
   {id:'calfpress',n:'Gemelos en prensa (rodilla estirada)',s:4,r:[10,15],rir:'0-1',rest:45,inc:5,ss:'legraise',m:{calves:1}},
   {id:'legraise',n:'Elevación de piernas en silla romana o colgado',s:3,r:[10,20],rir:'0-1',rest:90,inc:2.5,ss:'calfpress',m:{abs:1}}],
  ar:[
-  {id:'cablecurl',n:'Curl de bíceps en polea',s:3,r:[10,15],rir:'0-1',rest:45,inc:2.5,ss:'ropepd',m:{bi:1}},
-  {id:'ropepd',n:'Jalón de tríceps con cuerda',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'cablecurl',m:{tri:1}},
+  {id:'cablecurl',n:'Curl de bíceps en polea',s:4,r:[10,15],rir:'0-1',rest:45,inc:2.5,ss:'ropepd',m:{bi:1}},
+  {id:'ropepd',n:'Jalón de tríceps con cuerda',s:4,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'cablecurl',m:{tri:1}},
   {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:1,ss:'ohext1',m:{bi:1,fore:.5}},
   {id:'ohext1',n:'Extensión de tríceps sobre la cabeza a una mano',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'hammer',m:{tri:1}},
-  {id:'mlatraise',n:'Elevaciones laterales en máquina',s:3,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{side:1}}]
+  {id:'mlatraise',n:'Elevaciones laterales en máquina',s:4,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{side:1}},
+  {id:'fly',n:'Aperturas en polea o contractora',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{chest:1}},
+  {id:'calf',n:'Elevación de gemelos',s:4,r:[10,15],rir:'0-1',rest:60,inc:5,m:{calves:1}}]
 };
 const RETIRED=[
   {id:'rdl',n:'Peso muerto rumano',s:4,r:[8,10],rir:'2',rest:180,inc:2.5,main:1,m:{hams:1,glutes:1}},
@@ -366,8 +369,8 @@ const SCI=[
  ['Progresión por bloques','Bloques de 6 semanas: la semana 1 dejas 3 reps en reserva y cada semana te acercas más al fallo hasta la 5 (RIR 0-1). La 6 es de descarga: mismo peso y mitad de series (Bell 2023; la evidencia sobre descargas es limitada). Dentro del bloque, doble progresión: cuando haces todas las series en el máximo de reps, subes el peso (el doble si te sobraban 2 reps). Si en 3 semanas no mejoras, bajas un 10 % y reconstruyes.'],
  ['Días variables','Si una semana solo puedes 2 o 3 días, el plan pasa a cuerpo completo para que cada músculo se siga entrenando 2 veces. Con el volumen igualado, la frecuencia apenas cambia el resultado (Pelland 2025); lo que importa es completar las series de la semana.']
 ];
-const LBL={la5:'Pierna A',lb5:'Pierna B',fa:'Full body A',fb:'Full body B',f1:'Full body 1',f2:'Full body 2',f3:'Full body 3',ar:'Brazos y hombro',ua:'Torso A',la:'Pierna A',ub:'Torso B',lb:'Pierna B',push:'Push',pull:'Pull',legs:'Legs',A:'Día A',B:'Día B',C:'Día C'};
-const TPL={2:{o:['fa','fb'],t:'Full body ×2',d:'Todo el cuerpo 2 días. Mantienes músculo y progresas algo.'},3:{o:['f1','f2','f3'],t:'Full body ×3',d:'Cada músculo 2-3 veces por semana.'},4:{o:['ua','la','ub','lb'],t:'Torso / Pierna',d:'Recomendado: cada músculo 2 veces, brazos 4.'},5:{o:['ua','la5','ub','lb5','ar'],t:'Torso / Pierna + Brazos',d:'Mismo volumen que 4 días, repartido: sesiones más cortas y brazos en un día propio.'}};
+const LBL={la5:'Pierna A',lb5:'Pierna B',fa:'Full body A',fb:'Full body B',f1:'Full body 1',f2:'Full body 2',f3:'Full body 3',ar:'Brazos, hombro y pecho',ua:'Torso A',la:'Pierna A',ub:'Torso B',lb:'Pierna B',push:'Push',pull:'Pull',legs:'Legs',A:'Día A',B:'Día B',C:'Día C'};
+const TPL={2:{o:['fa','fb'],t:'Full body ×2',d:'Todo el cuerpo 2 días. Mantienes músculo y progresas algo.'},3:{o:['f1','f2','f3'],t:'Full body ×3',d:'Cada músculo 2-3 veces por semana.'},4:{o:['ua','la','ub','lb'],t:'Torso / Pierna',d:'Recomendado: cada músculo 2 veces, brazos 4.'},5:{o:['ua','la5','ub','lb5','ar'],t:'Torso / Pierna + Brazos',d:'Más volumen que 4 días: brazos a 17-18 y pecho, isquios, hombro y gemelos a 12.'}};
 const monKey=()=>key(monday(new Date()));
 function daysFor(mk){const w=ME().weeks||{};if(w[mk])return w[mk];const ks=Object.keys(w).filter(k=>k<mk).sort();return ks.length?w[ks[ks.length-1]]:4}
 const NDAYS=()=>daysFor(monKey()),ORD=()=>TPL[NDAYS()].o,weekChosen=()=>!!(ME().weeks||{})[monKey()];
@@ -428,6 +431,7 @@ const tot=k=>(dayDoc(k).meals||[]).reduce((t,m)=>({kcal:t.kcal+(+m.kcal||0),p:t.
 
 /* plan editable: series, reps, descanso, peso inicial */
 function PL(id,src){const e=src||BASE[id];if(!e)return null;const o=(ME().plan||{})[id]||{};return{...e,s:o.s??e.s,r:[o.r0??e.r[0],o.r1??e.r[1]],rest:o.rest??e.rest,kg0:o.kg??''}}
+const DE=(d,id)=>dayEx(d).find(x=>x.id===id)||PL(id);
 const dayEx=d=>EX[d].map(e=>{const x=PL(e.id,e);if(isDeload())x.s=Math.max(1,Math.ceil(x.s/2));return x});
 
 /* ======================= MOTOR: PESO Y GASTO ======================= */
@@ -844,7 +848,7 @@ function renderLive(){
  syncDraft();
  const seq=buildSeq(draft.day);let pos=Math.max(0,Math.min(draft.pos||0,seq.length-1));
  const doneN=seq.filter(([id,i])=>draft.sets[id][i].ok).length,all=doneN===seq.length;
- const[id,i]=seq[pos],e=PL(id),r=draft.sets[id][i],df=defaults(e,i),sg=suggest(e),h=histFor(id),last=h[h.length-1];
+ const[id,i]=seq[pos],e=DE(draft.day,id),r=draft.sets[id][i],df=defaults(e,i),sg=suggest(e),h=histFor(id),last=h[h.length-1];
  const exs=dayEx(draft.day),ei=exs.findIndex(x=>x.id===id),np=pending(seq,pos),nx=np>=0&&seq[np][0]!==id?PL(seq[np][0]):null;
  const prevOk=draft.sets[id].slice(0,i).filter(z=>z.ok).pop();
  const kg=r.kg!==''?r.kg:(prevOk?prevOk.kg:df.kg),reps=r.reps!==''?r.reps:df.reps;
@@ -886,7 +890,7 @@ setInterval(()=>{if(!draft||!draft.start)return;const el=$('#l-el');if(el)el.tex
 $('#lw').addEventListener('input',ev=>{if(!draft||!draft.start)return;const seq=buildSeq(draft.day),[id,i]=seq[Math.min(draft.pos||0,seq.length-1)],r=draft.sets[id][i];if(ev.target.id==='l-kg')r.kg=ev.target.value;if(ev.target.id==='l-reps')r.reps=ev.target.value;saveDraft()});
 $('#lw').addEventListener('click',ev=>{
  if(!draft||!draft.start)return;const t=ev.target.closest('button');if(!t)return;
- const seq=buildSeq(draft.day),pos=Math.max(0,Math.min(draft.pos||0,seq.length-1)),[id,i]=seq[pos],e=PL(id),r=draft.sets[id][i];
+ const seq=buildSeq(draft.day),pos=Math.max(0,Math.min(draft.pos||0,seq.length-1)),[id,i]=seq[pos],e=DE(draft.day,id),r=draft.sets[id][i];
  if(t.id==='l-min'){closeLive();return}
  if(t.id==='l-tech'){openSheet(shead(esc(e.n))+mediaHTML(id)+`<p class="sub" style="margin:10px 0 0">${esc(tipTxt(id))}</p><button class="blue big" data-close style="margin-top:12px">Volver</button>`);return}
  if(t.dataset.set!=null){const k=seq.findIndex(([x,j])=>x===id&&j===+t.dataset.set);if(k>=0){draft.rest=null;draft.pos=k;saveDraft();renderLive()}return}
