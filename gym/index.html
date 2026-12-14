@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .today b{display:block;font-size:15px;font-weight:600}.today small{color:var(--mute);font-size:12.5px}.today .grow{flex:1;min-width:0}.today i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}.today .ss{box-shadow:inset 3px 0 0 var(--orange)}
 .nextc{display:flex;gap:12px;align-items:center}.nextc .th{width:84px;height:84px;flex:none}.nextc .th .anim{height:100%;padding:2px}.nextc h3{margin:2px 0}.big2{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .gq{display:flex;align-items:center;gap:6px;margin-top:6px}.gq button{min-height:34px;width:38px;padding:0;border-radius:10px;font-size:18px}.gq input{width:72px;min-height:34px;padding:0 6px;text-align:center;font-weight:600;border-radius:10px}.gq span{font-size:13px;color:var(--mute)}
-.heat{display:block;width:100%;height:auto;margin:10px auto 6px;border-radius:16px}.heat .hm{font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;fill:#5ef2ff}.heat .hv{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace}.heat text[fill]{}.heat .scanl{animation:scanY 4.5s linear infinite}@keyframes scanY{from{transform:translateY(0)}to{transform:translateY(480px)}}@media (prefers-reduced-motion:reduce){.heat .scanl{animation:none;display:none}}.hleg{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.hleg b{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0a84ff,#64d2ff,var(--fill),#ff9f0a,#ff2d20)}
+.heat{display:block;width:100%;height:auto;max-height:420px;margin:8px auto 0}.hleg{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}.hleg b{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0a84ff,#64d2ff,var(--fill),#ff9f0a,#ff2d20)}
 #scan .row .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;align-self:flex-start}
 </style>
 </head>
@@ -1005,7 +1005,7 @@ const ZF=[['hombros',45,101,12,12,1],['pecho',77,114,19,15,1],['biceps',41,140,9
 const ZB=[['trapecio',100,84,24,11,0],['hombros',46,100,12,12,1],['dorsales',74,142,17,26,1],['triceps',42,140,9,15,1],['antebrazos',34,188,8,17,1],['lumbar',100,198,15,13,0],['cintura',66,182,9,14,1],['gluteos',81,226,18,17,1],['isquios',80,286,15,27,1],['gemelos',80,350,11,21,1]];
 const HEAT={2:'#ff2d20',1:'#ff9f0a','-1':'#64d2ff','-2':'#0a84ff'};
 function bodyPath(){
- const L=[[90,62],[88,73],[70,80],[53,88],[43,99],[38,118],[35,142],[32,166],[29,190],[26,214],[24,231],[29,241],[37,233],[40,213],[44,189],[48,166],[51,142],[56,124],[60,150],[64,176],[61,201],[62,222],[65,252],[69,292],[69,321],[72,350],[75,384],[69,401],[90,404],[89,385],[90,350],[90,320],[93,291],[97,252],[100,236]];
+ const L=[[92,60],[90,71],[74,77],[57,83],[45,90],[38,101],[35,116],[34,132],[32,148],[30,162],[26,178],[24,196],[25,213],[21,227],[24,242],[31,241],[35,227],[36,214],[40,194],[44,174],[46,161],[49,144],[52,128],[57,116],[60,134],[64,160],[66,184],[63,206],[62,224],[63,248],[66,272],[69,296],[72,313],[71,327],[68,345],[71,366],[76,387],[72,398],[80,404],[92,403],[90,388],[91,364],[90,341],[92,322],[93,305],[95,274],[98,250],[100,240]];
  const pts=[...L,...L.slice(0,-1).reverse().map(([x,y])=>[200-x,y])],n=pts.length;
  let d=`M${pts[0][0]} ${pts[0][1]}`;
  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
@@ -1013,51 +1013,22 @@ function bodyPath(){
  return d+'Z';
 }
 const BODYD=bodyPath();
-const SHORT={hombros:'HOMBROS',pecho:'PECHO',biceps:'BÍCEPS',triceps:'TRÍCEPS',antebrazos:'ANTEBRAZO',abdomen:'ABDOMEN',cintura:'FLANCOS',trapecio:'TRAPECIO',dorsales:'DORSALES',lumbar:'LUMBAR',gluteos:'GLÚTEOS',cuadriceps:'CUÁDRICEPS',isquios:'ISQUIOS',gemelos:'GEMELOS'};
-const HS=.86,HY=34,FX=[74,226];
-function heatFig(f,back,z,u){
- const ox=FX[f],T=(x,y)=>[ox+x*HS,HY+y*HS];
- const blobs=(back?ZB:ZF).flatMap(([k,x,y,rx,ry,both])=>{const v=z[k];if(!v)return[];const c=HEAT[v>0?Math.min(v,2):Math.max(v,-2)];const o=Math.abs(v)>=2?1:.8;
-  const e=xx=>`<ellipse cx="${xx}" cy="${y}" rx="${rx*1.3}" ry="${ry*1.25}" fill="${c}" opacity="${o}"/>`;return both?[e(x),e(200-x)]:[e(x)]}).join('');
- const lines=back?`M100 92V228M74 120Q86 136 92 168M126 120Q114 136 108 168M72 214Q100 226 128 214M100 214V240M62 300Q80 296 90 304M138 300Q120 296 110 304`
-  :`M100 98V150M62 124Q80 134 98 124M138 124Q120 134 102 124M86 146H114M85 166H115M86 186H115M88 205Q100 214 112 205M100 146V212M70 300Q80 306 90 300M110 300Q120 306 130 300`;
- const [x0,y0]=T(14,4),[x1,y1]=T(186,410),br=(x,y,dx,dy)=>`M${x} ${y+dy*10}V${y}H${x+dx*10}`;
- return`<g>
- <path d="${br(x0,y0,1,1)}${br(x1,y0,-1,1)}${br(x0,y1,1,-1)}${br(x1,y1,-1,-1)}" fill="none" stroke="#5ef2ff" stroke-opacity=".55" stroke-width="1.2"/>
- <g transform="translate(${ox} ${HY}) scale(${HS})">
-  <ellipse cx="100" cy="36" rx="20" ry="25" fill="url(#st-${u})" stroke="#5ef2ff" stroke-width="1.3" filter="url(#gl-${u})"/>
-  <path d="${BODYD}" fill="url(#st-${u})" stroke="#5ef2ff" stroke-width="1.4" filter="url(#gl-${u})"/>
-  <g clip-path="url(#cp-${u})"><g filter="url(#bl-${u})" style="mix-blend-mode:screen">${blobs}</g><path d="${lines}" fill="none" stroke="#9ff8ff" stroke-opacity=".35" stroke-width="1"/></g>
- </g>
- <text x="${ox+100*HS}" y="${HY+425*HS}" text-anchor="middle" class="hm">${back?'POSTERIOR':'ANTERIOR'}</text></g>`;
-}
-function callouts(z){
- let out='';
- for(const f of [0,1]){const back=f===1,side=back?1:-1,colX=back?452:8;
-  const items=(back?ZB:ZF).filter(([k])=>z[k]).map(([k,x,y])=>{const xx=back?200-x:x;return{k,v:z[k],px:FX[f]+xx*HS,py:HY+y*HS}}).sort((a,b)=>a.py-b.py);
-  let last=-99;for(const it of items){it.ly=Math.max(it.py,last+26);last=it.ly}
-  for(const it of items){const c=HEAT[Math.max(-2,Math.min(2,it.v))],lx=back?colX-62:colX+62,sg=it.v>0?'+'+it.v:String(it.v);
-   out+=`<path d="M${it.px} ${it.py}L${lx} ${it.ly}H${back?colX-2:colX+2}" fill="none" stroke="${c}" stroke-width=".9" stroke-opacity=".9"/><circle cx="${it.px}" cy="${it.py}" r="2.6" fill="${c}"/><circle cx="${it.px}" cy="${it.py}" r="6" fill="none" stroke="${c}" stroke-opacity=".6"/>
-   <text x="${colX}" y="${it.ly-4}" text-anchor="${back?'end':'start'}" class="hm" style="fill:${c}">${SHORT[it.k]}</text><text x="${colX}" y="${it.ly+8}" text-anchor="${back?'end':'start'}" class="hv" style="fill:${c}">${sg}</text>`}}
- return out;
+function heatFig(ox,back,z,uid){
+ const blobs=(back?ZB:ZF).flatMap(([k,x,y,rx,ry,both])=>{const v=z[k];if(!v)return[];const c=HEAT[v>0?Math.min(v,2):Math.max(v,-2)];const o=Math.abs(v)>=2?.95:.75;
+  const e=xx=>`<ellipse cx="${xx}" cy="${y}" rx="${rx*1.25}" ry="${ry*1.2}" fill="${c}" opacity="${o}"/>`;return both?[e(x),e(200-x)]:[e(x)]}).join('');
+ const lines=back?`<path d="M100 82V214M80 92Q88 112 96 120M120 92Q112 112 104 120M66 112Q76 140 92 170M134 112Q124 140 108 170M86 196Q100 204 114 196M70 214Q84 236 100 230M130 214Q116 236 100 230M100 214V236M80 252V300M120 252V300M66 324Q80 330 90 324M134 324Q120 330 110 324M78 336Q74 352 78 368M122 336Q126 352 122 368M40 104Q46 120 44 134M160 104Q154 120 156 134" />`
+  :`<path d="M100 96V214M62 124Q78 140 98 128M138 124Q122 140 102 128M58 92Q50 104 48 120M142 92Q150 104 152 120M88 146H112M87 165H113M88 184H112M90 204Q100 210 110 204M100 140V212M70 150Q72 180 78 206M130 150Q128 180 122 206M42 134Q46 146 44 158M158 134Q154 146 156 158M74 254Q82 280 82 306M126 254Q118 280 118 306M88 262Q94 286 90 306M112 262Q106 286 110 306M72 314Q80 320 88 314M128 314Q120 320 112 314M76 340Q72 354 76 368M124 340Q128 354 124 368"/>`;
+ return`<g transform="translate(${ox} 0)"><ellipse cx="100" cy="36" rx="20" ry="25" fill="url(#bg-${uid})" stroke="var(--mute)" stroke-opacity=".35"/>
+ <path d="${BODYD}" fill="url(#bg-${uid})" stroke="var(--mute)" stroke-opacity=".35" stroke-width="1.2"/>
+ <g clip-path="url(#cp-${uid})"><g filter="url(#bl-${uid})">${blobs}</g></g>
+ <g fill="none" stroke="var(--mute)" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round">${lines}</g></g>`;
 }
 let scanUID=0;
-function heatSVG(z,meta){const u='h'+(++scanUID),m=meta||{};
- return`<svg viewBox="0 0 460 420" role="img" class="heat"><title>Análisis corporal</title><defs>
- <pattern id="gr-${u}" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#5ef2ff" stroke-opacity=".07"/></pattern>
- <pattern id="st-${u}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#06202a"/><path d="M0 .5H4" stroke="#5ef2ff" stroke-opacity=".22"/></pattern>
- <linearGradient id="sc-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2ff" stop-opacity="0"/><stop offset=".9" stop-color="#5ef2ff" stop-opacity=".22"/><stop offset="1" stop-color="#bffcff" stop-opacity=".9"/></linearGradient>
- <radialGradient id="vg-${u}" cx=".5" cy=".45" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
- <clipPath id="cp-${u}"><path d="${BODYD}"/></clipPath>
- <filter id="bl-${u}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="gl-${u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
- <rect width="460" height="420" rx="16" fill="#03090d"/><rect width="460" height="420" rx="16" fill="url(#gr-${u})"/>
- <text x="14" y="20" class="hm" fill="#5ef2ff">BODY SCAN${m.date?' · '+m.date:''}</text><text x="446" y="20" text-anchor="end" class="hm" fill="#5ef2ff">${m.bf?'GRASA ~'+esc(m.bf):'SIN DATOS'}</text>
- <path d="M14 26H446" stroke="#5ef2ff" stroke-opacity=".25"/>
- ${heatFig(0,0,z,u)}${heatFig(1,1,z,u)}${callouts(z)}
- <g class="scanl"><rect x="0" y="-60" width="460" height="60" fill="url(#sc-${u})"/></g>
- <rect width="460" height="420" rx="16" fill="url(#vg-${u})" pointer-events="none"/>
- <path d="M14 404H446" stroke="#5ef2ff" stroke-opacity=".25"/><text x="14" y="414" class="hm" fill="#5ef2ff" fill-opacity=".7">${m.mode==='base'?'PUNTO DE PARTIDA':m.date?'CAMBIOS VS. ANÁLISIS ANTERIOR':'ESPERANDO FOTOS'}</text></svg>`}
+function heatSVG(z){const u='h'+(++scanUID);
+ return`<svg viewBox="0 0 420 430" role="img" class="heat"><title>Análisis corporal</title><defs>
+ <linearGradient id="bg-${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--mute)" stop-opacity=".32"/><stop offset=".5" stop-color="var(--mute)" stop-opacity=".12"/><stop offset="1" stop-color="var(--mute)" stop-opacity=".32"/></linearGradient>
+ <clipPath id="cp-${u}"><path d="${BODYD}"/></clipPath><filter id="bl-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+ ${heatFig(0,0,z,u)}${heatFig(220,1,z,u)}<text x="100" y="426" text-anchor="middle" font-size="12" fill="var(--mute)">Frente</text><text x="320" y="426" text-anchor="middle" font-size="12" fill="var(--mute)">Espalda</text></svg>`}
 let scanIdx=null;
 function renderScan(){
  const box=$('#scan');if(!box)return;const L=(ME().scan||[]).filter(x=>x&&x.date&&x.zones).sort((a,b)=>a.date.localeCompare(b.date));
