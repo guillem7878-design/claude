@@ -173,7 +173,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="view" id="v-hoy">
  <div class="head"><div><div class="sub" id="h-date"></div><h1>Resumen</h1></div><button class="ghost" id="h-prev" aria-label="Ver otro día">Otro día</button></div>
  <div class="cc" id="cc"></div>
- <div class="sect"><h2>Coach</h2><span class="small">basado en evidencia</span></div>
+ <div class="sect"><h2>Coach</h2></div>
  <div class="glass card" id="tips"></div>
 </section>
 
@@ -185,11 +185,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="glass card" style="margin-top:14px" id="e-sum"></div>
  <div id="e-list"></div>
  <button class="pri big" id="e-start">Iniciar entrenamiento</button>
- <p class="small" style="margin:10px 4px">Toca un ejercicio para cambiar series, repeticiones, descanso o peso inicial. La app recuerda tus cambios.</p>
  <div class="sect"><h2>Series por músculo</h2><span class="small">esta semana</span></div>
- <div class="glass card"><div id="vol"></div><p class="small">Rojo: series hechas (las indirectas cuentan media). Verde: rango recomendado. Por debajo de ~10 series semanales se crece menos; por encima de ~20 el beneficio extra es pequeño (Schoenfeld 2017; Pelland 2024).</p></div>
- <div class="sect"><h2>Por qué este plan</h2><span class="small">evidencia</span></div>
- <div class="glass card" id="science"></div>
+ <div class="glass card"><div id="vol"></div></div>
  <div class="sect"><h2>Historial</h2></div>
  <div class="glass card" id="hist"></div>
 </section>
@@ -197,7 +194,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <!-- ============ NUTRICIÓN ============ -->
 <section class="view" id="v-comida">
  <div class="head"><div><div class="sub" id="n-date"></div><h1>Nutrición</h1></div><div style="display:flex;gap:4px"><button class="ghost" id="n-prev" aria-label="Día anterior">‹</button><button class="ghost" id="n-next" aria-label="Día siguiente">›</button></div></div>
- <div class="glass card"><div class="rings" id="n-top"></div><p class="small" id="n-energy" style="margin:10px 0 0"></p></div>
+ <div class="glass card"><div class="rings" id="n-top"></div><p class="small" id="n-energy" hidden></p></div>
  <div id="n-meals"></div>
  <button class="pri big" id="n-add">Añadir comida</button>
  <div style="display:flex;gap:10px;margin-top:10px"><button style="flex:1" id="n-copy">Copiar de ayer</button><button style="flex:1" class="ai" id="n-menu">¿Qué como ahora?</button></div>
@@ -208,11 +205,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="view" id="v-progreso">
  <div class="head"><div><div class="sub">Tus datos</div><h1>Progreso</h1></div></div>
  <div class="stats" id="p-stats"></div>
- <div class="glass card chart" style="margin-top:12px"><h3 style="margin-bottom:8px">Peso</h3><div id="wchart"></div><p class="small">Puntos: pesajes diarios. Línea: peso tendencia (media exponencial), la que cuenta.</p></div>
+ <div class="glass card chart" style="margin-top:12px"><h3 style="margin-bottom:8px">Peso</h3><div id="wchart"></div></div>
  <div class="glass card chart"><h3 style="margin-bottom:8px">Calorías, 14 días</h3><div id="kchart"></div></div>
- <div class="glass card"><h3 style="margin-bottom:6px">Fuerza (1RM estimado)</h3><div id="lifts"></div><p class="small">Fórmula de Epley con tu mejor serie. En definición, mantenerla o subirla indica que conservas el músculo.</p></div>
+ <div class="glass card"><h3 style="margin-bottom:6px">Fuerza (1RM estimado)</h3><div id="lifts"></div></div>
  <div class="glass card"><h3 style="margin-bottom:10px">Cintura</h3><div style="display:flex;gap:8px;align-items:end"><label class="f" style="flex:1">Semana del<input type="date" id="c-date"></label><label class="f" style="flex:1">cm<input type="number" step="0.1" inputmode="decimal" id="c-waist"></label><button class="blue" id="c-save">Guardar</button></div><div id="ctab" style="margin-top:8px"></div></div>
- <div class="glass card"><h3 style="margin-bottom:6px">Gasto energético</h3><div class="stats" id="energy"></div><p class="small" id="energynote"></p></div>
+ <div class="glass card"><h3 style="margin-bottom:6px">Gasto energético</h3><div class="stats" id="energy"></div><p class="small" id="energynote" hidden></p></div>
  <div class="glass card ai" id="aiCoach"><h3>Análisis de Claude</h3><p class="small">Envía tus últimos 14 días a Claude para una revisión basada en evidencia.</p><button class="blue big" id="coach-go">Analizar mi semana</button><div class="aiout" id="coach-res" style="margin-top:12px"></div></div>
  <div class="glass card"><details><summary>Mis datos y objetivos</summary>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">
@@ -699,17 +696,17 @@ function weekStats(){
 }
 function tips(){
  const W=weekStats(),en=W.en,T=[],rt=rate();
- if(W.ses<W.expected)T.push(['var(--red)','Vas '+(W.expected-W.ses)+' entreno'+(W.expected-W.ses>1?'s':'')+' por detrás','Hoy toca '+LBL[nextDay()]+'. La constancia pesa más que cualquier detalle del programa.']);
+ if(W.ses<W.expected)T.push(['var(--red)','Vas '+(W.expected-W.ses)+' entreno'+(W.expected-W.ses>1?'s':'')+' por detrás','Hoy toca '+LBL[nextDay()]+'.']);
  else T.push(['var(--ex)','Entrenos al día ('+W.ses+'/'+NDAYS()+')','El próximo es '+LBL[nextDay()]+'.']);
- if(rt==null)T.push(['var(--yellow)','Pésate cada mañana','Con 2 semanas de pesajes y comidas, la app calcula tu gasto real y ajusta las calorías sola.']);
- else if(rt<0.3)T.push(['var(--red)','Pierdes peso lento ('+fmt(rt)+' %/sem)','Revisa que apuntas todo (aceite, bebidas, picoteo). El objetivo ya se ajusta a tu gasto real.']);
+ if(rt==null)T.push(['var(--yellow)','Pésate cada mañana','En ayunas, antes de desayunar.']);
+ else if(rt<0.3)T.push(['var(--red)','Pierdes peso lento ('+fmt(rt)+' %/sem)','Apunta también aceite, bebidas y picoteo.']);
  else if(rt>1.1)T.push(['var(--red)','Pierdes peso muy rápido ('+fmt(rt)+' %/sem)','Por encima del 1 % semanal aumenta la pérdida de músculo (Helms 2014; Garthe 2011). Come algo más.']);
- else T.push(['var(--ex)','Ritmo de pérdida en rango ('+fmt(rt)+' %/sem)','Entre 0,5 y 1 % semanal se conserva mejor el músculo (Garthe 2011).']);
+ else T.push(['var(--ex)','Ritmo de pérdida en rango ('+fmt(rt)+' %/sem)','Sigue así.']);
  const pp=tot(TODAY()).p;
  T.push([pp>=en.prot*0.9?'var(--ex)':'var(--yellow)','Proteína hoy: '+r0(pp)+' de '+r0(en.prot)+' g','Repártela en 3-5 tomas de unos '+r0(0.4*en.w)+' g (Schoenfeld y Aragon 2018).']);
- if(W.sleep!=null&&W.sleep<7)T.push(['var(--red)','Duermes '+fmt(W.sleep)+' h de media','En déficit, dormir poco reduce la pérdida de grasa y aumenta la de músculo (Nedeltcheva 2010).']);
- if(cardioWeek()<CARDIO_GOAL&&(new Date().getDay()+6)%7>=4)T.push(['var(--move)','Cardio: '+cardioWeek()+' de '+CARDIO_GOAL+' min','Haz una sesión de 30-40 min en bici o cinta inclinada, a ser posible no justo antes de un día de pierna.']);
- if(W.steps!=null&&W.steps<8000)T.push(['var(--yellow)','Pasos: '+nf(W.steps)+' de media','Objetivo 10.000 al día: es el gasto extra que menos interfiere con la recuperación y el más fácil de mantener.']);
+ if(W.sleep!=null&&W.sleep<7)T.push(['var(--red)','Duermes '+fmt(W.sleep)+' h de media','Objetivo: 7 h o más.']);
+ if(cardioWeek()<CARDIO_GOAL&&(new Date().getDay()+6)%7>=4)T.push(['var(--move)','Cardio: '+cardioWeek()+' de '+CARDIO_GOAL+' min','Haz 30-40 min en bici o cinta inclinada.']);
+ if(W.steps!=null&&W.steps<8000)T.push(['var(--yellow)','Pasos: '+nf(W.steps)+' de media','Objetivo: 10.000 al día.']);
  if(W.logged<W.n)T.push(['var(--yellow)','Apunta todas las comidas','Llevas '+W.logged+' de '+W.n+' días registrados esta semana.']);
  const st=Object.values(BASE).filter(e=>e.main&&stall(e.id));
  if(st.length>=3)T.push(['var(--red)','Varios ejercicios estancados','Haz una semana de descarga con la mitad de series (Bell 2023) y revisa sueño y déficit.']);
@@ -738,7 +735,7 @@ function renderHome(){
  const w=S.weights[TODAY()],tm=trendMap(),tr=tm[TODAY()],rt=rate();
  const mon=monday(new Date()),wk=weekSess(mon),names=['L','M','X','J','V','S','D'];
  const steps=+dd.steps||0,sleep=+dd.sleep||0;
- $('#cc').innerHTML=(weekChosen()?'':`<div class="tile glass w4" style="cursor:default"><span class="lab">Nueva semana</span><span class="val" style="font-size:20px">¿Cuántos días puedes entrenar?</span><div class="dpick">${[2,3,4,5].map(n=>`<button data-days="${n}" class="${n===NDAYS()?'on':''}">${n}</button>`).join('')}</div><span class="small">El plan se ajusta solo a los días que elijas.</span></div>`)+`
+ $('#cc').innerHTML=(weekChosen()?'':`<div class="tile glass w4" style="cursor:default"><span class="lab">Nueva semana</span><span class="val" style="font-size:20px">¿Cuántos días puedes entrenar?</span><div class="dpick">${[2,3,4,5].map(n=>`<button data-days="${n}" class="${n===NDAYS()?'on':''}">${n}</button>`).join('')}</div></div>`)+`
  <button class="tile glass w2 h2" data-go="comida"><span class="lab">Actividad de hoy</span><div class="rings">${ringsSVG([{t:'Calorías',c:'var(--move)',p:t.kcal/en.kcal},{t:'Proteína',c:'var(--ex)',p:t.p/en.prot},{t:'Pasos',c:'var(--stand)',p:steps/10000}])}<div class="rl"><span><span class="small">Calorías</span><b style="color:var(--move)">${nf(t.kcal)}<small class="small">/${nf(en.kcal)}</small></b></span><span><span class="small">Proteína</span><b style="color:var(--ex)">${r0(t.p)}<small class="small">/${r0(en.prot)} g</small></b></span><span><span class="small">Pasos</span><b style="color:var(--stand)">${steps?nf(steps):'—'}<small class="small">/10.000</small></b></span></div></div></button>
  <button class="tile start w2" id="t-start"><span class="lab">${live?'Entreno en curso':'Iniciar entrenamiento'}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="val">${LBL[live?draft.day:nd]}<br><small>${EX[live?draft.day:nd].length} ejercicios · ~${estMin(live?draft.day:nd)} min</small></span><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></span></button>
  <button class="tile glass" data-sheet="weight"><span class="lab"><span class="dot" style="background:var(--blue)"></span>Peso</span><span class="val">${w?fmt(w.kg):tr!=null?fmt(tr):'—'}<small> kg</small></span><span class="small">${rt!=null?(rt>=0?'↓ ':'↑ ')+fmt(Math.abs(rt))+' %/sem':w?'Hoy':'Toca para apuntar'}</span></button>
@@ -749,7 +746,7 @@ function renderHome(){
  <button class="tile glass w4" data-sheet="cardio"><span class="lab"><span class="dot" style="background:var(--move)"></span>Cardio esta semana</span><span class="val" style="font-size:20px">${cardioWeek()} <small>/ ${CARDIO_GOAL} min · zona 2</small></span><span class="small">${+dd.cardio?'Hoy: '+dd.cardio+' min':'Toca para apuntar el de hoy'}</span></button>
  <button class="tile glass w2" id="t-food"><span class="lab"><span class="dot" style="background:var(--move)"></span>Añadir comida</span><span class="val" style="font-size:20px">${nf(Math.max(0,en.kcal-t.kcal))} <small>kcal restantes</small></span></button>
  <button class="tile glass w2" data-sheet="waist"><span class="lab"><span class="dot" style="background:var(--yellow)"></span>Cintura</span><span class="val" style="font-size:20px">${(()=>{const c=Object.entries(S.checkins).filter(([,v])=>v.waist).sort((a,b)=>b[0].localeCompare(a[0]))[0];return c?fmt(c[1].waist)+' <small>cm</small>':'— <small>los domingos</small>'})()}</span></button>`;
- $('#tips').innerHTML=tips().slice(0,5).map(([c,t,s,a])=>`<div class="tip"><span class="dot" style="background:${c}"></span><div><b>${esc(t)}</b><small>${esc(s)}</small>${a==='skipdl'?'<div><button class="ghost" id="dl-done" style="padding:0">Me encuentro bien: saltar descarga</button></div>':''}</div></div>`).join('');
+ $('#tips').innerHTML=tips().slice(0,5).map(([c,t,s,a])=>`<div class="tip"><span class="dot" style="background:${c}"></span><div><b>${esc(t)}</b><small>${esc(String(s).replace(/\s*\([^()]*\b(19|20)\d\d[^()]*\)/g,''))}</small>${a==='skipdl'?'<div><button class="ghost" id="dl-done" style="padding:0">Me encuentro bien: saltar descarga</button></div>':''}</div></div>`).join('');
  const dl=$('#dl-done');if(dl)dl.onclick=()=>{setMe({block:monKey()});toast('Empiezas un bloque nuevo')};
 }
 $('#cc').addEventListener('click',e=>{
@@ -764,7 +761,7 @@ const CARDIO_GOAL=120;
 function cardioWeek(){const m=key(monday(new Date()));let t=0;for(let i=0;i<7;i++)t+=+dayDoc(addD(m,i)).cardio||0;return t}
 function setDays(n){const w={...(ME().weeks||{})};w[monKey()]=n;setMe({weeks:w});eDay=null;toast(n+' días: '+TPL[n].t)}
 function daysSheet(){openSheet(shead('Días esta semana')+`<p class="sub">Elige cuántos días puedes ir. El programa cambia para que cada músculo reciba su volumen semanal.</p><div style="display:grid;gap:8px">${[2,3,4,5].map(n=>`<button class="glass" data-n="${n}" style="text-align:left;padding:14px;border-radius:16px;${n===NDAYS()?'outline:2px solid var(--blue)':''}"><b>${n} días · ${TPL[n].t}</b><br><small class="small">${TPL[n].d}</small></button>`).join('')}</div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;setDays(+b.dataset.n);closeSheet()})})}
-function blockHTML(){const w=blockWeek();return`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Bloque · semana ${w} de ${BLOCK}</b><span class="small">${w===BLOCK?'Descarga':'RIR objetivo '+RIRW[w-1]}</span></div><div class="blk">${Array.from({length:BLOCK},(_,i)=>`<i class="${i+1<w?'d':i+1===w?'t':''}${i===BLOCK-1?' dl':''}"></i>`).join('')}</div><p class="small" style="margin:6px 0 0">${w===1?'Semana de entrada: deja 3 reps en reserva y asienta la técnica.':w===BLOCK?'Mismo peso, mitad de series. Recuperas y vuelves más fuerte.':w===BLOCK-1?'Semana más dura: apura cerca del fallo.':'Cada semana un poco más cerca del fallo. Sube el peso cuando llegues al máximo de reps.'}</p>`}
+function blockHTML(){const w=blockWeek();return`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Bloque · semana ${w} de ${BLOCK}</b><span class="small">${w===BLOCK?'Descarga':'RIR objetivo '+RIRW[w-1]}</span></div><div class="blk">${Array.from({length:BLOCK},(_,i)=>`<i class="${i+1<w?'d':i+1===w?'t':''}${i===BLOCK-1?' dl':''}"></i>`).join('')}</div><p class="small" style="margin:6px 0 0">${w===1?'Deja 3 reps en reserva.':w===BLOCK?'Descarga: mismo peso, mitad de series.':w===BLOCK-1?'Semana más dura: casi al fallo.':'Sube el peso al llegar al máximo de reps.'}</p>`}
 function metricSheet(kind,k){
  if(kind==='waist'){const id=key(monday(parse(k)));openSheet(shead('Cintura')+`<p class="sub">Mídela los domingos a la altura del ombligo, relajado. Es el mejor indicador de pérdida de grasa junto al peso.</p>`+stepper('m-v',(S.checkins[id]||{}).waist||'',`Semana del ${dm(id)} (cm)`)+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{bindSteppers(r,{'m-v':0.5});r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;if(!(v>40&&v<200)){r.querySelector('#m-err').textContent='Pon una medida entre 40 y 200 cm';return}put('checkins',id,{...(S.checkins[id]||{}),waist:v});closeSheet();toast('Cintura guardada')}});return}
  if(kind==='day'){openSheet(shead('Otro día')+`<label class="f">Fecha<input type="date" id="m-d" value="${addD(TODAY(),-1)}" max="${TODAY()}"></label><div style="display:grid;gap:8px;margin-top:12px"><button data-k="weight">Peso de ese día</button><button data-k="sleep">Sueño de ese día</button><button data-k="steps">Pasos de ese día</button><button data-k="cardio">Cardio de ese día</button><button data-k="food">Comidas de ese día</button></div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=r.querySelector('#m-d').value||TODAY();if(b.dataset.k==='food'){cur=d;closeSheet();location.hash='comida';renderFood();return}metricSheet(b.dataset.k,d)})});return}
@@ -795,7 +792,7 @@ function renderPlan(){
  $('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):'Iniciar '+LBL[eDay];
  const vol=volume(weekSess(monday(new Date()))),sc=22;
  $('#vol').innerHTML=MUS.map(([k,n,lo,hi])=>`<div class="vol"><span>${n}</span><span class="t"><s style="left:${lo/sc*100}%;width:${(Math.min(hi,sc)-lo)/sc*100}%"></s><i style="width:${Math.min(100,vol.v[k]/sc*100)}%"></i></span><b>${fmt(vol.v[k])}/${fmt(vol.plan[k])}</b></div>`).join('');
- $('#science').innerHTML=SCI.map(([t,x])=>`<div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>${t}</b><small>${x}</small></div></div>`).join('');
+ if($('#science'))$('#science').innerHTML=SCI.map(([t,x])=>`<div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>${t}</b><small>${x}</small></div></div>`).join('');
  const l=sessList();
  $('#hist').innerHTML=l.length?l.slice().reverse().slice(0,20).map(s=>{const n=Object.values(s.sets||{}).reduce((t,a)=>t+a.length,0);return`<div class="row"><div class="grow"><b>${esc(LBL[s.day]||s.day)}</b> <small>${dm(s.date)}${s.min?' · '+s.min+' min':''}</small><br><small>${n} series</small></div><button class="ghost" style="color:var(--red)" data-del="${esc(s.id)}">Borrar</button></div>`}).join(''):'<p class="sub" style="margin:0">Aún no hay entrenos. El primero es el más importante.</p>';
 }
@@ -814,7 +811,6 @@ function exSheet(id){
  ${stepper('x-kg',e.kg0,'Peso inicial (kg), solo si no hay historial')}
  <p class="err" id="x-err"></p>
  <button class="blue big" id="x-save">Guardar cambios</button><button class="ghost" id="x-reset" style="width:100%;margin-top:6px">Restablecer valores recomendados</button>
- <p class="small">Evidencia: cualquier rango entre 5 y 30 repeticiones hace crecer si llegas cerca del fallo (Schoenfeld 2017). En los ejercicios básicos, descansar 2-3 min rinde más que 1 min (Schoenfeld 2016); en aislamiento, 1-2 min basta. Recomendado aquí: ${BASE[id].s} × ${BASE[id].r[0]}-${BASE[id].r[1]}, ${restTxt(BASE[id].rest)}, RIR ${e.rir}.</p>
  ${h.length?'<div class="stl">Últimas sesiones</div>'+h.map(x=>`<div class="row"><small style="width:3.5em">${dm(x.date)}</small><span class="grow">${x.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(' · ')}</span></div>`).join(''):''}`,r=>{
   bindSteppers(r,{'x-s':1,'x-rest':15,'x-r0':1,'x-r1':1,'x-kg':e.inc});
   const up=r.querySelector('#x-up');if(up)up.onchange=async()=>{const f=up.files[0];if(!f)return;const er=r.querySelector('#x-uperr');if(f.size>32*1024*1024){er.textContent='Máximo 32 MB. Recorta el vídeo o usa un GIF.';return}
@@ -1004,9 +1000,10 @@ function renderProg(){
  drawW();drawK();
  $('#lifts').innerHTML=Object.values(BASE).filter(e=>e.main).map(e=>{
   const pts=histFor(e.id).map(x=>x.best);
-  if(!pts.length)return`<div class="row lift"><span>${esc(e.n)}</span><span class="small">Sin datos</span><span></span></div>`;
+  if(!pts.length)return'';
   const mn=Math.min(...pts),mx=Math.max(...pts),W=120,H=30,p=pts.map((v,i)=>[(pts.length<2?W/2:i/(pts.length-1)*W),H-4-(mx===mn?.5:(v-mn)/(mx-mn))*(H-8)]),dl=pts[pts.length-1]-pts[0];
   return`<div class="row lift"><span>${esc(e.n)}${stall(e.id)?' <span class="chip warn">estancado</span>':''}</span><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--ex)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" points="${p.map(q=>q.join(',')).join(' ')}"/></svg><span style="text-align:right;font-weight:600">${fmt(pts[pts.length-1])}<br><small style="color:${dl>=0?'var(--ex)':'var(--red)'}">${dl>=0?'+':''}${fmt(dl)}</small></span></div>`}).join('');
+ if(!$('#lifts').innerHTML)$('#lifts').innerHTML='<p class="sub">Aparece tras tu primer entreno.</p>';
  const c=Object.entries(S.checkins).filter(([,v])=>v.waist).sort((x,y)=>y[0].localeCompare(x[0])).slice(0,8);
  $('#ctab').innerHTML=c.map(([d,v],i)=>{const nx=c[i+1],df=nx?v.waist-nx[1].waist:null;return`<div class="row"><span class="grow">Semana del ${dm(d)}</span><b>${fmt(v.waist)} cm</b><small style="width:4.5em;text-align:right">${df==null?'':(df>0?'+':'')+fmt(df)}</small></div>`}).join('');
  const en=energy();
