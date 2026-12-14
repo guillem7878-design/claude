@@ -163,6 +163,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .today b{display:block;font-size:15px;font-weight:600}.today small{color:var(--mute);font-size:12.5px}.today .grow{flex:1;min-width:0}.today i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}.today .ss{box-shadow:inset 3px 0 0 var(--orange)}
 .nextc{display:flex;gap:12px;align-items:center}.nextc .th{width:84px;height:84px;flex:none}.nextc .th .anim{height:100%;padding:2px}.nextc h3{margin:2px 0}.big2{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .gq{display:flex;align-items:center;gap:6px;margin-top:6px}.gq button{min-height:34px;width:38px;padding:0;border-radius:10px;font-size:18px}.gq input{width:72px;min-height:34px;padding:0 6px;text-align:center;font-weight:600;border-radius:10px}.gq span{font-size:13px;color:var(--mute)}
+.heat{display:block;width:100%;height:auto;max-height:420px;margin:8px auto 0}.hleg{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.hleg b{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0a84ff,#64d2ff,var(--fill),#ff9f0a,#ff2d20)}
+#scan .row .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -205,6 +207,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="view" id="v-progreso">
  <div class="head"><div><div class="sub">Tus datos</div><h1>Progreso</h1></div></div>
  <div class="stats" id="p-stats"></div>
+ <div class="glass card" id="scan" style="margin-top:12px"></div>
  <div class="glass card chart" style="margin-top:12px"><h3 style="margin-bottom:8px">Peso</h3><div id="wchart"></div></div>
  <div class="glass card chart"><h3 style="margin-bottom:8px">Calorías, 14 días</h3><div id="kchart"></div></div>
  <div class="glass card"><h3 style="margin-bottom:6px">Fuerza (1RM estimado)</h3><div id="lifts"></div></div>
@@ -994,10 +997,57 @@ $('#coach-go').onclick=async()=>{
 };
 
 /* ======================= PROGRESO ======================= */
+
+/* ======================= ANÁLISIS CORPORAL (silueta con zonas de calor) ======================= */
+const ZONES={hombros:'Hombros',pecho:'Pecho',biceps:'Bíceps',triceps:'Tríceps',antebrazos:'Antebrazos',abdomen:'Abdomen',cintura:'Cintura y flancos',trapecio:'Trapecio',dorsales:'Espalda (dorsales)',lumbar:'Zona lumbar',gluteos:'Glúteos',cuadriceps:'Cuádriceps',isquios:'Isquios',gemelos:'Gemelos'};
+// [zona, x, y, rx, ry, ambos lados]
+const ZF=[['hombros',45,101,12,12,1],['pecho',77,114,19,15,1],['biceps',41,140,9,14,1],['antebrazos',34,188,8,17,1],['abdomen',100,170,17,30,0],['cintura',66,180,9,16,1],['cuadriceps',79,268,17,33,1],['gemelos',79,352,10,20,1]];
+const ZB=[['trapecio',100,84,24,11,0],['hombros',46,100,12,12,1],['dorsales',74,142,17,26,1],['triceps',42,140,9,15,1],['antebrazos',34,188,8,17,1],['lumbar',100,198,15,13,0],['cintura',66,182,9,14,1],['gluteos',81,226,18,17,1],['isquios',80,286,15,27,1],['gemelos',80,350,11,21,1]];
+const HEAT={2:'#ff2d20',1:'#ff9f0a','-1':'#64d2ff','-2':'#0a84ff'};
+function bodyPath(){
+ const L=[[90,62],[88,73],[70,80],[53,88],[43,99],[38,118],[35,142],[32,166],[29,190],[26,214],[24,231],[29,241],[37,233],[40,213],[44,189],[48,166],[51,142],[56,124],[60,150],[64,176],[61,201],[62,222],[65,252],[69,292],[69,321],[72,350],[75,384],[69,401],[90,404],[89,385],[90,350],[90,320],[93,291],[97,252],[100,236]];
+ const pts=[...L,...L.slice(0,-1).reverse().map(([x,y])=>[200-x,y])],n=pts.length;
+ let d=`M${pts[0][0]} ${pts[0][1]}`;
+ for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+  d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}
+ return d+'Z';
+}
+const BODYD=bodyPath();
+function heatFig(ox,back,z,uid){
+ const blobs=(back?ZB:ZF).flatMap(([k,x,y,rx,ry,both])=>{const v=z[k];if(!v)return[];const c=HEAT[v>0?Math.min(v,2):Math.max(v,-2)];const o=Math.abs(v)>=2?.95:.75;
+  const e=xx=>`<ellipse cx="${xx}" cy="${y}" rx="${rx*1.25}" ry="${ry*1.2}" fill="${c}" opacity="${o}"/>`;return both?[e(x),e(200-x)]:[e(x)]}).join('');
+ const lines=back?`<path d="M100 92V228M74 120Q86 136 92 168M126 120Q114 136 108 168M72 214Q100 226 128 214M100 214V240" />`
+  :`<path d="M100 98V150M62 124Q80 134 98 124M138 124Q120 134 102 124M86 146H114M85 166H115M86 186H115M88 205Q100 214 112 205M100 146V212M70 300Q80 306 90 300M110 300Q120 306 130 300"/>`;
+ return`<g transform="translate(${ox} 0)"><ellipse cx="100" cy="36" rx="20" ry="25" fill="url(#bg-${uid})" stroke="var(--mute)" stroke-opacity=".35"/>
+ <path d="${BODYD}" fill="url(#bg-${uid})" stroke="var(--mute)" stroke-opacity=".35" stroke-width="1.2"/>
+ <g clip-path="url(#cp-${uid})"><g filter="url(#bl-${uid})">${blobs}</g></g>
+ <g fill="none" stroke="var(--mute)" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round">${lines}</g></g>`;
+}
+let scanUID=0;
+function heatSVG(z){const u='h'+(++scanUID);
+ return`<svg viewBox="0 0 420 430" role="img" class="heat"><title>Análisis corporal</title><defs>
+ <linearGradient id="bg-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--fill)"/><stop offset="1" stop-color="var(--fill)" stop-opacity=".55"/></linearGradient>
+ <clipPath id="cp-${u}"><path d="${BODYD}"/></clipPath><filter id="bl-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+ ${heatFig(0,0,z,u)}${heatFig(220,1,z,u)}<text x="100" y="426" text-anchor="middle" font-size="12" fill="var(--mute)">Frente</text><text x="320" y="426" text-anchor="middle" font-size="12" fill="var(--mute)">Espalda</text></svg>`}
+let scanIdx=null;
+function renderScan(){
+ const box=$('#scan');if(!box)return;const L=(ME().scan||[]).filter(x=>x&&x.date&&x.zones).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!L.length){box.innerHTML=`<h3>Análisis corporal</h3>${heatSVG({})}<p class="sub" style="text-align:center;margin:4px 0 0">Mándame fotos de frente, lado y espalda y marco aquí qué zonas crecen y cuáles pierden grasa.</p>`;return}
+ const i=scanIdx==null||scanIdx>=L.length?L.length-1:scanIdx,sc=L[i],base=sc.mode==='base';
+ const zs=Object.entries(sc.zones).filter(([k,v])=>ZONES[k]&&v).sort((a,b)=>b[1]-a[1]);
+ const lab=v=>base?(v>0?(v>1?'Muy desarrollado':'Bien desarrollado'):(v<-1?'Prioridad alta':'A mejorar')):(v>0?(v>1?'Crece mucho':'Crece'):(v<-1?'Pierde mucha grasa':'Más definido'));
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Análisis corporal</h3><span class="small">${dm(sc.date)}${sc.bf?' · grasa ~'+esc(sc.bf):''}</span></div>
+ ${L.length>1?`<div class="seg" style="margin:8px 0 0">${L.map((x,k)=>`<button data-scan="${k}" class="${k===i?'on':''}">${dm(x.date)}</button>`).join('')}</div>`:''}
+ ${heatSVG(sc.zones)}
+ <div class="hleg"><span>${base?'A mejorar':'Pierde grasa'}</span><b></b><span>${base?'Zona fuerte':'Crece'}</span></div>
+ ${sc.summary?`<p class="sub" style="margin:10px 0 4px">${esc(sc.summary)}</p>`:''}
+ ${zs.map(([k,v])=>`<div class="row"><span class="dot" style="background:${HEAT[Math.max(-2,Math.min(2,v))]}"></span><div class="grow"><b style="font-weight:600">${ZONES[k]}</b> <small>${lab(v)}</small>${sc.notes&&sc.notes[k]?`<br><small>${esc(sc.notes[k])}</small>`:''}</div></div>`).join('')}`;
+ box.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>{scanIdx=+b.dataset.scan;renderScan()});
+}
 function renderProg(){
  const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)],rt=rate();
  $('#p-stats').innerHTML=[['Tendencia',a!=null?fmt(a)+' kg':'—'],['7 días',a!=null&&b!=null?(a-b>0?'+':'')+fmt(a-b)+' kg':'—'],['Ritmo',rt!=null?fmt(rt)+' %/sem':'—']].map(([l,v])=>`<div class="glass stat"><small>${l}</small><b>${esc(v)}</b></div>`).join('');
- drawW();drawK();
+ drawW();drawK();renderScan();
  $('#lifts').innerHTML=Object.values(BASE).filter(e=>e.main).map(e=>{
   const pts=histFor(e.id).map(x=>x.best);
   if(!pts.length)return'';
