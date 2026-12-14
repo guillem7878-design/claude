@@ -184,9 +184,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="head"><div><div class="sub" id="e-sub"></div><h1>Entreno</h1></div></div>
  <div class="glass card" id="e-block" style="margin-bottom:12px"></div>
  <div class="seg" id="e-seg" role="tablist" aria-label="Rutina"></div>
+ <button class="pri big" id="e-start" style="margin-top:12px">Iniciar entrenamiento</button>
  <div class="glass card" style="margin-top:14px" id="e-sum"></div>
  <div id="e-list"></div>
- <button class="pri big" id="e-start">Iniciar entrenamiento</button>
  <div class="sect"><h2>Series por músculo</h2><span class="small">esta semana</span></div>
  <div class="glass card"><div id="vol"></div></div>
  <div class="sect"><h2>Historial</h2></div>
@@ -738,9 +738,8 @@ function renderHome(){
  const w=S.weights[TODAY()],tm=trendMap(),tr=tm[TODAY()],rt=rate();
  const mon=monday(new Date()),wk=weekSess(mon),names=['L','M','X','J','V','S','D'];
  const steps=+dd.steps||0,sleep=+dd.sleep||0;
- $('#cc').innerHTML=(weekChosen()?'':`<div class="tile glass w4" style="cursor:default"><span class="lab">Nueva semana</span><span class="val" style="font-size:20px">¿Cuántos días puedes entrenar?</span><div class="dpick">${[2,3,4,5].map(n=>`<button data-days="${n}" class="${n===NDAYS()?'on':''}">${n}</button>`).join('')}</div></div>`)+`
+ $('#cc').innerHTML=`<button class="tile start w4" id="t-start"><span class="lab">${live?'Entreno en curso':'Iniciar entrenamiento'}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="val">${LBL[live?draft.day:nd]}<br><small>${EX[live?draft.day:nd].length} ejercicios · ~${estMin(live?draft.day:nd)} min</small></span><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></span></button>`+(weekChosen()?'':`<div class="tile glass w4" style="cursor:default"><span class="lab">Nueva semana</span><span class="val" style="font-size:20px">¿Cuántos días puedes entrenar?</span><div class="dpick">${[2,3,4,5].map(n=>`<button data-days="${n}" class="${n===NDAYS()?'on':''}">${n}</button>`).join('')}</div></div>`)+`
  <button class="tile glass w2 h2" data-go="comida"><span class="lab">Actividad de hoy</span><div class="rings">${ringsSVG([{t:'Calorías',c:'var(--move)',p:t.kcal/en.kcal},{t:'Proteína',c:'var(--ex)',p:t.p/en.prot},{t:'Pasos',c:'var(--stand)',p:steps/10000}])}<div class="rl"><span><span class="small">Calorías</span><b style="color:var(--move)">${nf(t.kcal)}<small class="small">/${nf(en.kcal)}</small></b></span><span><span class="small">Proteína</span><b style="color:var(--ex)">${r0(t.p)}<small class="small">/${r0(en.prot)} g</small></b></span><span><span class="small">Pasos</span><b style="color:var(--stand)">${steps?nf(steps):'—'}<small class="small">/10.000</small></b></span></div></div></button>
- <button class="tile start w2" id="t-start"><span class="lab">${live?'Entreno en curso':'Iniciar entrenamiento'}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="val">${LBL[live?draft.day:nd]}<br><small>${EX[live?draft.day:nd].length} ejercicios · ~${estMin(live?draft.day:nd)} min</small></span><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></span></button>
  <button class="tile glass" data-sheet="weight"><span class="lab"><span class="dot" style="background:var(--blue)"></span>Peso</span><span class="val">${w?fmt(w.kg):tr!=null?fmt(tr):'—'}<small> kg</small></span><span class="small">${rt!=null?(rt>=0?'↓ ':'↑ ')+fmt(Math.abs(rt))+' %/sem':w?'Hoy':'Toca para apuntar'}</span></button>
  <button class="tile glass" data-sheet="sleep"><span class="lab"><span class="dot" style="background:var(--stand)"></span>Sueño</span><span class="val">${sleep?fmt(sleep):'—'}<small> h</small></span><span class="small">${sleep?(sleep>=7?'Bien':'Menos de 7 h'):'Anoche'}</span></button>
  <button class="tile glass" data-sheet="steps"><span class="lab"><span class="dot" style="background:var(--ex)"></span>Pasos</span><span class="val">${steps?nf(steps):'—'}</span><span class="small">de la Fitbit</span></button>
