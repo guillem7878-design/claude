@@ -771,8 +771,8 @@ function renderHome(){
  $('#cc').innerHTML=`<button class="tile start w4" id="t-start"><span class="lab">${live?'Entreno en curso':'Iniciar entrenamiento'}</span><span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="val">${LBL[live?draft.day:nd]}<br><small>${EX[live?draft.day:nd].length} ejercicios · ~${estMin(live?draft.day:nd)} min</small></span><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></span></button>`+(weekChosen()?'':`<div class="tile glass w4" style="cursor:default"><span class="lab">Nueva semana</span><span class="val" style="font-size:20px">¿Cuántos días puedes entrenar?</span><div class="dpick">${[2,3,4,5].map(n=>`<button data-days="${n}" class="${n===NDAYS()?'on':''}">${n}</button>`).join('')}</div></div>`)+`
  <button class="tile glass w2 h2 fueltile" data-go="comida">${fuelHTML(t,en,steps)}</button>
  <button class="tile glass" data-sheet="weight"><span class="lab"><span class="dot" style="background:var(--blue)"></span>Peso</span><span class="val">${w?fmt(w.kg):tr!=null?fmt(tr):'—'}<small> kg</small></span><span class="small">${rt!=null?(rt>=0?'↓ ':'↑ ')+fmt(Math.abs(rt))+' %/sem':w?'Hoy':'Toca para apuntar'}</span></button>
- <button class="tile glass" data-sheet="sleep"><span class="lab"><span class="dot" style="background:var(--stand)"></span>Sueño</span><span class="val">${sleep?fmt(sleep):'—'}<small> h</small></span><span class="small">${sleep?(sleep>=7?'Bien':'Menos de 7 h'):'Anoche'}</span></button>
- <button class="tile glass" data-sheet="steps"><span class="lab"><span class="dot" style="background:var(--ex)"></span>Pasos</span><span class="val">${steps?nf(steps):'—'}</span><span class="small">de la Fitbit</span></button>
+ <button class="tile glass" data-sheet="sleep"><span class="lab"><span class="dot" style="background:var(--stand)"></span>Sueño</span><span class="val">${sleep?fmt(sleep):'—'}<small> h</small></span><span class="small">${sleep?(sleep>=7?'Bien':'Menos de 7 h'):'Anoche'}${dd.auto&&dd.auto.sleep?' · auto':''}</span></button>
+ <button class="tile glass" data-sheet="steps"><span class="lab"><span class="dot" style="background:var(--ex)"></span>Pasos</span><span class="val">${steps?nf(steps):'—'}</span><span class="small">${fitLabel(dd)}</span></button>
  <button class="tile glass" data-go="progreso"><span class="lab"><span class="dot" style="background:var(--orange)"></span>Nota semanal</span><span class="val">${W.score}<small>/100</small></span><span class="small">Racha: ${streak()} sem.</span></button>
  <div class="tile glass w4" style="cursor:default"><span class="lab">Semana de entreno · ${wk.length}/${NDAYS()}</span><div class="week">${names.map((n,i)=>{const k=addD(key(mon),i),s=wk.find(x=>x.date===k);return`<span class="${k===TODAY()?'t':''}"><i class="${s?'d':''}">${s?esc((LBL[s.day]||s.day).slice(0,2)):''}</i>${n}</span>`}).join('')}</div></div>
  <button class="tile glass w4" data-sheet="cardio"><span class="lab"><span class="dot" style="background:var(--move)"></span>Cardio esta semana</span><span class="val" style="font-size:20px">${cardioWeek()} <small>/ ${CARDIO_GOAL} min · zona 2</small></span><span class="small">${+dd.cardio?'Hoy: '+dd.cardio+' min':'Toca para apuntar el de hoy'}</span></button>
@@ -798,10 +798,10 @@ function metricSheet(kind,k){
  if(kind==='waist'){const id=key(monday(parse(k)));openSheet(shead('Cintura')+`<p class="sub">Mídela los domingos a la altura del ombligo, relajado. Es el mejor indicador de pérdida de grasa junto al peso.</p>`+stepper('m-v',(S.checkins[id]||{}).waist||'',`Semana del ${dm(id)} (cm)`)+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{bindSteppers(r,{'m-v':0.5});r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;if(!(v>40&&v<200)){r.querySelector('#m-err').textContent='Pon una medida entre 40 y 200 cm';return}put('checkins',id,{...(S.checkins[id]||{}),waist:v});closeSheet();toast('Cintura guardada')}});return}
  if(kind==='day'){openSheet(shead('Otro día')+`<label class="f">Fecha<input type="date" id="m-d" value="${addD(TODAY(),-1)}" max="${TODAY()}"></label><div style="display:grid;gap:8px;margin-top:12px"><button data-k="weight">Peso de ese día</button><button data-k="sleep">Sueño de ese día</button><button data-k="steps">Pasos de ese día</button><button data-k="cardio">Cardio de ese día</button><button data-k="food">Comidas de ese día</button></div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=r.querySelector('#m-d').value||TODAY();if(b.dataset.k==='food'){cur=d;closeSheet();location.hash='comida';renderFood();return}metricSheet(b.dataset.k,d)})});return}
  const cfg={weight:['Peso','kg',0.1,S.weights[k]?S.weights[k].kg:(wSeries().slice(-1)[0]||{}).kg||P().w0,'Pésate por la mañana, en ayunas y después de ir al baño. La app usa la media, así que el peso de un día no importa.'],sleep:['Sueño','horas',0.25,dayDoc(k).sleep||7.5,'Copia las horas de sueño de la Fitbit. Objetivo: 7-9 h; en déficit, dormir poco hace perder más músculo (Nedeltcheva 2010).'],steps:['Pasos','pasos',500,dayDoc(k).steps||8000,'Copia los pasos de la Fitbit. Objetivo: 10.000 al día.'],cardio:['Cardio','minutos',5,dayDoc(k).cardio||30,'Minutos de cardio a ritmo de zona 2 (puedes hablar). Bici o cinta inclinada interfieren menos con la pierna que correr (Wilson 2012). Objetivo: 120 min a la semana.']}[kind];
- openSheet(shead(cfg[0]+(k===TODAY()?' de hoy':' · '+dm(k)))+`<p class="sub">${cfg[4]}</p>`+stepper('m-v',cfg[3],cfg[1])+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>${(kind==='weight'?S.weights[k]:dayDoc(k)[kind])?'<button class="ghost" id="m-del" style="width:100%;margin-top:6px;color:var(--red)">Borrar dato</button>':''}`,r=>{
+ openSheet(shead(cfg[0]+(k===TODAY()?' de hoy':' · '+dm(k)))+`<p class="sub">${cfg[4]}</p>${(kind==='steps'||kind==='sleep')?`<p class="small" style="margin:-4px 0 10px">${esc(fitStatus())}</p>`:''}`+stepper('m-v',cfg[3],cfg[1])+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>${(kind==='weight'?S.weights[k]:dayDoc(k)[kind])?'<button class="ghost" id="m-del" style="width:100%;margin-top:6px;color:var(--red)">Borrar dato</button>':''}`,r=>{
   bindSteppers(r,{'m-v':cfg[2]});
-  r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;const ok=kind==='weight'?v>30&&v<300:kind==='sleep'?v>0&&v<=16:v>0&&v<100000;if(!ok){r.querySelector('#m-err').textContent='Revisa el valor';return}if(kind==='weight')put('weights',k,{kg:v});else updDay(k,d=>{d[kind]=v});closeSheet();toast('Guardado')};
-  const dbt=r.querySelector('#m-del');if(dbt)dbt.onclick=()=>{if(kind==='weight')del('weights',k);else updDay(k,d=>{delete d[kind]});closeSheet()};
+  r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;const ok=kind==='weight'?v>30&&v<300:kind==='sleep'?v>0&&v<=16:v>0&&v<100000;if(!ok){r.querySelector('#m-err').textContent='Revisa el valor';return}if(kind==='weight')put('weights',k,{kg:v});else updDay(k,d=>{d[kind]=v;if(d.auto)delete d.auto[kind]});closeSheet();toast('Guardado')};
+  const dbt=r.querySelector('#m-del');if(dbt)dbt.onclick=()=>{if(kind==='weight')del('weights',k);else updDay(k,d=>{delete d[kind];if(d.auto)delete d.auto[kind]});closeSheet()};
  });
 }
 
@@ -1117,6 +1117,51 @@ const VIEWS=['hoy','entreno','comida','progreso'];
 function route(){let v=(location.hash||'#hoy').slice(1);if(v==='registro'||v==='coach')v=v==='coach'?'progreso':'hoy';if(!VIEWS.includes(v))v='hoy';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='progreso'){drawW();drawK()}scrollTo({top:0})}
 addEventListener('hashchange',route);
 for(const c in S)S[c]=LS.get(c);
+
+/* ======================= SINCRONIZACIÓN FITBIT (atajo iPhone → Google Drive) ======================= */
+const FIT_FILE='gym-fitbit.json';
+let FIT={st:'off',at:0,msg:''},fitMcp=null,fitBusy=false,fitLast=0;
+function fitLabel(dd){if(dd.auto&&dd.auto.steps)return 'Auto · Fitbit';if(FIT.st==='err')return 'Sin sincronizar';return 'de la Fitbit'}
+function fitStatus(){
+ if(FIT.st==='ok')return 'Sincronización automática activa'+(FIT.at?' · último dato '+new Date(FIT.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'. Si lo cambias a mano, se respeta tu valor.';
+ if(FIT.st==='wait')return 'Sincronización lista: esperando el primer envío del atajo del iPhone.';
+ if(FIT.st==='err')return FIT.msg;
+ return 'Sincronización automática no disponible en esta vista.';
+}
+function fitPayload(r){let p=r&&r.payload!==undefined?r.payload:r;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}return p}
+async function syncFit(force){
+ if(!fitMcp||fitBusy)return;if(!force&&Date.now()-fitLast<120000)return;
+ fitBusy=true;fitLast=Date.now();
+ try{
+  const sr=fitPayload(await fitMcp.callTool('Google Drive','search_files',{query:"title = '"+FIT_FILE+"' and trashed = false",excludeContentSnippets:true,pageSize:5,orderBy:'modifiedTime desc'},{cache:false}));
+  const f=sr&&Array.isArray(sr.files)?sr.files.find(x=>x&&x.title===FIT_FILE&&typeof x.id==='string'):null;
+  if(!f){FIT={st:'wait',at:0,msg:''};return}
+  const rr=fitPayload(await fitMcp.callTool('Google Drive','read_file_content',{fileId:f.id},{cache:false}));
+  let txt=rr&&typeof rr.fileContent==='string'?rr.fileContent:(typeof rr==='string'?rr:'');
+  const a=txt.indexOf('{'),b=txt.lastIndexOf('}');let data=null;
+  try{data=JSON.parse(txt.slice(a,b+1))}catch(e){}
+  if(!data||typeof data.days!=='object'||!data.days){FIT={st:'err',at:0,msg:'El archivo de sincronización está dañado. Avísame y lo reviso.'};return}
+  const keys=Object.keys(data.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=TODAY()).sort().slice(-45);
+  let changed=0;
+  for(const k of keys){
+   const row=data.days[k]||{};const cur=dayDoc(k),au=cur.auto||{};const upd={};
+   const st=Math.round(+row.steps),sl=Math.round(+row.sleep*100)/100;
+   if(isFinite(st)&&st>0&&st<100000&&(!cur.steps||au.steps)&&+cur.steps!==st)upd.steps=st;
+   if(isFinite(sl)&&sl>0&&sl<=16&&(!cur.sleep||au.sleep)&&+cur.sleep!==sl)upd.sleep=sl;
+   if(Object.keys(upd).length){updDay(k,d=>{d.auto=d.auto||{};for(const x in upd){d[x]=upd[x];d.auto[x]=true}});changed++}
+   const w=Math.round(+row.weight*10)/10,cw=S.weights[k];
+   if(isFinite(w)&&w>30&&w<300&&(!cw||cw.auto)&&(!cw||+cw.kg!==w)){put('weights',k,{kg:w,auto:true});changed++}
+  }
+  const up=Date.parse(data.updated);FIT={st:'ok',at:isFinite(up)?up:0,msg:''};
+  if(changed)render();
+ }catch(e){
+  const c=e&&e.code;
+  FIT={st:'err',at:0,msg:c==='needs_reauth'?'Vuelve a conectar Google Drive en Ajustes → Conectores de Claude.':c==='server_not_connected'||c==='selection_required'?'Conecta Google Drive en Ajustes → Conectores de Claude.':c==='not_in_manifest'||c==='blocked_by_policy'||c==='approval_required'?'Permite a la app usar Google Drive (te lo pide al abrirla).':'No se ha podido leer Google Drive ahora; se reintentará.'};
+  if(e&&e.retryable){fitLast=Date.now()-90000}
+ }finally{fitBusy=false;if($('#v-hoy'))renderHome()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFit(false)});
+setInterval(()=>{if(document.visibilityState==='visible')syncFit(false)},600000);
 route();render();
 if(draft&&draft.start)renderMini();
 (async()=>{
@@ -1124,11 +1169,12 @@ if(draft&&draft.start)renderMini();
  cl.use('assets').then(a=>{if(a){ASSETS=a}}).catch(()=>{});
  cl.use('sample').then(async s=>{if(!s)return;sample=s;document.querySelectorAll('.ai').forEach(e=>e.classList.add('on'));try{const lim=s.limits?await s.limits():null;photoOK=!!(lim&&lim.images)}catch(e){}}).catch(()=>{});
  try{
-  const d=await cl.use('db');if(!d)return;
+  const d=await cl.use('db');if(d){
   const timer=setTimeout(()=>toast('La nube tarda: usando datos locales',1),10000);
   const out={};for(const c in S){const snap=await d.collection(c).get();out[c]={};for(const doc of snap.docs)out[c][doc.id]={...doc.data()}}
-  clearTimeout(timer);db=d;for(const c in S)S[c]=out[c];render();
+  clearTimeout(timer);db=d;for(const c in S)S[c]=out[c];render();}
  }catch(e){toast('Sin conexión a la nube: usando datos locales',1)}
+ try{const m=await cl.use('mcp');if(m){fitMcp=m;FIT.st='wait';syncFit(true)}}catch(e){}
 })();
 }
 </script>
