@@ -20,6 +20,15 @@ function doGet(e) {
     if (pasos !== null && pasos > 0 && pasos < 100000) fila.steps = pasos;
     if (sueno !== null && sueno > 0 && sueno <= 16) fila.sleep = Math.round(sueno * 100) / 100;
     if (peso !== null && peso > 30 && peso < 300) fila.weight = Math.round(peso * 10) / 10;
+    const pulso = entero_(p.rhr);
+    if (pulso !== null && pulso >= 30 && pulso <= 120) fila.rhr = pulso;
+    const ayer = entero_(p.ysteps);
+    if (ayer !== null && ayer > 0 && ayer < 100000) {
+      const a = new Date(new Date(d + 'T12:00:00Z').getTime() - 864e5).toISOString().slice(0, 10);
+      const filaA = data.days[a] || {};
+      filaA.steps = Math.max(filaA.steps || 0, ayer);
+      data.days[a] = filaA;
+    }
     data.days[d] = fila;
     data.v = 1;
     data.updated = new Date().toISOString();

@@ -59,6 +59,12 @@ Diseño (gratis): **Apple Health → atajo del iPhone → Google Apps Script (we
   4. Abrir la app → permitir Google Drive → la tarjeta de pasos debe decir "Auto · Fitbit". Comparar la primera noche con Google Health.
 - Nota: existe un `gym-fitbit.json` de prueba en el Drive antiguo de la universidad; no se usa.
 
+## 6b. Estado a 20-12-2026
+- Pasos: llegan solos desde el 16-12 (el script desplegado acepta `steps`, `sleep`, `weight` e `ysteps`).
+- **Sueño: nunca ha llegado** al archivo; hay que revisar la parte del sueño del atajo.
+- **Pulso en reposo (`rhr`)**: la app ya lo lee y lo muestra (tarjeta + aviso si sube ≥5 lpm sobre la media de 4 semanas). Falta añadir al script las 2 líneas de `rhr` (ver `gym/sync/fitbit-sync.gs`), publicar una **versión nueva de la misma implementación** (Gestionar implementaciones → editar → Nueva versión, así la URL no cambia) y añadir el pulso al atajo (`&rhr=`).
+- La app ya solo permite **un entreno al día**: cuando hay una sesión con fecha de hoy, la tarjeta de Hoy pasa a "Entreno de hoy completado" y no deja iniciar otro.
+
 ## 7. Pendiente después
 - Jueves: analizar fotos (frente, lado, espalda, relajado y contraído) y escribir el primer `scan` en `profile/me`.
 - Ofrecido y no respondido: añadir **medidas** de brazo, pecho y hombros (mensual).
