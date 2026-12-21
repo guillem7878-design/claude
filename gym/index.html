@@ -472,6 +472,7 @@ function rate(){const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)];if(a==nul
 /* ======================= MOTOR: ENTRENO ======================= */
 const sessList=()=>Object.entries(S.sessions).map(([id,v])=>({id,...v})).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
 const DFAM=d=>({la5:'la',lb5:'lb'}[d]||d);
+const doneRound=()=>{const o=ORD();return o.slice(0,o.indexOf(nextDay()))};
 function lastSess(){const l=sessList().slice().sort((a,b)=>(a.date+(a.ts||'')).localeCompare(b.date+(b.ts||'')));return l[l.length-1]||null}
 function nextDay(){const o=ORD(),l=sessList().slice().sort((a,b)=>(b.date+(b.ts||'')).localeCompare(a.date+(a.ts||'')));
  /* sigue la rotación desde el último entreno hecho, aunque cambie la semana */
@@ -831,13 +832,13 @@ function renderPlan(){
  const nd=nextDay();if(!eDay)eDay=draft&&draft.start?draft.day:nd;
  const ls=lastSess();$('#e-sub').innerHTML=(doneToday()?'Mañana toca ':'Hoy toca ')+'<b>'+LBL[nd]+'</b>'+(ls?' · último: '+(LBL[ls.day]||ls.day)+' ('+dm(ls.date)+')':'')+' · <button class="ghost" id="e-days" style="padding:0">'+NDAYS()+' días esta semana</button>';$('#e-days').onclick=daysSheet;
  $('#e-block').innerHTML=blockHTML();
- $('#e-seg').innerHTML=ORD().map(d=>`<button role="tab" aria-selected="${eDay===d}" class="${eDay===d?'on':''}" data-d="${d}">${LBL[d]}</button>`).join('');
+ const DR=doneRound();$('#e-seg').innerHTML=ORD().map(d=>`<button role="tab" aria-selected="${eDay===d}" class="${eDay===d?'on':''}" data-d="${d}">${DR.includes(d)?'✓ ':''}${LBL[d]}</button>`).join('');
  const ex=dayEx(eDay),sets=ex.reduce((t,e)=>t+e.s,0);
  const mus={};for(const e of ex)for(const k in e.m)mus[k]=Math.max(mus[k]||0,e.m[k]);
  $('#e-sum').innerHTML=`<div><div><h2 style="margin:0">${LBL[eDay]}</h2><p class="sub" style="margin:4px 0 0">${ex.length} ejercicios · ${sets} series · ~${estMin(eDay)} min</p><p class="small" style="margin:6px 0 0">${({fa:'Cuerpo completo',fb:'Cuerpo completo',f1:'Cuerpo completo',f2:'Cuerpo completo',f3:'Cuerpo completo',ar:'Bíceps, tríceps y deltoide lateral',la5:'Cuádriceps, isquios, gemelos y abdomen',lb5:'Isquios, glúteo, cuádriceps y abdomen',ua:'Pecho, espalda, hombro y brazos',la:'Cuádriceps, isquios, gemelos y brazos',ub:'Pecho, espalda, hombro y brazos',lb:'Isquios, glúteo, cuádriceps, abdomen y brazos'}[eDay]||'')}</p></div></div>`;
  $('#e-list').innerHTML=ex.map(e=>{const sg=suggest(e);return`<button class="exc glass" data-ex="${e.id}"><div class="map">${mediaHTML(e.id,1)}</div><div class="grow" style="flex:1"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} reps · descanso ${restTxt(e.rest)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>${e.ss?`<div class="ssbadge" style="margin-top:6px">Superserie con ${esc(BASE[e.ss].n.toLowerCase())}</div>`:''}</div></button>`}).join('');
  const live=draft&&draft.start;
- const dtd=!live&&doneToday();$('#e-start').disabled=!!dtd;$('#e-start').style.opacity=dtd?.55:'';$('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):dtd?'Entreno de hoy completado ✓':'Iniciar '+LBL[eDay];
+ const dtd=!live&&doneToday(),dr=!live&&!dtd&&doneRound().includes(eDay),blk=dtd||dr;$('#e-start').disabled=!!blk;$('#e-start').style.opacity=blk?.55:'';$('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):dtd?'Entreno de hoy completado ✓':dr?LBL[eDay]+' ya hecho · toca '+LBL[nd]:'Iniciar '+LBL[eDay];
  const vol=volume(weekSess(monday(new Date()))),sc=22;
  $('#vol').innerHTML=MUS.map(([k,n,lo,hi])=>`<div class="vol"><span>${n}</span><span class="t"><s style="left:${lo/sc*100}%;width:${(Math.min(hi,sc)-lo)/sc*100}%"></s><i style="width:${Math.min(100,vol.v[k]/sc*100)}%"></i></span><b>${fmt(vol.v[k])}/${fmt(vol.plan[k])}</b></div>`).join('');
  if($('#science'))$('#science').innerHTML=SCI.map(([t,x])=>`<div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>${t}</b><small>${x}</small></div></div>`).join('');
@@ -853,6 +854,7 @@ function startWorkout(day){
  try{
   if(!EX[day])day=eDay&&EX[eDay]?eDay:Object.keys(EX)[0];
   if(!(draft&&draft.start)&&doneToday()){toast('Ya has entrenado hoy. Mañana toca el siguiente 💪',1);return}
+ if(!(draft&&draft.start)&&doneRound().includes(day)){toast(LBL[day]+' ya lo has hecho. Hoy toca '+LBL[nextDay()],1);return}
   if(draft&&draft.start){if(draft.day!==day)toast('Termina o descarta el entreno de '+LBL[draft.day]+' primero',1);openLive();return}
   if(!draft||draft.day!==day)newDraft(day);else syncDraft();
   draft.start=Date.now();draft.date=TODAY();const seq=buildSeq(draft.day);const f=seq.findIndex(([id,i])=>!(draft.sets[id]&&draft.sets[id][i]&&draft.sets[id][i].ok));draft.pos=f<0?0:f;draft.rest=null;saveDraft();
