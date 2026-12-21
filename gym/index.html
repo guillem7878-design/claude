@@ -826,6 +826,12 @@ function metricSheet(kind,k){
 let draft=null,eDay=null;
 const saveDraft=()=>{try{localStorage.setItem('gym.draft',JSON.stringify(draft))}catch(e){}};
 try{draft=JSON.parse(localStorage.getItem('gym.draft')||'null')}catch(e){}
+/* un entreno a medias de otro día no bloquea el de hoy: si tenía series y no se guardó, se guarda en su fecha; luego se descarta */
+let dataReady=!(window.claude&&window.claude.use);
+function fixStaleDraft(force){if(!draft||!draft.date||draft.date===TODAY())return;if(!dataReady&&!force)return;
+ try{if(dataReady&&draft.start&&!sessList().some(x=>x.date===draft.date)){const sets={};for(const id in (draft.sets||{})){const v=(draft.sets[id]||[]).filter(r=>r&&r.ok).map(r=>({kg:Number(r.kg),reps:Number(r.reps)}));if(v.length)sets[id]=v}
+  if(Object.keys(sets).length)put('sessions','s'+Date.now(),{date:draft.date,day:draft.day,sets,min:0,ts:new Date(parse(draft.date).getTime()+20*3600e3).toISOString(),auto:1})}}catch(e){}
+ draft=null;try{localStorage.removeItem('gym.draft')}catch(e){}eDay=null}
 function newDraft(day){draft={day,date:TODAY(),sets:{}};syncDraft();saveDraft()}
 function syncDraft(){for(const e of dayEx(draft.day)){const a=draft.sets[e.id]||[];while(a.length<e.s)a.push({kg:'',reps:'',ok:false});if(a.length>e.s)a.splice(e.s,a.length-e.s);draft.sets[e.id]=a}}
 function renderPlan(){
@@ -850,7 +856,7 @@ $('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');i
 $('#e-list').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)exSheet(b.dataset.ex)});
 function doneToday(){const l=Object.values(S.sessions).filter(x=>x&&x.date===TODAY());l.sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||'')));return l[0]||null}
 function sessSummary(x){let n=0,v=0;for(const id in (x.sets||{}))for(const r of x.sets[id]){n++;v+=(+r.kg||0)*(+r.reps||0)}return{n,v:Math.round(v)}}
-function startWorkout(day){
+function startWorkout(day){ fixStaleDraft(true);
  try{
   if(!EX[day])day=eDay&&EX[eDay]?eDay:Object.keys(EX)[0];
   if(!(draft&&draft.start)&&doneToday()){toast('Ya has entrenado hoy. Mañana toca el siguiente 💪',1);return}
@@ -1192,7 +1198,7 @@ $('#c-save').onclick=()=>{const d=$('#c-date').value,v=+$('#c-waist').value;if(!
 $('#p-save').onclick=()=>{const age=+$('#p-age').value,h=+$('#p-h').value;if(!(age>12&&age<100&&h>120&&h<230)){toast('Revisa edad y altura',1);return}setMe({age,h,sex:$('#p-sex').value,rate:+$('#p-rate').value,prot:+$('#p-prot').value,act:+$('#p-act').value});toast('Objetivos recalculados')};
 
 /* ======================= ARRANQUE ======================= */
-function render(){if(draft&&!EX[draft.day])draft=null;renderHome();renderPlan();renderFood();renderProg();renderMini();if($('#live').classList.contains('on'))renderLive()}
+function render(){if(draft&&!EX[draft.day])draft=null;if(!(draft&&draft.start&&$('#live').classList.contains('on')))fixStaleDraft();renderHome();renderPlan();renderFood();renderProg();renderMini();if($('#live').classList.contains('on'))renderLive()}
 const VIEWS=['hoy','entreno','comida','progreso'];
 function route(){let v=(location.hash||'#hoy').slice(1);if(v==='registro'||v==='coach')v=v==='coach'?'progreso':'hoy';if(!VIEWS.includes(v))v='hoy';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='progreso'){drawW();drawK()}scrollTo({top:0})}
 addEventListener('hashchange',route);
@@ -1255,8 +1261,8 @@ if(draft&&draft.start)renderMini();
   const d=await cl.use('db');if(d){
   const timer=setTimeout(()=>toast('La nube tarda: usando datos locales',1),10000);
   const out={};for(const c in S){const snap=await d.collection(c).get();out[c]={};for(const doc of snap.docs)out[c][doc.id]={...doc.data()}}
-  clearTimeout(timer);db=d;for(const c in S)S[c]=out[c];render();}
- }catch(e){toast('Sin conexión a la nube: usando datos locales',1)}
+  clearTimeout(timer);db=d;for(const c in S)S[c]=out[c];dataReady=true;render();}else{dataReady=true;render()}
+ }catch(e){dataReady=true;toast('Sin conexión a la nube: usando datos locales',1)}
  try{const m=await cl.use('mcp');if(m){fitMcp=m;FIT.st='wait';syncFit(true)}}catch(e){}
 })();
 }
