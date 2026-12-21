@@ -471,7 +471,12 @@ function rate(){const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)];if(a==nul
 
 /* ======================= MOTOR: ENTRENO ======================= */
 const sessList=()=>Object.entries(S.sessions).map(([id,v])=>({id,...v})).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
-function nextDay(){const o=ORD(),done=weekSess(monday(new Date())).map(s=>s.day);return o.find(d=>!done.includes(d))||o[0]}
+const DFAM=d=>({la5:'la',lb5:'lb'}[d]||d);
+function lastSess(){const l=sessList().slice().sort((a,b)=>(a.date+(a.ts||'')).localeCompare(b.date+(b.ts||'')));return l[l.length-1]||null}
+function nextDay(){const o=ORD(),l=sessList().slice().sort((a,b)=>(b.date+(b.ts||'')).localeCompare(a.date+(a.ts||'')));
+ /* sigue la rotación desde el último entreno hecho, aunque cambie la semana */
+ for(const x of l){let i=o.indexOf(x.day);if(i<0)i=o.findIndex(d=>DFAM(d)===DFAM(x.day));if(i>=0)return o[(i+1)%o.length]}
+ return o[0]}
 const e1=s=>s.kg*(1+s.reps/30);
 function histFor(id,all){return sessList().filter(s=>s.sets&&s.sets[id]&&s.sets[id].length&&(all||!s.dl)).map(s=>({date:s.date,sets:s.sets[id],best:Math.max(...s.sets[id].map(e1))}))}
 function stall(id){const h=histFor(id);if(h.length<3)return 0;const cut=addD(h[h.length-1].date,-21),old=h.filter(x=>x.date<cut),rec=h.filter(x=>x.date>=cut);if(!old.length||rec.length<2)return 0;const prev=Math.max(...old.map(x=>x.best));return rec.every(x=>x.best<=prev*1.005)?1:0}
@@ -824,7 +829,7 @@ function newDraft(day){draft={day,date:TODAY(),sets:{}};syncDraft();saveDraft()}
 function syncDraft(){for(const e of dayEx(draft.day)){const a=draft.sets[e.id]||[];while(a.length<e.s)a.push({kg:'',reps:'',ok:false});if(a.length>e.s)a.splice(e.s,a.length-e.s);draft.sets[e.id]=a}}
 function renderPlan(){
  const nd=nextDay();if(!eDay)eDay=draft&&draft.start?draft.day:nd;
- $('#e-sub').innerHTML='Hoy toca '+LBL[nd]+' · <button class="ghost" id="e-days" style="padding:0">'+NDAYS()+' días esta semana</button>';$('#e-days').onclick=daysSheet;
+ const ls=lastSess();$('#e-sub').innerHTML=(doneToday()?'Mañana toca ':'Hoy toca ')+'<b>'+LBL[nd]+'</b>'+(ls?' · último: '+(LBL[ls.day]||ls.day)+' ('+dm(ls.date)+')':'')+' · <button class="ghost" id="e-days" style="padding:0">'+NDAYS()+' días esta semana</button>';$('#e-days').onclick=daysSheet;
  $('#e-block').innerHTML=blockHTML();
  $('#e-seg').innerHTML=ORD().map(d=>`<button role="tab" aria-selected="${eDay===d}" class="${eDay===d?'on':''}" data-d="${d}">${LBL[d]}</button>`).join('');
  const ex=dayEx(eDay),sets=ex.reduce((t,e)=>t+e.s,0);
@@ -953,6 +958,7 @@ $('#lw').addEventListener('click',ev=>{
  if(t.id==='l-end'){openSheet(shead('Terminar entreno')+`<p class="sub">Llevas ${seq.filter(([x,j])=>draft.sets[x][j].ok).length} de ${seq.length} series en ${elapsed()}.</p><button class="pri big" id="f-save">Guardar lo hecho</button><button class="big" id="f-quit" style="margin-top:10px;color:var(--red)">Descartar entreno</button><button class="ghost big" data-close style="margin-top:6px">Seguir entrenando</button>`,rt=>{rt.querySelector('#f-save').onclick=()=>{closeSheet();finishSession()};rt.querySelector('#f-quit').onclick=e2=>{const b=e2.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Se borra todo lo anotado';return}closeSheet();wake(false);newDraft(draft.day);closeLive();render()}});return}
 });
 function finishSession(){
+ eDay=null;
  const d=draft,sets={};for(const id in d.sets){const v=d.sets[id].filter(r=>r.ok).map(r=>({kg:Number(r.kg),reps:Number(r.reps)}));if(v.length)sets[id]=v}
  if(!Object.keys(sets).length){toast('No has completado ninguna serie',1);return}
  const prs=[];let n=0,ton=0;for(const id in sets){n+=sets[id].length;for(const x of sets[id])ton+=x.kg*x.reps;const h=histFor(id,1);if(h.length){const prev=Math.max(...h.map(x=>x.best)),c=Math.max(...sets[id].map(e1));if(c>prev*1.001)prs.push((BASE[id]?BASE[id].n:id)+' ('+fmt(c)+' kg)')}}
