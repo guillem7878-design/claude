@@ -257,14 +257,14 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 /* ======================= PROGRAMA ======================= */
 const EX={
  ua:[
-  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'pulldown',n:'Jalón al pecho o dominadas',s:3,r:[6,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,bi:.5}},
   {id:'mpress',n:'Press militar en máquina',s:2,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{front:1,side:.5,tri:.5}},
   {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
-  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
+  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:5,pair:1,m:{side:1}},
   {id:'facepull',n:'Face pull en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{rear:1}},
   {id:'ohext',n:'Extensión de tríceps sobre la cabeza en polea',s:3,r:[10,15],rir:'0-1',rest:45,inc:2.5,main:1,ss:'inclcurl',m:{tri:1}},
-  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ohext',m:{bi:1}}],
+  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:3,r:[10,15],rir:'0-1',rest:90,inc:5,pair:1,ss:'ohext',m:{bi:1}}],
  la:[
   {id:'hack',n:'Sentadilla hack o péndulo',s:3,r:[8,12],rir:'1',rest:150,inc:5,main:1,m:{quads:1,glutes:.5}},
   {id:'lyingcurl',n:'Curl femoral tumbado',s:4,r:[10,12],rir:'0-1',rest:90,inc:2.5,m:{hams:1}},
@@ -273,7 +273,7 @@ const EX={
   {id:'ezcurl',n:'Curl de bíceps con barra Z',s:2,r:[8,12],rir:'0-1',rest:45,inc:2.5,ss:'skull',m:{bi:1}},
   {id:'skull',n:'Press francés con barra Z',s:3,r:[8,12],rir:'0-1',rest:90,inc:2.5,ss:'ezcurl',m:{tri:1}}],
  ub:[
-  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'cablerow',n:'Remo en polea baja',s:3,r:[10,12],rir:'1',rest:120,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
   {id:'fly',n:'Aperturas en peck deck',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{chest:1}},
   {id:'uplat',n:'Jalón unilateral en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,m:{back:1,bi:.5}},
@@ -285,43 +285,43 @@ const EX={
   {id:'backext',n:'Hiperextensiones a 45° (cadera)',s:4,r:[10,15],rir:'1',rest:120,inc:2.5,main:1,m:{hams:1,glutes:1}},
   {id:'legext',n:'Extensión de cuádriceps',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{quads:1}},
   {id:'hack',n:'Sentadilla hack o péndulo',s:3,r:[8,12],rir:'1',rest:150,inc:5,main:1,m:{quads:1,glutes:.5}},
-  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:1,ss:'ohext1',m:{bi:1,fore:.5}},
+  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:5,pair:1,ss:'ohext1',m:{bi:1,fore:.5}},
   {id:'ohext1',n:'Extensión de tríceps sobre la cabeza a una mano',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'hammer',m:{tri:1}},
   {id:'calfpress',n:'Gemelos en prensa (rodilla estirada)',s:3,r:[10,15],rir:'0-1',rest:45,inc:5,ss:'legraise',m:{calves:1}},
   {id:'legraise',n:'Elevación de piernas en silla romana o colgado',s:3,r:[10,20],rir:'0-1',rest:90,inc:2.5,ss:'calfpress',m:{abs:1}},
   {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}}],
  fa:[
   {id:'hack',n:'Sentadilla hack o péndulo',s:3,r:[8,12],rir:'1',rest:150,inc:5,main:1,m:{quads:1,glutes:.5}},
-  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'pulldown',n:'Jalón al pecho o dominadas',s:3,r:[6,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,bi:.5}},
   {id:'lyingcurl',n:'Curl femoral tumbado',s:3,r:[10,12],rir:'0-1',rest:90,inc:2.5,m:{hams:1}},
   {id:'mpress',n:'Press militar en máquina',s:2,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{front:1,side:.5,tri:.5}},
-  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:3,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
+  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:3,r:[12,20],rir:'0-1',rest:90,inc:5,pair:1,m:{side:1}},
   {id:'ohext',n:'Extensión de tríceps sobre la cabeza en polea',s:4,r:[10,15],rir:'0-1',rest:45,inc:2.5,main:1,ss:'inclcurl',m:{tri:1}},
-  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:4,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ohext',m:{bi:1}},
+  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:4,r:[10,15],rir:'0-1',rest:90,inc:5,pair:1,ss:'ohext',m:{bi:1}},
   {id:'calf',n:'Elevación de gemelos',s:3,r:[10,15],rir:'0-1',rest:60,inc:5,m:{calves:1}}],
  fb:[
   {id:'backext',n:'Hiperextensiones a 45° (cadera)',s:3,r:[10,15],rir:'1',rest:120,inc:2.5,main:1,m:{hams:1,glutes:1}},
-  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
   {id:'legpress',n:'Prensa de piernas',s:3,r:[10,12],rir:'1',rest:150,inc:5,m:{quads:1,glutes:.5}},
   {id:'rearfly',n:'Pájaros en máquina',s:3,r:[12,20],rir:'0-1',rest:90,inc:2.5,m:{rear:1}},
   {id:'preacher',n:'Curl predicador (máquina o barra Z)',s:4,r:[8,12],rir:'0-1',rest:45,inc:2.5,main:1,ss:'pushdown',m:{bi:1}},
   {id:'pushdown',n:'Jalón de tríceps en polea',s:4,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'preacher',m:{tri:1}},
-  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:1,ss:'ohext1',m:{bi:1,fore:.5}},
+  {id:'hammer',n:'Curl martillo',s:3,r:[10,15],rir:'0-1',rest:45,inc:5,pair:1,ss:'ohext1',m:{bi:1,fore:.5}},
   {id:'cablelat',n:'Elevaciones laterales en polea',s:3,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
   {id:'ohext1',n:'Extensión de tríceps sobre la cabeza a una mano',s:3,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'hammer',m:{tri:1}}],
  f1:[
   {id:'hack',n:'Sentadilla hack o péndulo',s:3,r:[8,12],rir:'1',rest:150,inc:5,main:1,m:{quads:1,glutes:.5}},
-  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'incdb',n:'Press inclinado con mancuernas',s:3,r:[8,10],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'pulldown',n:'Jalón al pecho o dominadas',s:3,r:[6,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,bi:.5}},
   {id:'lyingcurl',n:'Curl femoral tumbado',s:4,r:[10,12],rir:'0-1',rest:90,inc:2.5,m:{hams:1}},
-  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:1,m:{side:1}},
+  {id:'latraise',n:'Elevaciones laterales con mancuerna',s:4,r:[12,20],rir:'0-1',rest:90,inc:5,pair:1,m:{side:1}},
   {id:'ohext',n:'Extensión de tríceps sobre la cabeza en polea',s:4,r:[10,15],rir:'0-1',rest:45,inc:2.5,main:1,ss:'inclcurl',m:{tri:1}},
-  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:4,r:[10,15],rir:'0-1',rest:90,inc:1,ss:'ohext',m:{bi:1}}],
+  {id:'inclcurl',n:'Curl inclinado con mancuernas',s:4,r:[10,15],rir:'0-1',rest:90,inc:5,pair:1,ss:'ohext',m:{bi:1}}],
  f2:[
   {id:'backext',n:'Hiperextensiones a 45° (cadera)',s:4,r:[10,15],rir:'1',rest:120,inc:2.5,main:1,m:{hams:1,glutes:1}},
-  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:2,main:1,m:{chest:1,tri:.5,front:.5}},
+  {id:'flatdb',n:'Press plano con mancuernas',s:3,r:[8,12],rir:'1',rest:150,inc:5,pair:1,main:1,m:{chest:1,tri:.5,front:.5}},
   {id:'csrow',n:'Remo con pecho apoyado',s:3,r:[8,10],rir:'1',rest:150,inc:2.5,main:1,m:{back:1,rear:.5,bi:.5}},
   {id:'legext',n:'Extensión de cuádriceps',s:3,r:[12,15],rir:'0-1',rest:90,inc:2.5,m:{quads:1}},
   {id:'mpress',n:'Press militar en máquina',s:2,r:[8,12],rir:'1',rest:150,inc:2.5,main:1,m:{front:1,side:.5,tri:.5}},
@@ -368,7 +368,7 @@ const RETIRED=[
   {id:'crunch',n:'Crunch en polea',s:3,r:[10,15],rir:'0-1',rest:90,inc:2.5,ss:'calfpress',m:{abs:1}},
   {id:'hipthrust',n:'Hip thrust',s:3,r:[8,12],rir:'1',rest:120,inc:5,main:1,m:{glutes:1}},
   {id:'bench',n:'Press banca',s:3,r:[6,8],rir:'1-2',rest:180,inc:2.5,main:1,m:{chest:1,tri:.5,front:.5}},
-  {id:'ohp',n:'Press militar con mancuernas',s:2,r:[8,10],rir:'1-2',rest:150,inc:2,main:1,m:{front:1,side:.5,tri:.5}}];
+  {id:'ohp',n:'Press militar con mancuernas',s:2,r:[8,10],rir:'1-2',rest:150,inc:5,pair:1,main:1,m:{front:1,side:.5,tri:.5}}];
 const TIPS_EX={backext:'Zona: isquios y glúteo. Redondea un poco la espalda alta y mueve desde la cadera; extender la cadera hizo crecer la cabeza larga del bíceps femoral (Bourne 2017). Cuando hagas 15, coge un disco.',legraise:'Zona: recto abdominal. Sube las rodillas y enrolla la pelvis hacia el pecho; sin balanceo. Cuando hagas 20, piernas más rectas o un peso entre los pies.',bench:'Escápulas juntas, pies firmes, baja la barra a la parte baja del pecho.',cablecurl:'Zona: bíceps. Un paso atrás de la polea para que el bíceps trabaje también estirado abajo.',ropepd:'Zona: cabezas lateral y medial. Separa la cuerda abajo y bloquea el codo.',dips:'Zona: tríceps, pecho bajo y frontal. Tronco recto para cargar el tríceps; baja hasta 90° sin dolor de hombro.',mlatraise:'Zona: deltoide lateral. Lleva los codos hacia fuera, no las manos; controla la bajada.',facepull:'Zona: deltoide posterior y trapecio medio. Tira separando la cuerda y gira los hombros hacia fuera.',calfpress:'Zona: gemelo. Con la rodilla estirada, como de pie (Kinoshita 2023). Pausa abajo y recorrido completo.',uplat:'Zona: dorsal en estiramiento. Deja que la escápula suba arriba y tira con el codo hacia la cadera.',hack:'Zona: cuádriceps. Pies algo adelantados y baja hasta que el muslo pase de paralelo.',hipthrust:'Barbilla al pecho, empuja con los talones y aprieta el glúteo arriba 1 s.',ohext1:'Zona: cabeza larga del tríceps. Misma ventaja de trabajar el tríceps estirado (Maeo 2023); a una mano para que el codo no se abra.',incdb:'Banco a 30°. Zona: pecho alto y medio. El press inclinado hizo crecer más el pecho alto que el plano (Chaves 2020). Baja hasta notar estiramiento.',ohp:'Codos un poco por delante del cuerpo y baja hasta la barbilla.',mpress:'Zona: deltoide frontal y algo de lateral. El frontal ya trabaja en los presses de pecho, por eso solo 2 series.',flatdb:'Zona: pecho medio y bajo. Banco plano. Baja en 2 s hasta notar el pecho estirado, codos a unos 45-60° del cuerpo, y sube sin chocar las mancuernas.',chestpress:'Zona: pecho medio y bajo. Las máquinas dan hipertrofia similar a los pesos libres (Haugen 2023) y permiten ir al fallo con seguridad.',fly:'Zona: pecho completo en estiramiento. Espalda pegada al respaldo y asas a la altura del pecho. Abre hasta notar el pecho estirado y cierra sin despegar los hombros.',latraise:'Zona: deltoide lateral. Mancuerna y polea dan el mismo crecimiento (Larsen 2025): usa la que te deje sentirlo mejor.',ohext:'Zona: tríceps completo, sobre todo cabeza larga. Con el brazo por encima de la cabeza el tríceps creció ~40 % más que con el brazo abajo (Maeo 2023). Es el mejor ejercicio de tríceps.',inclcurl:'Zona: bíceps en estiramiento (cabeza larga). Banco a 45-60° con los brazos colgando por detrás del cuerpo.',preacher:'Zona: bíceps, parte baja cerca del codo. Entrenar la parte inicial, con el brazo estirado, dio más crecimiento distal y más fuerza (Pedrosa 2023). No recortes abajo.',skull:'Zona: tríceps completo. Lleva la barra por detrás de la cabeza, no a la frente, para estirar más la cabeza larga.',pushdown:'Zona: cabezas lateral y medial. Permite más peso y es suave con el codo; complementa la extensión sobre la cabeza.',pulldown:'Zona: dorsal ancho. El ancho del agarre cambia poco el crecimiento; usa el que te deje llevar los codos a las costillas.',csrow:'Zona: espalda media, dorsal y posterior. El apoyo de pecho quita fatiga lumbar y te deja llegar al fallo.',cablerow:'Zona: dorsal y espalda media. Estira los brazos delante del todo y tira hacia el ombligo.',rearfly:'Zona: deltoide posterior. Brazos casi rectos, mueve solo el hombro, sin juntar las escápulas.',cablelat:'Zona: deltoide lateral, más carga abajo. Mismo crecimiento que con mancuerna (Larsen 2025); varía el estímulo.',ezcurl:'Zona: bíceps completo. Básico para cargar peso; sube sin balanceo y controla la bajada.',hammer:'Zona: braquial y braquiorradial. Dan grosor al brazo por fuera y al antebrazo; el bíceps trabaja menos aquí.',squat:'Zona: cuádriceps, glúteo y aductores. Baja profundo: la sentadilla completa hizo crecer más glúteo y aductores que la media, con igual cuádriceps (Kubo 2019).',rdl:'Zona: isquios, glúteo y aductores. Rodillas casi rectas, cadera atrás hasta notar los isquios estirados; espalda neutra.',legpress:'Zona: cuádriceps y glúteo. Para crecer, similar a la sentadilla; baja todo lo que permita la espalda sin despegarla.',legext:'Zona: recto femoral, la parte del cuádriceps que la sentadilla casi no hace crecer. Asiento reclinado y énfasis en la parte baja del recorrido (Pedrosa 2022).',lyingcurl:'Zona: isquios. Cadera pegada al banco, sube del todo y baja en 2 s hasta estirar. Las hiperextensiones completan el trabajo con el isquio estirado.',legcurl:'Zona: isquios. El curl sentado hizo crecer los isquios más que el tumbado, porque los trabaja estirados (Maeo 2021). Es el mejor ejercicio de isquios.',calf:'Zona: gemelo. De pie, con la rodilla estirada, crece mucho más que sentado (Kinoshita 2023). Pausa 1-2 s abajo estirado.',crunch:'Zona: recto abdominal. Enrolla la columna, no tires con los brazos.'};
 const SCI=[
  ['Fase actual: brazos','Bíceps y tríceps a 16-18 series semanales (tope 20); el resto a 8-12. Cada serie extra da menos que la anterior (Pelland 2025): por encima de ~20 el músculo extra es muy poco para el tiempo y la fatiga que cuesta, sobre todo en déficit. Dentro de 8-12 semanas cambiamos la prioridad.'],
@@ -483,16 +483,17 @@ function histFor(id,all){return sessList().filter(s=>s.sets&&s.sets[id]&&s.sets[
 function stall(id){const h=histFor(id);if(h.length<3)return 0;const cut=addD(h[h.length-1].date,-21),old=h.filter(x=>x.date<cut),rec=h.filter(x=>x.date>=cut);if(!old.length||rec.length<2)return 0;const prev=Math.max(...old.map(x=>x.best));return rec.every(x=>x.best<=prev*1.005)?1:0}
 const rnd=(v,inc)=>Math.round(v/inc)*inc;
 function suggest(e){
+ const K=k=>fmt(k)+' kg'+(e.pair?' ('+fmt(k/2)+' por mano)':''); /* mancuernas: se apunta la suma de las dos */
  const h=histFor(e.id);
- if(!h.length)return e.kg0!==''?{txt:'Peso inicial: '+fmt(e.kg0)+' kg',kg:+e.kg0}:{txt:'Primera vez: elige un peso para RIR '+e.rir,kg:''};
+ if(!h.length)return e.kg0!==''?{txt:'Peso inicial: '+K(e.kg0)+'',kg:+e.kg0}:{txt:'Primera vez: elige un peso para RIR '+e.rir,kg:''};
  const L=h[h.length-1].sets,kg=Math.max(...L.map(s=>s.kg)),top=L.filter(s=>s.kg===kg);
  const bw=blockWeek();
- if(isDeload())return{txt:'Descarga: '+fmt(kg)+' kg, mitad de series, deja 3-4 reps',kg};
- if(bw===1&&h.length>=2&&(parse(TODAY())-parse(h[h.length-1].date))/864e5>9)return{txt:'Vuelta: '+fmt(kg)+' kg, sin ir al fallo',kg};
- if(stall(e.id)){const k=rnd(kg*0.9,e.inc);return{txt:'3 semanas sin mejorar: baja a '+fmt(k)+' kg y reconstruye',kg:k,warn:1}}
- if(top.length>=e.s&&top.every(s=>s.reps>=e.r[1])){const big=top.every(s=>s.reps>=e.r[1]+2),k=kg+e.inc*(big?2:1);return{txt:'Sube a '+fmt(k)+' kg'+(big?' (te sobraban reps)':''),kg:k,up:1}}
- if(top.length>=e.s&&Math.min(...top.map(s=>s.reps))<e.r[0]){const k=Math.max(0,kg-e.inc);return{txt:'Baja a '+fmt(k)+' kg',kg:k,warn:1}}
- return{txt:fmt(kg)+' kg · busca +1 rep',kg};
+ if(isDeload())return{txt:'Descarga: '+K(kg)+', mitad de series, deja 3-4 reps',kg};
+ if(bw===1&&h.length>=2&&(parse(TODAY())-parse(h[h.length-1].date))/864e5>9)return{txt:'Vuelta: '+K(kg)+', sin ir al fallo',kg};
+ if(stall(e.id)){const k=Math.max(0,Math.min(rnd(kg*0.9,e.inc),kg-e.inc));return{txt:'3 semanas sin mejorar: baja a '+K(k)+' y reconstruye',kg:k,warn:1}}
+ if(top.length>=e.s&&top.every(s=>s.reps>=e.r[1])){const big=top.every(s=>s.reps>=e.r[1]+2),k=kg+e.inc*(big&&!e.pair?2:1);return{txt:'Sube a '+K(k)+''+(big?' (te sobraban reps)':''),kg:k,up:1}}
+ if(top.length>=e.s&&Math.min(...top.map(s=>s.reps))<e.r[0]){const k=Math.max(0,kg-e.inc);return{txt:'Baja a '+K(k)+'',kg:k,warn:1}}
+ return{txt:K(kg)+' · busca +1 rep',kg};
 }
 function weekSess(mon){const a=key(mon),b=addD(a,7);return sessList().filter(s=>s.date>=a&&s.date<b)}
 function streak(){let n=0;const m=monday(new Date());if(weekSess(m).length>=NDAYS())n++;const w=new Date(m);for(let i=0;i<200;i++){w.setDate(w.getDate()-7);if(weekSess(w).length>=Math.min(3,daysFor(key(w))))n++;else break}return n}
@@ -758,7 +759,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contai
 const shead=t=>`<div class="shead"><h2 style="margin:0">${t}</h2><button class="ghost" data-close>Cerrar</button></div>`;
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 function stepper(id,val,label){return`<div class="stl">${label}</div><div class="stepper"><button data-dec="${id}" aria-label="Menos">−</button><input id="${id}" type="number" inputmode="decimal" value="${esc(val)}"><button data-inc="${id}" aria-label="Más">+</button></div>`}
-function bindSteppers(root,steps){root.addEventListener('click',e=>{const b=e.target.closest('[data-dec],[data-inc]');if(!b)return;const id=b.dataset.dec||b.dataset.inc,inp=root.querySelector('#'+id),st=steps[id]||1;const v=Math.max(0,Math.round(((+inp.value||0)+(b.dataset.inc?st:-st))*100)/100);inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))})}
+function bindSteppers(root,steps){const had=root._steps;root._steps=steps;if(had)return;root.addEventListener('click',e=>{const b=e.target.closest('[data-dec],[data-inc]');if(!b)return;const id=b.dataset.dec||b.dataset.inc,inp=root.querySelector('#'+id),st=(root._steps||{})[id]||1;const v=Math.max(0,Math.round(((+inp.value||0)+(b.dataset.inc?st:-st))*100)/100);inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))})}
 
 /* ======================= HOY (centro de control) ======================= */
 let cur=TODAY();
@@ -873,11 +874,11 @@ function exSheet(id){
  const e=PL(id),h=histFor(id).slice(-4).reverse();
  openSheet(shead(esc(e.n))+`${mediaHTML(id)}${ASSETS?`<div class="upl"><label class="ghost">${mediaOf(id)?'Cambiar mi GIF o vídeo':'Poner mi GIF o vídeo'}<input type="file" id="x-up" accept="image/gif,image/webp,image/png,image/jpeg,video/mp4,video/webm,video/quicktime" hidden></label>${mediaOf(id)?'<button class="ghost" id="x-unmed">Volver a la animación</button>':''}</div><p class="err" id="x-uperr"></p>`:''}<p class="sub" style="margin:10px 0 0">${esc(tipTxt(id))}</p>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px"><div class="sm">${stepper('x-s',e.s,'Series')}</div><div class="sm">${stepper('x-rest',e.rest,'Descanso (s)')}</div><div class="sm">${stepper('x-r0',e.r[0],'Reps mínimas')}</div><div class="sm">${stepper('x-r1',e.r[1],'Reps máximas')}</div></div>
- ${stepper('x-kg',e.kg0,'Peso inicial (kg), solo si no hay historial')}
+ ${stepper('x-kg',e.kg0,'Peso inicial (kg'+(e.pair?', suma de las dos mancuernas':'')+'), solo si no hay historial')}
  <p class="err" id="x-err"></p>
  <button class="blue big" id="x-save">Guardar cambios</button><button class="ghost" id="x-reset" style="width:100%;margin-top:6px">Restablecer valores recomendados</button>
  ${h.length?'<div class="stl">Últimas sesiones</div>'+h.map(x=>`<div class="row"><small style="width:3.5em">${dm(x.date)}</small><span class="grow">${x.sets.map(s=>fmt(s.kg)+'×'+s.reps).join(' · ')}</span></div>`).join(''):''}`,r=>{
-  bindSteppers(r,{'x-s':1,'x-rest':15,'x-r0':1,'x-r1':1,'x-kg':e.inc});
+  bindSteppers(r,{'x-s':1,'x-rest':15,'x-r0':1,'x-r1':1,'x-kg':1});
   const up=r.querySelector('#x-up');if(up)up.onchange=async()=>{const f=up.files[0];if(!f)return;const er=r.querySelector('#x-uperr');if(f.size>32*1024*1024){er.textContent='Máximo 32 MB. Recorta el vídeo o usa un GIF.';return}
    er.textContent='';toast('Subiendo…');try{const a=await ASSETS.upload(f);setMe({media:{...(ME().media||{}),[id]:{id:a.id,t:a.contentType||f.type}}});closeSheet();toast('Guardado: se verá en este ejercicio')}catch(x){er.textContent=(x&&x.message)||'No se pudo subir'}};
   const um=r.querySelector('#x-unmed');if(um)um.onclick=()=>{const m={...(ME().media||{})};delete m[id];setMe({media:m});closeSheet();toast('Vuelve la animación')};
@@ -932,13 +933,13 @@ function renderLive(){
   <div class="sets">${draft.sets[id].map((z,k)=>`<button data-set="${k}" class="${k===i?'cur':''}${z.ok?' ok':''}"><small>Serie ${k+1}</small><b>${z.ok?fmt(z.kg)+'×'+z.reps:k===i?'Ahora':'—'}</b></button>`).join('')}</div>
   <div class="tgt"><b>Serie ${i+1} de ${e.s}</b><span>${e.r[0]}-${e.r[1]} reps · RIR ${e.rir}</span></div>
   ${r.ok?'<p class="small" style="color:var(--ex);font-weight:600;margin:0 0 6px">Ya hecha: corrige y vuelve a guardar</p>':''}
-  <div class="two"><div class="sm">${stepper('l-kg',kg,'Kilos')}</div><div class="sm">${stepper('l-reps',reps,'Reps')}</div></div>
+  <div class="two"><div class="sm">${stepper('l-kg',kg,e.pair?'Kilos (las 2)':'Kilos')}</div><div class="sm">${stepper('l-reps',reps,'Reps')}</div></div>
   ${last?`<p class="small" style="margin:8px 0 0">Última vez (${dm(last.date)}): ${last.sets.map(z=>fmt(z.kg)+'×'+z.reps).join(' · ')}</p>`:''}
   <p class="err" id="l-err"></p>
   <button class="pri big" id="l-done">Serie hecha ✓</button>
   <div style="display:flex;gap:10px;margin-top:10px;align-items:center"><button style="flex:1" id="l-prev">‹ Atrás</button><span class="small" style="flex:1.3;text-align:center">${nx&&e.ss===nx.id?'Luego: '+esc(nx.n.split(' ').slice(0,2).join(' '))+' sin descanso':'Luego '+restTxt(e.rest)+' de descanso'}</span><button style="flex:1" id="l-skip">Saltar ›</button></div>
  </div>`+today;
- bindSteppers(L,{'l-kg':e.inc,'l-reps':1});
+ bindSteppers(L,{'l-kg':1,'l-reps':1});
 }
 function tickRest(){
  if(!draft||!draft.rest)return;const left=Math.max(0,draft.rest.end-Date.now()),s=Math.ceil(left/1000);
