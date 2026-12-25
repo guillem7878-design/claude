@@ -176,6 +176,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .tb s{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18%,color-mix(in srgb,var(--ink) 12%,transparent) 18% 19%);pointer-events:none}
 .tk i{background:linear-gradient(0deg,#ff9f0a,var(--move))}.tp i{background:linear-gradient(0deg,#30d158,#64d2ff)}.ts i{background:linear-gradient(0deg,#5e5ce6,var(--blue))}
 .tk .tv{color:var(--move)}.tp .tv{color:#30d158}.ts .tv{color:var(--blue)}.tube.over .tb i{background:var(--red)}.tube.over .tv{color:var(--red)}
+.ckl{margin-top:8px}.ck{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 0;background:none;border:0;border-top:1px solid var(--sep);border-radius:0;text-align:left;font-weight:400;color:inherit}
+.ck i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:#fff}
+.ck.ok i{background:#1f9d45;border-color:#1f9d45}.ck>span{flex:1;min-width:0}.ck b{font-weight:600}.ck small{display:block;color:var(--mute)}.ck em{font-style:normal;color:var(--blue);font-weight:600;font-size:14px}.ck.ok b{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
@@ -186,6 +190,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="view" id="v-hoy">
  <div class="head"><div><div class="sub" id="h-date"></div><h1>Resumen</h1></div><button class="ghost" id="h-prev" aria-label="Ver otro día">Otro día</button></div>
  <div class="cc" id="cc"></div>
+ <div class="glass card" id="chk" style="margin-top:12px"></div>
  <div class="sect"><h2>Coach</h2></div>
  <div class="glass card" id="tips"></div>
 </section>
@@ -223,7 +228,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="glass card chart"><h3 style="margin-bottom:8px">Calorías, 14 días</h3><div id="kchart"></div></div>
  <div class="glass card"><h3 style="margin-bottom:6px">Fuerza (1RM estimado)</h3><div id="lifts"></div></div>
  <div class="glass card"><h3 style="margin-bottom:10px">Cintura</h3><div style="display:flex;gap:8px;align-items:end"><label class="f" style="flex:1">Semana del<input type="date" id="c-date"></label><label class="f" style="flex:1">cm<input type="number" step="0.1" inputmode="decimal" id="c-waist"></label><button class="blue" id="c-save">Guardar</button></div><div id="ctab" style="margin-top:8px"></div></div>
- <div class="glass card"><h3 style="margin-bottom:6px">Gasto energético</h3><div class="stats" id="energy"></div><p class="small" id="energynote" hidden></p></div>
+ <div class="glass card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Medidas</h3><button id="meas-go">Medirme</button></div><div id="mtab" style="margin-top:8px"></div></div>
+ <div class="glass card"><h3 style="margin-bottom:6px">Gasto energético</h3><div class="stats" id="energy"></div><p class="small" id="energynote" style="margin:10px 0 0"></p></div>
  <div class="glass card ai" id="aiCoach"><h3>Análisis de Claude</h3><p class="small">Envía tus últimos 14 días a Claude para una revisión basada en evidencia.</p><button class="blue big" id="coach-go">Analizar mi semana</button><div class="aiout" id="coach-res" style="margin-top:12px"></div></div>
  <div class="glass card"><details><summary>Mis datos y objetivos</summary>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">
@@ -232,7 +238,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
    <label class="f">Sexo<select id="p-sex"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
    <label class="f">Pérdida semanal<select id="p-rate"><option value="0.5">0,5 % (recomendado: grasa y músculo)</option><option value="0.7">0,7 % (más rápido)</option><option value="1">1 % (agresivo)</option></select></label>
    <label class="f">Proteína (g/kg)<select id="p-prot"><option value="1.6">1,6</option><option value="2">2,0</option><option value="2.2">2,2</option></select></label>
-   <label class="f">Actividad<select id="p-act"><option value="1.45">Baja + 3 entrenos</option><option value="1.55">Moderada (8-10k pasos)</option><option value="1.7">Alta</option></select></label>
+   <label class="f">Actividad<select id="p-act"><option value="0">Automática, según tus pasos</option><option value="1.45">Baja + 3 entrenos</option><option value="1.55">Moderada (8-10k pasos)</option><option value="1.7">Alta</option></select></label>
   </div>
   <button class="blue big" id="p-save" style="margin-top:12px">Guardar</button>
   <p class="small" id="mode"></p></details></div>
@@ -441,7 +447,7 @@ function put(c,id,o){S[c][id]=o;render();if(db){Q[c+id]=(Q[c+id]||Promise.resolv
 function del(c,id){delete S[c][id];render();if(db){Q[c+id]=(Q[c+id]||Promise.resolve()).then(()=>db.doc(c+'/'+id).delete()).catch(()=>toast('No se pudo borrar',1))}else LS.set(c,S[c])}
 const ME=()=>S.profile.me||{};
 const setMe=patch=>put('profile','me',{...ME(),...patch});
-const P=()=>Object.assign({age:20,h:180,sex:'m',rate:0.5,prot:2,act:1.55,w0:90},ME());
+const P=()=>Object.assign({age:20,h:180,sex:'m',rate:0.5,prot:2,act:0,w0:90},ME());
 const dayDoc=k=>S.days[k]||{meals:[]};
 function updDay(k,fn){const d=JSON.parse(JSON.stringify(dayDoc(k)));d.meals=d.meals||[];fn(d);put('days',k,d)}
 const tot=k=>(dayDoc(k).meals||[]).reduce((t,m)=>({kcal:t.kcal+(+m.kcal||0),p:t.p+(+m.p||0),c:t.c+(+m.c||0),f:t.f+(+m.f||0)}),{kcal:0,p:0,c:0,f:0});
@@ -454,9 +460,12 @@ const dayEx=d=>EX[d].map(e=>{const x=PL(e.id,e);if(isDeload())x.s=Math.max(1,Mat
 /* ======================= MOTOR: PESO Y GASTO ======================= */
 function wSeries(){return Object.entries(S.weights).map(([d,v])=>({d,kg:+v.kg})).filter(x=>x.kg>0).sort((a,b)=>a.d.localeCompare(b.d))}
 function trendMap(){const ws=wSeries(),m={};if(!ws.length)return m;let t=ws[0].kg,i=0;const end=TODAY()>ws[ws.length-1].d?TODAY():ws[ws.length-1].d;for(let k=ws[0].d;k<=end;k=addD(k,1)){if(i<ws.length&&ws[i].d===k){t+=0.1*(ws[i].kg-t);i++}m[k]=t}return m}
+/* actividad automática: media de pasos de los últimos 14 días completos. ~40 kcal netas por 1.000 pasos a 90 kg; 10.000 pasos = 1,55 */
+function stepAvg(){let t=0,n=0;for(let i=1;i<=14;i++){const v=+dayDoc(addD(TODAY(),-i)).steps||0;if(v>0){t+=v;n++}}return n>=5?t/n:null}
+function actF(){const a=P().act;if(a)return{f:a,st:null};const st=stepAvg();return{f:st==null?1.55:Math.min(1.75,1.35+0.02*st/1000),st}}
 function energy(){
  const p=P(),tm=trendMap(),tk=Object.keys(tm),w=tk.length?tm[TODAY()]??tm[tk[tk.length-1]]:p.w0;
- const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161),formula=bmr*p.act;
+ const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161),af=actF(),formula=bmr*af.f;
  let obs=null,logged=0;
  const end=addD(TODAY(),-1);let start=addD(end,-27);if(tk.length&&tk[0]>start)start=tk[0];
  const span=(parse(end)-parse(start))/864e5;
@@ -465,7 +474,7 @@ function energy(){
  const tdee=obs==null?formula:conf*obs+(1-conf)*formula;
  const kcal=Math.max(tdee-p.rate/100*w*7700/7,bmr);
  const prot=p.prot*w,fat=Math.max(0.25*kcal/9,0.6*w),carb=Math.max(0,(kcal-prot*4-fat*9)/4);
- return{w,bmr,formula,obs,logged,conf,tdee,deficit:tdee-kcal,kcal,prot,fat,carb};
+ return{w,bmr,steps:af.st,formula,obs,logged,conf,tdee,deficit:tdee-kcal,kcal,prot,fat,carb};
 }
 function rate(){const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)];if(a==null||b==null||wSeries().length<5)return null;return(b-a)/b*100}
 
@@ -796,6 +805,7 @@ function renderHome(){
  <button class="tile glass w4" data-sheet="cardio"><span class="lab"><span class="dot" style="background:var(--move)"></span>Cardio esta semana</span><span class="val" style="font-size:20px">${cardioWeek()} <small>/ ${CARDIO_GOAL} min · zona 2</small></span><span class="small">${+dd.cardio?'Hoy: '+dd.cardio+' min':'Toca para apuntar el de hoy'}</span></button>
  <button class="tile glass w2" id="t-food"><span class="lab"><span class="dot" style="background:var(--move)"></span>Añadir comida</span><span class="val" style="font-size:20px">${nf(Math.max(0,en.kcal-t.kcal))} <small>kcal restantes</small></span></button>
  <button class="tile glass w2" data-sheet="waist"><span class="lab"><span class="dot" style="background:var(--yellow)"></span>Cintura</span><span class="val" style="font-size:20px">${(()=>{const c=Object.entries(S.checkins).filter(([,v])=>v.waist).sort((a,b)=>b[0].localeCompare(a[0]))[0];return c?fmt(c[1].waist)+' <small>cm</small>':'— <small>los domingos</small>'})()}</span></button>`;
+ renderChk();
  $('#tips').innerHTML=tips().slice(0,5).map(([c,t,s,a])=>`<div class="tip"><span class="dot" style="background:${c}"></span><div><b>${esc(t)}</b><small>${esc(String(s).replace(/\s*\([^()]*\b(19|20)\d\d[^()]*\)/g,''))}</small>${a==='skipdl'?'<div><button class="ghost" id="dl-done" style="padding:0">Me encuentro bien: saltar descarga</button></div>':''}</div></div>`).join('');
  const dl=$('#dl-done');if(dl)dl.onclick=()=>{setMe({block:monKey()});toast('Empiezas un bloque nuevo')};
 }
@@ -812,6 +822,34 @@ function cardioWeek(){const m=key(monday(new Date()));let t=0;for(let i=0;i<7;i+
 function setDays(n){const w={...(ME().weeks||{})};w[monKey()]=n;setMe({weeks:w});eDay=null;toast(n+' días: '+TPL[n].t)}
 function daysSheet(){openSheet(shead('Días esta semana')+`<p class="sub">Elige cuántos días puedes ir. El programa cambia para que cada músculo reciba su volumen semanal.</p><div style="display:grid;gap:8px">${[2,3,4,5].map(n=>`<button class="glass" data-n="${n}" style="text-align:left;padding:14px;border-radius:16px;${n===NDAYS()?'outline:2px solid var(--blue)':''}"><b>${n} días · ${TPL[n].t}</b><br><small class="small">${TPL[n].d}</small></button>`).join('')}</div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;setDays(+b.dataset.n);closeSheet()})})}
 function blockHTML(){const w=blockWeek();return`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Bloque · semana ${w} de ${BLOCK}</b><span class="small">${w===BLOCK?'Descarga':'RIR objetivo '+RIRW[w-1]}</span></div><div class="blk">${Array.from({length:BLOCK},(_,i)=>`<i class="${i+1<w?'d':i+1===w?'t':''}${i===BLOCK-1?' dl':''}"></i>`).join('')}</div><p class="small" style="margin:6px 0 0">${(()=>{const mk=monKey(),n=daysFor(mk),h=sessList().filter(x=>key(monday(parse(x.date)))===mk).length,need=Math.ceil(n/2);return`Esta semana: ${h} de ${n} entrenos${h<need?` · la semana cuenta para el bloque al hacer ${need}`:' ✓ cuenta'}`})()}</p><p class="small" style="margin:4px 0 0">${w===1?'Deja 3 reps en reserva.':w===BLOCK?'Descarga: mismo peso, mitad de series.':w===BLOCK-1?'Semana más dura: casi al fallo.':'Sube el peso al llegar al máximo de reps.'}</p>`}
+/* medidas mensuales (cm), guardadas en checkins/<lunes> junto a la cintura */
+const MEAS=[['arm','Brazo','contraído, en la parte más ancha',20,70],['chest','Pecho','a la altura de los pezones, soltando el aire',60,180],['shoulders','Hombros','contorno en lo más ancho, brazos relajados',70,200],['thigh','Muslo','a media altura, de pie y sin apretar',30,110]];
+function measSeries(id){return Object.entries(S.checkins).filter(([,v])=>+v[id]>0).map(([d,v])=>({d,v:+v[id]})).sort((a,b)=>a.d.localeCompare(b.d))}
+function lastDate(f){const l=Object.entries(S.checkins).filter(([,v])=>f(v)).map(([d])=>d).sort();return l[l.length-1]||null}
+const dueSince=(d,n)=>!d||(parse(TODAY())-parse(d))/864e5>=n;
+function measSheet(){const id=monKey(),c=S.checkins[id]||{};
+ openSheet(shead('Medidas del cuerpo')+`<p class="sub">Una vez al mes, por la mañana y sin haber entrenado. Mide siempre el mismo lado. Puedes dejar en blanco las que no tengas.</p>`+MEAS.map(([k,n,h])=>`<div style="margin-bottom:10px">${stepper('ms-'+k,c[k]||'',n+' (cm): '+h)}</div>`).join('')+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{
+  bindSteppers(r,Object.fromEntries(MEAS.map(([k])=>['ms-'+k,0.5])));
+  r.querySelector('#m-save').onclick=()=>{const o={...(S.checkins[id]||{})};let n=0;
+   for(const [k,name,,lo,hi] of MEAS){const t=r.querySelector('#ms-'+k).value;if(t===''){delete o[k];continue}const v=+t;if(!(v>=lo&&v<=hi)){r.querySelector('#m-err').textContent=name+': pon una medida entre '+lo+' y '+hi+' cm';return}o[k]=v;n++}
+   if(!n){r.querySelector('#m-err').textContent='Pon al menos una medida';return}
+   put('checkins',id,o);closeSheet();toast('Medidas guardadas')}})}
+function photosSheet(){openSheet(shead('Fotos de progreso')+`<div class="tip" style="border:0"><span class="dot" style="background:var(--blue)"></span><div><b>6 fotos</b><small>Frente, lado y espalda: primero relajado y luego contrayendo.</small></div></div><div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>Siempre igual</b><small>En ayunas, misma luz, misma distancia y móvil a la altura del ombligo.</small></div></div><div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>Mándamelas al chat de Claude</b><small>Desde ahí se rellena la silueta de Progreso.</small></div></div><button class="blue big" id="ph-ok" style="margin-top:12px">Ya las he enviado</button>`,r=>{r.querySelector('#ph-ok').onclick=()=>{const id=monKey();put('checkins',id,{...(S.checkins[id]||{}),photos:TODAY()});closeSheet();toast('Fotos marcadas')}})}
+function checklist(){const T=TODAY(),dd=dayDoc(T),h=new Date().getHours(),mt=new Set((dd.meals||[]).map(m=>m.t)),L=[];
+ L.push([!!S.weights[T],'Peso','En ayunas','weight']);
+ L.push([+dd.sleep>0,'Sueño','Horas de anoche','sleep']);
+ for(const [k,n,from] of [['des','Desayuno',0],['com','Comida',13],['cen','Cena',20]])L.push([mt.has(k),n,h<from?'Más tarde':'Apunta lo que has comido','food:'+k]);
+ const w=S.checkins[monKey()]||{};
+ L.push([!!w.waist,'Cintura','Una vez por semana','waist']);
+ if(dueSince(lastDate(v=>MEAS.some(([k])=>+v[k]>0)),28)||MEAS.some(([k])=>+w[k]>0))L.push([MEAS.some(([k])=>+w[k]>0),'Medidas','Brazo, pecho, hombros y muslo · cada 4 semanas','meas']);
+ if(dueSince(lastDate(v=>v.photos),28)||w.photos)L.push([!!w.photos,'Fotos','Cada 4 semanas','photos']);
+ return L}
+function renderChk(){const L=checklist(),n=L.filter(x=>x[0]).length;
+ $('#chk').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Registro</h3><span class="small">${n===L.length?'Todo al día':n+' de '+L.length}</span></div><div class="ckl">${L.map(([ok,t,s,k])=>`<button class="ck${ok?' ok':''}" data-ck="${k}"><i aria-hidden="true">${ok?'✓':''}</i><span><b>${t}</b>${ok?'':`<small>${s}</small>`}</span><em>${ok?'<span class="sr">Hecho</span>':'Apuntar'}</em></button>`).join('')}</div>`}
+$('#chk').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck;if(k.startsWith('food:')){cur=TODAY();foodSheet(k.slice(5))}else if(k==='meas')measSheet();else if(k==='photos')photosSheet();else metricSheet(k,TODAY())});
+$('#meas-go').onclick=measSheet;
+function renderMeas(){const rows=[['waist','Cintura'],...MEAS].map(([k,n])=>{const l=measSeries(k);if(!l.length)return'';const a=l[0],b=l[l.length-1],d=b.v-a.v;return`<div class="row"><span class="grow">${n}<br><small>${l.length>1?'desde el '+dm(a.d):'punto de partida'}</small></span><b>${fmt(b.v)} cm</b><small style="width:4.5em;text-align:right">${l.length>1?(d>0?'+':'')+fmt(d)+' cm':''}</small></div>`}).join('');
+ $('#mtab').innerHTML=rows||'<p class="sub">Aún no hay medidas.</p>'}
 function metricSheet(kind,k){
  if(kind==='waist'){const id=key(monday(parse(k)));openSheet(shead('Cintura')+`<p class="sub">Mídela los domingos a la altura del ombligo, relajado. Es el mejor indicador de pérdida de grasa junto al peso.</p>`+stepper('m-v',(S.checkins[id]||{}).waist||'',`Semana del ${dm(id)} (cm)`)+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{bindSteppers(r,{'m-v':0.5});r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;if(!(v>40&&v<200)){r.querySelector('#m-err').textContent='Pon una medida entre 40 y 200 cm';return}put('checkins',id,{...(S.checkins[id]||{}),waist:v});closeSheet();toast('Cintura guardada')}});return}
  if(kind==='day'){openSheet(shead('Otro día')+`<label class="f">Fecha<input type="date" id="m-d" value="${addD(TODAY(),-1)}" max="${TODAY()}"></label><div style="display:grid;gap:8px;margin-top:12px"><button data-k="weight">Peso de ese día</button><button data-k="sleep">Sueño de ese día</button><button data-k="steps">Pasos de ese día</button><button data-k="cardio">Cardio de ese día</button><button data-k="food">Comidas de ese día</button></div>`,r=>{r.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=r.querySelector('#m-d').value||TODAY();if(b.dataset.k==='food'){cur=d;closeSheet();location.hash='comida';renderFood();return}metricSheet(b.dataset.k,d)})});return}
@@ -1163,7 +1201,7 @@ function renderScan(){
 function renderProg(){
  const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)],rt=rate();
  $('#p-stats').innerHTML=[['Tendencia',a!=null?fmt(a)+' kg':'—'],['7 días',a!=null&&b!=null?(a-b>0?'+':'')+fmt(a-b)+' kg':'—'],['Ritmo',rt!=null?fmt(rt)+' %/sem':'—']].map(([l,v])=>`<div class="glass stat"><small>${l}</small><b>${esc(v)}</b></div>`).join('');
- drawW();drawK();renderScan();
+ drawW();drawK();renderScan();renderMeas();
  $('#lifts').innerHTML=Object.values(BASE).filter(e=>e.main).map(e=>{
   const pts=histFor(e.id).map(x=>x.best);
   if(!pts.length)return'';
@@ -1174,7 +1212,7 @@ function renderProg(){
  $('#ctab').innerHTML=c.map(([d,v],i)=>{const nx=c[i+1],df=nx?v.waist-nx[1].waist:null;return`<div class="row"><span class="grow">Semana del ${dm(d)}</span><b>${fmt(v.waist)} cm</b><small style="width:4.5em;text-align:right">${df==null?'':(df>0?'+':'')+fmt(df)}</small></div>`}).join('');
  const en=energy();
  $('#energy').innerHTML=[['Gasto',nf(en.tdee)],['Objetivo',nf(en.kcal)],['Déficit',nf(en.deficit)]].map(([l,v])=>`<div class="glass stat"><small>${l}</small><b>${v}</b></div>`).join('');
- $('#energynote').textContent=en.obs==null?'Ahora el gasto sale de la fórmula de Mifflin-St Jeor por tu actividad (error típico ±10-15 %). Con 2 semanas de pesajes y al menos 10 días de comidas, la app usa tu balance real y ajusta el objetivo sola.':'Gasto calculado con tu balance real: media de lo que comes en '+en.logged+' días más el cambio de tu peso tendencia (7.700 kcal/kg), con un peso del '+r0(en.conf*100)+' % frente a la fórmula.';
+ $('#energynote').textContent=en.obs!=null?'Calculado con lo que comes y cómo cambia tu peso.':en.steps!=null?'Según tu media de '+nf(r0(en.steps/100)*100)+' pasos al día. Si caminas más, sube solo.':'Estimado con tu perfil. Se ajusta solo con tus pasos, peso y comidas.';
  const p=P(),ae=document.activeElement;if(!ae||!ae.id||!ae.id.startsWith('p-')){$('#p-age').value=p.age;$('#p-h').value=p.h;$('#p-sex').value=p.sex;$('#p-rate').value=String(p.rate);$('#p-prot').value=String(p.prot);$('#p-act').value=String(p.act)}
  $('#mode').textContent=db?'Datos guardados en tu cuenta: Claude puede revisarlos contigo en el chat.':'Datos guardados solo en este navegador.';
 }
