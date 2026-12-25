@@ -224,11 +224,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="head"><div><div class="sub">Tus datos</div><h1>Progreso</h1></div></div>
  <div class="stats" id="p-stats"></div>
  <div class="glass card" id="scan" style="margin-top:12px"></div>
+ <div class="glass card"><h3 style="margin:0">Mi cuerpo</h3><div id="mdue"></div><div id="mtab"></div><details style="margin-top:10px"><summary>Cintura por semanas</summary><div style="margin-top:8px"><div style="display:flex;gap:8px;align-items:end"><label class="f" style="flex:1">Semana del<input type="date" id="c-date"></label><label class="f" style="flex:1">cm<input type="number" step="0.1" inputmode="decimal" id="c-waist"></label><button class="blue" id="c-save">Guardar</button></div><div id="ctab" style="margin-top:8px"></div></div></details></div>
  <div class="glass card chart" style="margin-top:12px"><h3 style="margin-bottom:8px">Peso</h3><div id="wchart"></div></div>
  <div class="glass card chart"><h3 style="margin-bottom:8px">Calorías, 14 días</h3><div id="kchart"></div></div>
  <div class="glass card"><h3 style="margin-bottom:6px">Fuerza (1RM estimado)</h3><div id="lifts"></div></div>
- <div class="glass card"><h3 style="margin-bottom:10px">Cintura</h3><div style="display:flex;gap:8px;align-items:end"><label class="f" style="flex:1">Semana del<input type="date" id="c-date"></label><label class="f" style="flex:1">cm<input type="number" step="0.1" inputmode="decimal" id="c-waist"></label><button class="blue" id="c-save">Guardar</button></div><div id="ctab" style="margin-top:8px"></div></div>
- <div class="glass card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Medidas</h3><button id="meas-go">Medirme</button></div><div id="mtab" style="margin-top:8px"></div></div>
  <div class="glass card"><h3 style="margin-bottom:6px">Gasto energético</h3><div class="stats" id="energy"></div><p class="small" id="energynote" style="margin:10px 0 0"></p></div>
  <div class="glass card ai" id="aiCoach"><h3>Análisis de Claude</h3><p class="small">Envía tus últimos 14 días a Claude para una revisión basada en evidencia.</p><button class="blue big" id="coach-go">Analizar mi semana</button><div class="aiout" id="coach-res" style="margin-top:12px"></div></div>
  <div class="glass card"><details><summary>Mis datos y objetivos</summary>
@@ -803,8 +802,7 @@ function renderHome(){
  <button class="tile glass w2" data-go="progreso"><span class="lab"><span class="dot" style="background:var(--orange)"></span>Nota semanal</span><span class="val">${W.score}<small>/100</small></span><span class="small">Racha: ${streak()} sem.</span></button>
  <div class="tile glass w4" style="cursor:default"><span class="lab">Semana de entreno · ${wk.length}/${NDAYS()}</span><div class="week">${names.map((n,i)=>{const k=addD(key(mon),i),s=wk.find(x=>x.date===k);return`<span class="${k===TODAY()?'t':''}"><i class="${s?'d':''}">${s?esc((LBL[s.day]||s.day).slice(0,2)):''}</i>${n}</span>`}).join('')}</div></div>
  <button class="tile glass w4" data-sheet="cardio"><span class="lab"><span class="dot" style="background:var(--move)"></span>Cardio esta semana</span><span class="val" style="font-size:20px">${cardioWeek()} <small>/ ${CARDIO_GOAL} min · zona 2</small></span><span class="small">${+dd.cardio?'Hoy: '+dd.cardio+' min':'Toca para apuntar el de hoy'}</span></button>
- <button class="tile glass w2" id="t-food"><span class="lab"><span class="dot" style="background:var(--move)"></span>Añadir comida</span><span class="val" style="font-size:20px">${nf(Math.max(0,en.kcal-t.kcal))} <small>kcal restantes</small></span></button>
- <button class="tile glass w2" data-sheet="waist"><span class="lab"><span class="dot" style="background:var(--yellow)"></span>Cintura</span><span class="val" style="font-size:20px">${(()=>{const c=Object.entries(S.checkins).filter(([,v])=>v.waist).sort((a,b)=>b[0].localeCompare(a[0]))[0];return c?fmt(c[1].waist)+' <small>cm</small>':'— <small>los domingos</small>'})()}</span></button>`;
+ <button class="tile glass w2" id="t-food"><span class="lab"><span class="dot" style="background:var(--move)"></span>Añadir comida</span><span class="val" style="font-size:20px">${nf(Math.max(0,en.kcal-t.kcal))} <small>kcal restantes</small></span></button>`;
  renderChk();
  $('#tips').innerHTML=tips().slice(0,5).map(([c,t,s,a])=>`<div class="tip"><span class="dot" style="background:${c}"></span><div><b>${esc(t)}</b><small>${esc(String(s).replace(/\s*\([^()]*\b(19|20)\d\d[^()]*\)/g,''))}</small>${a==='skipdl'?'<div><button class="ghost" id="dl-done" style="padding:0">Me encuentro bien: saltar descarga</button></div>':''}</div></div>`).join('');
  const dl=$('#dl-done');if(dl)dl.onclick=()=>{setMe({block:monKey()});toast('Empiezas un bloque nuevo')};
@@ -839,16 +837,17 @@ function checklist(){const T=TODAY(),dd=dayDoc(T),h=new Date().getHours(),mt=new
  L.push([!!S.weights[T],'Peso','En ayunas','weight']);
  L.push([+dd.sleep>0,'Sueño','Horas de anoche','sleep']);
  for(const [k,n,from] of [['des','Desayuno',0],['com','Comida',13],['cen','Cena',20]])L.push([mt.has(k),n,h<from?'Más tarde':'Apunta lo que has comido','food:'+k]);
- const w=S.checkins[monKey()]||{};
+ return L}
+function bodyList(){const L=[],w=S.checkins[monKey()]||{};
  L.push([!!w.waist,'Cintura','Una vez por semana','waist']);
  if(dueSince(lastDate(v=>MEAS.some(([k])=>+v[k]>0)),28)||MEAS.some(([k])=>+w[k]>0))L.push([MEAS.some(([k])=>+w[k]>0),'Medidas','Brazo, pecho, hombros y muslo · cada 4 semanas','meas']);
  if(dueSince(lastDate(v=>v.photos),28)||w.photos)L.push([!!w.photos,'Fotos','Cada 4 semanas','photos']);
  return L}
 function renderChk(){const L=checklist(),n=L.filter(x=>x[0]).length;
- $('#chk').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Registro</h3><span class="small">${n===L.length?'Todo al día':n+' de '+L.length}</span></div><div class="ckl">${L.map(([ok,t,s,k])=>`<button class="ck${ok?' ok':''}" data-ck="${k}"><i aria-hidden="true">${ok?'✓':''}</i><span><b>${t}</b>${ok?'':`<small>${s}</small>`}</span><em>${ok?'<span class="sr">Hecho</span>':'Apuntar'}</em></button>`).join('')}</div>`}
-$('#chk').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck;if(k.startsWith('food:')){cur=TODAY();foodSheet(k.slice(5))}else if(k==='meas')measSheet();else if(k==='photos')photosSheet();else metricSheet(k,TODAY())});
-$('#meas-go').onclick=measSheet;
-function renderMeas(){const rows=[['waist','Cintura'],...MEAS].map(([k,n])=>{const l=measSeries(k);if(!l.length)return'';const a=l[0],b=l[l.length-1],d=b.v-a.v;return`<div class="row"><span class="grow">${n}<br><small>${l.length>1?'desde el '+dm(a.d):'punto de partida'}</small></span><b>${fmt(b.v)} cm</b><small style="width:4.5em;text-align:right">${l.length>1?(d>0?'+':'')+fmt(d)+' cm':''}</small></div>`}).join('');
+ $('#chk').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Registro</h3><span class="small">${n===L.length?'Todo al día':n+' de '+L.length}</span></div><div class="ckl">${ckRows(L)}</div>`}
+const ckRows=L=>L.map(([ok,t,s,k])=>`<button class="ck${ok?' ok':''}" data-ck="${k}"><i aria-hidden="true">${ok?'✓':''}</i><span><b>${t}</b>${ok?'':`<small>${s}</small>`}</span><em>${ok?'<span class="sr">Hecho</span>':'Apuntar'}</em></button>`).join('');
+for(const q of ['#chk','#mdue'])$(q).addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck;if(k.startsWith('food:')){cur=TODAY();foodSheet(k.slice(5))}else if(k==='meas')measSheet();else if(k==='photos')photosSheet();else metricSheet(k,TODAY())});
+function renderMeas(){$('#mdue').innerHTML='<div class="ckl">'+ckRows(bodyList())+'</div>';const rows=[['waist','Cintura'],...MEAS].map(([k,n])=>{const l=measSeries(k);if(!l.length)return'';const a=l[0],b=l[l.length-1],d=b.v-a.v;return`<div class="row"><span class="grow">${n}<br><small>${l.length>1?'desde el '+dm(a.d):'punto de partida'}</small></span><b>${fmt(b.v)} cm</b><small style="width:4.5em;text-align:right">${l.length>1?(d>0?'+':'')+fmt(d)+' cm':''}</small></div>`}).join('');
  $('#mtab').innerHTML=rows||'<p class="sub">Aún no hay medidas.</p>'}
 function metricSheet(kind,k){
  if(kind==='waist'){const id=key(monday(parse(k)));openSheet(shead('Cintura')+`<p class="sub">Mídela los domingos a la altura del ombligo, relajado. Es el mejor indicador de pérdida de grasa junto al peso.</p>`+stepper('m-v',(S.checkins[id]||{}).waist||'',`Semana del ${dm(id)} (cm)`)+`<p class="err" id="m-err"></p><button class="blue big" id="m-save">Guardar</button>`,r=>{bindSteppers(r,{'m-v':0.5});r.querySelector('#m-save').onclick=()=>{const v=+r.querySelector('#m-v').value;if(!(v>40&&v<200)){r.querySelector('#m-err').textContent='Pon una medida entre 40 y 200 cm';return}put('checkins',id,{...(S.checkins[id]||{}),waist:v});closeSheet();toast('Cintura guardada')}});return}
