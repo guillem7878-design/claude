@@ -70,3 +70,13 @@ Diseño (gratis): **Apple Health → atajo del iPhone → Google Apps Script (we
 - Ofrecido y no respondido: añadir **medidas** de brazo, pecho y hombros (mensual).
 - Revisión de progreso cuando lo pida ("revisa mi progreso"), cada 3-4 semanas.
 - No probado en real: foto del plato con IA, subida de GIF propio por ejercicio.
+
+
+## 10. Revisión general (27-12-2026) — manda sobre lo anterior si hay contradicción
+- **Guardado:** `put/del` escriben en una cola (`OUT`, localStorage `gym.out`) y se fusionan campo a campo (`mergeDoc`) con el documento de la nube. Las colecciones se leen con `onSnapshot`. No volver a escribir documentos enteros desde una copia local: así se perdió una comida.
+- **Pasos a medias:** `auto.part` marca los días cuyo último envío fue antes de las 21 h; no cuentan para la media de pasos. Solución de fondo: que el atajo envíe también los pasos de ayer (`&ysteps=`), que el script de este repositorio ya admite.
+- **Gasto real:** solo días completos (`fullDay`: comida + cena y 1.100 kcal o más), regresión lineal del peso, 8 pesajes o más en 13 días o más, y límite de ±20 % sobre la fórmula.
+- **Progresión:** todas las series con el mismo peso. Si hubo pesos distintos, propone el más alto que llegó al mínimo de reps.
+- **RIR:** `RIRC[semana] = [básicos, aislamiento]`; es el único sitio donde se define.
+- **Rutina:** remo con pecho apoyado al principio de Pierna B; gemelos en 3 días (6 series); 2 días recortado.
+- **Comida:** todo sin gluten (así lo apunta siempre); menús y «Proteína rápida» con pesos en crudo para carne y pescado.
