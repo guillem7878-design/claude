@@ -85,3 +85,4 @@ Diseño (gratis): **Apple Health → atajo del iPhone → Google Apps Script (we
 - **Resumen semanal:** `weekReport`/`weekText`/`weekSheet`; sale en Hoy de domingo a martes y se guarda en Progreso. La primera semana (21-27 dic) fue para encontrar pesos: bajar respecto a ella no cuenta como empeorar.
 - **Entreno en vivo:** `warmUp` (calentamiento) y `draft.swap` (cambio de ejercicio solo por hoy, `altsFor`, `NOALT` = los que no hace).
 - **Pruebas:** al recargar, usar http; con file:// Chromium puede perder localStorage.
+- **Días por semana:** solo 3, 4 o 5; nunca 2 (petición suya).
