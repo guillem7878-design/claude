@@ -80,3 +80,4 @@ Diseño (gratis): **Apple Health → atajo del iPhone → Google Apps Script (we
 - **RIR:** `RIRC[semana] = [básicos, aislamiento]`; es el único sitio donde se define.
 - **Rutina:** remo con pecho apoyado al principio de Pierna B; gemelos en 3 días (6 series); 2 días recortado.
 - **Comida:** todo sin gluten (así lo apunta siempre); menús y «Proteína rápida» con pesos en crudo para carne y pescado.
+- **Semanas:** todo va por semana natural, de lunes a domingo (`wkOf`, `roundSess`). `session.wk` cuenta un entreno en otra semana (solo el del 20-12). El domingo se pregunta por la semana siguiente. `nextDay` evita dos días seguidos de torso o brazos si puede meter pierna.
