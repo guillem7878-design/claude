@@ -208,8 +208,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <button class="pri big" id="e-start" style="margin-top:12px">Iniciar entrenamiento</button>
  <div class="glass card" style="margin-top:14px" id="e-sum"></div>
  <div id="e-list"></div>
- <div class="sect"><h2>Series por músculo</h2><span class="small">esta semana</span></div>
- <div class="glass card"><div id="vol"></div></div>
+ <div class="sect"><h2>Series por músculo</h2></div>
+ <div class="glass card"><p class="small" id="vol-t" style="margin:0 0 8px"></p><div id="vol"></div></div>
  <div class="sect"><h2>Historial</h2></div>
  <div class="glass card" id="hist"></div>
 </section>
@@ -488,12 +488,16 @@ function rate(){const tm=trendMap(),t=TODAY(),a=tm[t],b=tm[addD(t,-7)];if(a==nul
 /* ======================= MOTOR: ENTRENO ======================= */
 const sessList=()=>Object.entries(S.sessions).map(([id,v])=>({id,...v})).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
 const DFAM=d=>({la5:'la',lb5:'lb'}[d]||d);
-const doneRound=()=>{const o=ORD();return o.slice(0,o.indexOf(nextDay()))};
+/* vuelta = desde el último primer día de la rotación (o desde que se repite un día); no depende de la semana del calendario */
+function roundSess(){const f0=DFAM(ORD()[0]);let r=[];for(const x of sessList()){const f=DFAM(x.day);if(r.length&&(f===f0||r.some(y=>DFAM(y.day)===f)))r=[];r.push(x)}return r}
+const roundHas=d=>roundSess().some(x=>DFAM(x.day)===DFAM(d));
+const doneRound=()=>roundHas(nextDay())?[]:ORD().filter(roundHas);
 function lastSess(){const l=sessList().slice().sort((a,b)=>(a.date+(a.ts||'')).localeCompare(b.date+(b.ts||'')));return l[l.length-1]||null}
-function nextDay(){const o=ORD(),l=sessList().slice().sort((a,b)=>(b.date+(b.ts||'')).localeCompare(a.date+(a.ts||'')));
- /* sigue la rotación desde el último entreno hecho, aunque cambie la semana */
- for(const x of l){let i=o.indexOf(x.day);if(i<0)i=o.findIndex(d=>DFAM(d)===DFAM(x.day));if(i>=0)return o[(i+1)%o.length]}
- return o[0]}
+function nextDay(){const o=ORD(),r=roundSess(),l=r[r.length-1];if(!l)return o[0];
+ const i=o.findIndex(d=>DFAM(d)===DFAM(l.day));if(i<0)return o[0];
+ /* misma semana: lo que falte de la vuelta. Semana nueva: solo lo que iba después; lo saltado no se arrastra */
+ const ref=l.date>=TODAY()?addD(TODAY(),1):TODAY(),same=key(monday(parse(ref)))===key(monday(parse(l.date)));
+ return(same?o:o.slice(i+1)).find(d=>!roundHas(d))||o[0]}
 const e1=s=>s.kg*(1+s.reps/30);
 function histFor(id,all){return sessList().filter(s=>s.sets&&s.sets[id]&&s.sets[id].length&&(all||!s.dl)).map(s=>({date:s.date,sets:s.sets[id],best:Math.max(...s.sets[id].map(e1))}))}
 function stall(id){const h=histFor(id);if(h.length<3)return 0;const cut=addD(h[h.length-1].date,-21),old=h.filter(x=>x.date<cut),rec=h.filter(x=>x.date>=cut);if(!old.length||rec.length<2)return 0;const prev=Math.max(...old.map(x=>x.best));return rec.every(x=>x.best<=prev*1.005)?1:0}
@@ -895,7 +899,7 @@ function renderPlan(){
  $('#e-list').innerHTML=ex.map(e=>{const sg=suggest(e);return`<button class="exc glass" data-ex="${e.id}"><div class="map">${mediaHTML(e.id,1)}</div><div class="grow" style="flex:1"><h3>${esc(e.n)}</h3><div class="meta">${e.s} × ${e.r[0]}-${e.r[1]} reps · descanso ${restTxt(e.rest)}</div><span class="chip ${sg.up?'up':sg.warn?'warn':''}">${esc(sg.txt)}</span>${e.ss?`<div class="ssbadge" style="margin-top:6px">Superserie con ${esc(BASE[e.ss].n.toLowerCase())}</div>`:''}</div></button>`}).join('');
  const live=draft&&draft.start;
  const dtd=!live&&doneToday(),dr=!live&&!dtd&&doneRound().includes(eDay),blk=dtd||dr;$('#e-start').disabled=!!blk;$('#e-start').style.opacity=blk?.55:'';$('#e-start').textContent=live?(draft.day===eDay?'Volver al entreno en curso':'Hay un entreno de '+LBL[draft.day]+' en curso'):dtd?'Entreno de hoy completado ✓':dr?LBL[eDay]+' ya hecho · toca '+LBL[nd]:'Iniciar '+LBL[eDay];
- const vol=volume(weekSess(monday(new Date()))),sc=22;
+ const RS=roundSess(),vol=volume(RS),sc=22;$('#vol-t').textContent=RS.length?'Esta vuelta: '+RS.length+' de '+NDAYS()+' entrenos · desde el '+dm(RS[0].date):'';
  $('#vol').innerHTML=MUS.map(([k,n,lo,hi])=>`<div class="vol"><span>${n}</span><span class="t"><s style="left:${lo/sc*100}%;width:${(Math.min(hi,sc)-lo)/sc*100}%"></s><i style="width:${Math.min(100,vol.v[k]/sc*100)}%"></i></span><b>${fmt(vol.v[k])}/${fmt(vol.plan[k])}</b></div>`).join('');
  if($('#science'))$('#science').innerHTML=SCI.map(([t,x])=>`<div class="tip"><span class="dot" style="background:var(--blue)"></span><div><b>${t}</b><small>${x}</small></div></div>`).join('');
  const l=sessList();
@@ -1154,8 +1158,8 @@ $('#coach-go').onclick=async()=>{
  if(!sample||aiBusy)return;aiBusy=true;const box=$('#coach-res');box.textContent='Analizando tus datos…';$('#coach-go').disabled=true;
  const en=energy(),W=weekStats(),days=[];for(let i=13;i>=0;i--){const k=addD(TODAY(),-i),t=tot(k),d=dayDoc(k);days.push({fecha:k,kcal:r0(t.kcal),prot:r0(t.p),pasos:d.steps||null,sueno:d.sleep||null,pulso_reposo:d.rhr||null,peso:S.weights[k]?S.weights[k].kg:null})}
  const lifts=Object.values(BASE).filter(e=>e.main).map(e=>({ejercicio:e.n,sesiones:histFor(e.id).slice(-4).map(x=>({fecha:x.date,series:x.sets.map(s=>s.kg+'x'+s.reps).join(' ')})),estancado:!!stall(e.id)}));
- const vol=volume(weekSess(monday(new Date())));
- const data={perfil:P(),objetivo:{kcal:r0(en.kcal),proteina:r0(en.prot),gasto_estimado:r0(en.tdee),metodo:en.obs==null?'formula':'balance real'},ritmo_perdida_pct_sem:rate(),puntuacion_semana:W.score,entrenos_semana:W.ses,dias:days,fuerza:lifts,series_semana:Object.fromEntries(MUS.map(([k,n])=>[n,fmt(vol.v[k])])),cintura:Object.entries(S.checkins).sort().slice(-4)};
+ const vol=volume(roundSess());
+ const data={perfil:P(),objetivo:{kcal:r0(en.kcal),proteina:r0(en.prot),gasto_estimado:r0(en.tdee),metodo:en.obs==null?'formula':'balance real'},ritmo_perdida_pct_sem:rate(),puntuacion_semana:W.score,entrenos_semana:W.ses,dias:days,fuerza:lifts,series_vuelta_actual:Object.fromEntries(MUS.map(([k,n])=>[n,fmt(vol.v[k])])),cintura:Object.entries(S.checkins).sort().slice(-4)};
  const prompt='Eres un entrenador personal y nutricionista que solo recomienda lo que respalda la evidencia científica (cita autor y año cuando sea relevante, p. ej. Schoenfeld, Helms, Morton, Pelland, Garthe o Nedeltcheva). Revisa los datos de esta persona (hombre joven en definición, rutina push/pull/legs 3 días por semana) y escribe en español, en texto plano sin markdown ni asteriscos, con frases cortas: 1) resumen de 2-3 frases de cómo va; 2) qué hace bien; 3) las 3 acciones más importantes para la próxima semana, concretas y con números; 4) señales de alarma si las hay. Si faltan datos, dilo y explica qué registrar. No inventes datos.\n\nDATOS:\n'+JSON.stringify(data);
  try{const r=await sample(prompt,{modelTier:'complex',onText:({text})=>{box.textContent=text}});box.textContent=r.text}
  catch(e){aiErr(e,box)}finally{aiBusy=false;$('#coach-go').disabled=false}
